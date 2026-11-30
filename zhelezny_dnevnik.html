@@ -437,6 +437,10 @@ html.noanim .avhalo{animation:none}
 .anatlist::-webkit-scrollbar,.foldrest::-webkit-scrollbar{width:6px}
 .anatlist::-webkit-scrollbar-thumb,.foldrest::-webkit-scrollbar-thumb{background:var(--ac);border-radius:3px}
 .anatlist::-webkit-scrollbar-track,.foldrest::-webkit-scrollbar-track{background:var(--bg2)}
+.seg3{display:flex;gap:6px;margin:8px 0}
+.seg3 .chip{flex:1;justify-content:center;text-align:center}
+.pbinstr{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.22);font-size:13px;line-height:1.45}
+.secH{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
 </style><body>
 <div id="amb"></div><div id="grain"></div>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em style="color:var(--ac);font-style:normal">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
@@ -497,6 +501,40 @@ const gch=g=>{const c=gcol(g||'');return '<span class="gc" style="color:'+c+';ba
 const blank=()=>({v:8,lib:[],prog:[],days:{},bw:{},mk:{},wb:{},fin:{},rh:[],arc:{},cfg:{}});
 
 /* ---- РЕЗЕРВНАЯ КОПИЯ ---- */
+// БАЗА: 31 упражнение (Заливка №4, мозг 30.11.2026). НЕ ПРАВИТЬ.
+const PB=[
+{n:"Жим штанги лёжа",g:"Грудь",t:"Большие грудные",s:"Трицепс, передняя дельта",i:"Ляг на скамью, стопы на полу. Опусти гриф к низу груди и выжми до прямых рук, лопатки сведены."},
+{n:"Жим гантелей лёжа",g:"Грудь",t:"Большие грудные",s:"Трицепс, передняя дельта",i:"Ляг на скамью с гантелями, ладони вперёд. Опусти гантели до уровня груди и выжми без стука друг о друга."},
+{n:"Разводка гантелей лёжа",g:"Грудь",t:"Большие грудные",s:"Передняя дельта",i:"Ляг, чуть согнутые руки разведены в стороны. Сведи гантели над грудью по дуге, словно обнимаешь дерево."},
+{n:"Отжимания на брусьях",g:"Грудь",t:"Низ грудных",s:"Трицепс, передняя дельта",i:"Наклони корпус вперёд, локти в стороны. Опускайся до угла 90° в локтях и выжми вверх без рывков."},
+{n:"Отжимания от пола",g:"Грудь",t:"Большие грудные",s:"Трицепс, пресс, передняя дельта",i:"Тело — прямая линия от пят до макушки. Опускай грудь до 5 см от пола, локти под 45° к телу."},
+{n:"Подтягивания",g:"Спина",t:"Широчайшие",s:"Бицепс, ромбовидные",i:"Возьмись за перекладину чуть шире плеч. Тяни грудь к перекладине, сводя лопатки, без рывков и раскачки."},
+{n:"Тяга штанги в наклоне",g:"Спина",t:"Широчайшие, середина спины",s:"Бицепс, задняя дельта",i:"Наклон до 45°, спина прямая. Тяни гриф к низу живота, локти вдоль тела, вверху своди лопатки."},
+{n:"Тяга верхнего блока",g:"Спина",t:"Широчайшие",s:"Бицепс, ромбовидные",i:"Сядь, зафиксируй ноги, тяни рукоять к верху груди. Локти идут вниз вдоль тела, корпус слегка отклонён."},
+{n:"Тяга гантели в наклоне",g:"Спина",t:"Широчайшие",s:"Бицепс, ромбовидные",i:"Упрись коленом и ладонью в скамью. Тяни гантель к поясу локтем вверх, опускай до полного растяжения."},
+{n:"Гиперэкстензия",g:"Спина",t:"Разгибатели спины",s:"Ягодицы, бицепс бедра",i:"Зафиксируй таз, спина прямая. Опускайся до лёгкого растяжения и поднимайся до линии с ногами, без переразгибания."},
+{n:"Приседания со штангой",g:"Ноги",t:"Квадрицепс, ягодицы",s:"Разгибатели спины, пресс",i:"Штанга на трапециях, стопы чуть шире плеч. Садись до параллели бедра с полом, колени смотрят на носки."},
+{n:"Румынская тяга",g:"Ноги",t:"Бицепс бедра, ягодицы",s:"Разгибатели спины",i:"Ноги чуть согнуты, штанга скользит вдоль бёдер. Отводи таз назад до растяжения задней поверхности бедра."},
+{n:"Жим ногами",g:"Ноги",t:"Квадрицепс, ягодицы",s:"Икры, пресс",i:"Стопы на платформе на ширине плеч. Опускай до угла 90° в коленях, поясница не отрывается от спинки."},
+{n:"Выпады с гантелями",g:"Ноги",t:"Квадрицепс, ягодицы",s:"Икры, пресс",i:"Шаг вперёд, колено задней ноги почти касается пола. Оба колена согнуты под 90°, корпус вертикален."},
+{n:"Сгибания ног лёжа",g:"Ноги",t:"Бицепс бедра",s:"Икры",i:"Ляг в тренажёр, валик над пятками. Сгибай ноги до конца и медленно опускай, не отрывая таз."},
+{n:"Разгибания ног сидя",g:"Ноги",t:"Квадрицепс",s:"—",i:"Сядь, валик над стопами. Разгибай ноги до прямых, задержись на секунду и опускай подконтрольно."},
+{n:"Жим штанги стоя",g:"Плечи",t:"Передняя и средняя дельта",s:"Трицепс, трапеция",i:"Стой прямо, пресс напряжён. Выжми гриф от ключиц до прямых рук над головой, не отклоняясь назад."},
+{n:"Жим гантелей сидя",g:"Плечи",t:"Средняя дельта",s:"Трицепс",i:"Сядь, спинка почти вертикальна. Выжми гантели от ушей до верха, локти под запястьями."},
+{n:"Махи гантелей в стороны",g:"Плечи",t:"Средняя дельта",s:"Трапеция",i:"Стой прямо, чуть согнутые руки поднимай до уровня плеч. Мизинец слегка выше большого пальца, без раскачки."},
+{n:"Махи в наклоне",g:"Плечи",t:"Задняя дельта",s:"Ромбовидные",i:"Наклон почти до горизонтали, спина прямая. Разводи чуть согнутые руки в стороны до линии плеч, медленно."},
+{n:"Тяга штанги к подбородку",g:"Плечи",t:"Средняя дельта",s:"Трапеция, бицепс",i:"Возьмись узко, тяни гриф вдоль тела до уровня груди. Локти всегда выше запястий, без рывков."},
+{n:"Подъём штанги на бицепс",g:"Руки",t:"Бицепс",s:"Предплечья",i:"Локти прижаты к телу, штанга от бёдер до груди. Опускай вдвое медленнее, чем поднимаешь, без раскачки."},
+{n:"Молотки с гантелями",g:"Руки",t:"Брахиалис, бицепс",s:"Предплечья",i:"Ладони смотрят друг на друга весь подход. Поднимай гантели до плеч, локти неподвижны у корпуса."},
+{n:"Жим узким хватом",g:"Руки",t:"Трицепс",s:"Грудь, передняя дельта",i:"Хват на ширине плеч, локти близко к телу. Опускай гриф к низу груди и выжми, не разводя локти."},
+{n:"Французский жим",g:"Руки",t:"Трицепс (длинная головка)",s:"Предплечья",i:"Ляг, гриф над головой. Опускай штангу ко лбу, сгибая только локти, плечи держи вертикально."},
+{n:"Разгибания на блоке",g:"Руки",t:"Трицепс",s:"Предплечья",i:"Локти прижаты к бокам, корпус чуть вперёд. Разгибай руки до прямых и медленно возвращай."},
+{n:"Скручивания на полу",g:"Пресс",t:"Прямая мышца живота",s:"Косые",i:"Поясница прижата к полу, руки у груди. Поднимай лопатки скручиванием, а не подъёмом корпуса, выдох на усилии."},
+{n:"Подъёмы ног в висе",g:"Пресс",t:"Низ прямой мышцы живота",s:"Подвздошно-поясничная",i:"Вис на перекладине, без раскачки. Поднимай колени к груди или прямые ноги до горизонтали, опускай медленно."},
+{n:"Планка классическая",g:"Пресс",t:"Пресс, кор",s:"Ягодицы, плечи",i:"Предплечья под плечами, тело — прямая линия. Держи пресс и ягодицы напряжёнными, не прогибай поясницу."},
+{n:"Русские скручивания",g:"Пресс",t:"Косые мышцы живота",s:"Прямая мышца живота",i:"Сидя, корпус отклонён на 45°, стопы на полу. Поворачивай корпус в стороны, касаясь пола рядом с бедром."},
+{n:"Обратные скручивания",g:"Пресс",t:"Низ прямой мышцы живота",s:"Подвздошно-поясничная",i:"Ляг, ноги согнуты под 90°. Подкручивай таз к рёбрам силой пресса, не помогая махом ног."}
+];
 const SL="";
 const SD={};
 const SB={};
@@ -1417,19 +1455,49 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
  h+='</div><div class="card"><div class="tiny">Уровни считаются из твоего дневника. Ничего дополнительно не сохраняется — удалишь тренировку, XP честно пересчитается. Мягкий предел — 50 LVL.</div></div>';
  return h}
 
-function rLib(){const q=norm(U.lq),u=usage();
- let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+I('plus','width:15px;height:15px')+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+S.lib.length+' '+pl(S.lib.length,'упражнение','упражнения','упражнений')+' · нажми, чтобы изменить</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...groups(),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
- const bg={};for(const e of S.lib){const g=e.g||'Без группы';if(S.cfg.lf&&g!==S.cfg.lf)continue;
+function libView(){try{return localStorage.getItem('gx6_ui_libview')||'all';}catch(err){return 'all';}}
+function pbFind(n){for(let i=0;i<PB.length;i++)if(PB[i].n===n)return PB[i];return null;}
+function pbInstrHtml(n){const p=pbFind(n);return p?'<div class="pbinstr"><b>Техника:</b> '+esc(p.i)+'</div>':'';}
+function libGroups(){const s=new Set(groups());for(const x of PB)s.add(x.g||'');return [...s];}
+function libSource(){
+  const v=libView(),mine=S.lib||[],inMine={};
+  mine.forEach(x=>{inMine[norm(x.n)]=1;});
+  if(v==='mine')return mine.map(x=>Object.assign({_src:'mine'},x));
+  if(v==='base')return PB.map(x=>Object.assign({_src:'pb',_in:!!inMine[norm(x.n)]},x));
+  return mine.map(x=>Object.assign({_src:'mine'},x));
+}
+function seg3Html(){const v=libView(),L={all:'Все',base:'База',mine:'Свои'};
+  return '<div class="seg3">'+['all','base','mine'].map(k=>
+   '<button class="chip mini'+(v===k?' on':'')+'" data-act="libv" data-n="'+k+'">'+L[k]+'</button>').join('')+'</div>';}
+function pbCatalogHtml(){
+  const q=norm(U.lq),lf=S.cfg.lf||'',inMine={};
+  (S.lib||[]).forEach(x=>{inMine[norm(x.n)]=1;});
+  const list=PB.filter(x=>!inMine[norm(x.n)]&&(!lf||(x.g||'')===lf)&&
+   (!q||norm(x.n).includes(q)||norm(x.g).includes(q)||norm(x.t).includes(q)||norm(x.s).includes(q)));
+  if(!list.length)return '';
+  let h='<div class="secH">Каталог · '+list.length+'</div><div class="card"><div class="it" style="display:block">';
+  for(const x of list)h+='<button class="li" data-act="pbopen" data-n="'+esc(x.n)+'"><div><div class="nm">'+esc(x.n)+'</div><div class="tg"><span class="gd" style="background:'+gcol(x.g)+'"></span> '+esc(x.g)+(x.t?' · 🎯 '+esc(x.t):'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
+  return h+'</div></div>';
+}
+function pbExtra(name){
+  const e=name?lib(name):null,p=(!e&&name)?pbFind(name):null;
+  let h=pbInstrHtml(name);
+  if(p&&!e)h+='<button class="btn big" data-act="pbadd" data-n="'+esc(name)+'">Добавить в мою базу</button>';
+  return h;
+}
+function rLib(){const v=libView();let h=seg3Html()+rLibInner();if(v==='all')h+=pbCatalogHtml();return h;}
+function rLibInner(){const SRC=libSource();const q=norm(U.lq),u=usage();
+ let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+I('plus','width:15px;height:15px')+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · нажми, чтобы изменить</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...libGroups(),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
+ const bg={};for(const e of SRC){const g=e.g||'Без группы';if(S.cfg.lf&&g!==S.cfg.lf)continue;
   if(q&&!(norm(e.n).includes(q)||norm(e.g).includes(q)||norm(e.t).includes(q)||norm(e.s).includes(q)))continue;(bg[g]=bg[g]||[]).push(e)}
  for(const g in bg){if(S.cfg.ls==='n')bg[g].sort((a,b)=>a.n.localeCompare(b.n,'ru'));else if(S.cfg.ls==='u')bg[g].sort((a,b)=>(u[norm(b.n)]||0)-(u[norm(a.n)]||0))}
  const gs=[...GO.filter(g=>bg[g]),...Object.keys(bg).filter(g=>!GO.includes(g))];
- if(!gs.length)h+='<div class="card"><div class="empty">'+I('lib')+'<p>Ничего не нашлось. Создай новое упражнение кнопкой «Новое».</p></div></div>';
+ if(!gs.length&&!(libView()==='all'&&pbCatalogHtml()))h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(libView()==='mine'?'Ничего не нашлось. Создай новое упражнение кнопкой «Новое».':'Ничего не нашлось. Сбрось поиск или фильтр группы.')+'</p></div></div>';
  for(const g of gs){const op=q||S.cfg.lf?true:U.lo[g]!==false,co=gcol(g==='Без группы'?'':g);
   h+='<div class="lg '+(op?'op':'')+'"><button data-act="grp" data-g="'+esc(g)+'"><span class="gd" style="background:'+co+';width:11px;height:11px"></span>'+esc(g)+'<span class="cn">'+bg[g].length+'</span>'+I('chev','width:16px;height:16px')+'</button><div class="it">';
-  for(const e of bg[g])h+='<button class="li" data-act="ledit" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+'</div><div class="tg">'+(e.t?'🎯 '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · ⏱ '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
+  for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?' ✓ в моих':'')+'</div><div class="tg">'+(e.t?'🎯 '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · ⏱ '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
   h+='</div></div>'}
  return h}
-
 function rSet(){let h='<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
  if(S.cfg.th==='cu')h+='<div class="row" style="margin-top:11px"><div class="sp"><div class="tiny" style="margin-bottom:4px">Акцент</div><input type="color" id="ca" value="'+esc(S.cfg.a)+'"></div><div class="sp"><div class="tiny" style="margin-bottom:4px">Второй цвет</div><input type="color" id="ci" value="'+esc(S.cfg.i)+'"></div></div>';
  h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div></div>';
@@ -1681,9 +1749,10 @@ function start(i){const p=S.prog[i];if(!p)return;
   for(const n of miss){if(!lib(n))S.lib.push({n,g:'',t:'',s:'',rest:0});S.days[t].push({n:lib(n).n,s:[]})}
   delete S.fin[t];S.cfg.nx=(i+1)%S.prog.length;plan();U.date=t;U.auto=1;goto('diary');vib('ok');toast('ok','play','День «'+p.name+'» начат')})}
 function libSheet(name){const e=name?lib(name):null;
- anatInit(e?e.t:'',e?e.s:'');
- sheet('<h2>'+I(e?'edit':'plus')+(e?'Упражнение':'Новое упражнение')+'</h2><div class="desc">'+(e?'Правки сохраняются сами. Переименование обновит историю и программу.':'Заполни название и нажми «Создать».')+'</div><label>Название</label><input id="ln" value="'+esc(e?e.n:'')+'"><label>Группа мышц</label><div class="chips" id="lgr">'+[...new Set([...groups(),...GO,''])].map(g=>'<button class="chip '+(e&&(e.g||'')===g?'on':'')+'" data-g="'+esc(g)+'">'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="lgn" placeholder="…или новая группа" style="margin-top:7px"><div id="anatwrap">'+anatBlock()+'</div><label>Целевые мышцы</label><input id="anT" value="'+esc(e?e.t:'')+'" placeholder="например Широчайшие"><label>Синергисты</label><input id="anS" value="'+esc(e?e.s:'')+'" placeholder="например Бицепс"><label>Свой отдых, сек (0 = по умолчанию)</label><input id="lr2" class="mono" inputmode="numeric" value="'+(e?(e.rest||0):0)+'"><div class="acts">'+(e?'<button class="btn dgr" id="ld">Удалить</button>':'')+'<button class="btn" id="lok">'+(e?'Готово':'Создать')+'</button></div>');
- let g=e?(e.g||''):'';
+ const p=(!e&&name)?pbFind(name):null;const V=e||p;const cat=!!(p&&!e);
+ anatInit(V?V.t:'',V?V.s:'');
+ sheet('<h2>'+I(cat?'lib':(e?'edit':'plus'))+(cat?esc(V.n):(e?'Упражнение':'Новое упражнение'))+'</h2><div class="desc">'+(cat?'Готовое упражнение из каталога. Добавь в свою базу — потом сможешь править под себя.':(e?'Правки сохраняются сами. Переименование обновит историю и программу.':'Заполни название и нажми «Создать».'))+'</div><label>Название</label><input id="ln" value="'+esc(V?V.n:'')+'"'+(cat?' readonly':'')+'><label>Группа мышц</label><div class="chips" id="lgr">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip '+(V&&(V.g||'')===g?'on':'')+'" data-g="'+esc(g)+'"'+(cat?' disabled':'')+'>'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="lgn" placeholder="…или новая группа" style="margin-top:7px"'+(cat?' readonly':'')+'><div id="anatwrap">'+anatBlock()+'</div><label>Целевые мышцы</label><input id="anT" value="'+esc(V?V.t:'')+'" placeholder="например Широчайшие"'+(cat?' readonly':'')+'><label>Синергисты</label><input id="anS" value="'+esc(V?V.s:'')+'" placeholder="например Бицепс"'+(cat?' readonly':'')+'><label>Свой отдых, сек (0 = по умолчанию)</label><input id="lr2" class="mono" inputmode="numeric" value="'+(V?(V.rest||0):0)+'"'+(cat?' readonly':'')+'><div class="acts">'+(e?'<button class="btn dgr" id="ld">Удалить</button>':'')+(cat?'':'<button class="btn" id="lok">'+(e?'Готово':'Создать')+'</button>')+'</div>'+pbExtra(name));
+ let g=V?(V.g||''):'';
  const read=()=>({n:$('#ln').value.trim(),g:$('#lgn').value.trim()||g,t:$('#anT').value.trim(),s:$('#anS').value.trim(),rest:cl(Math.round(num($('#lr2').value)),0,3600)});
  const auto=rename=>{if(!e)return;const d=read();if(!d.n)return;
   const dup=S.lib.find(x=>norm(x.n)===norm(d.n)&&x!==e);if(dup)return;
@@ -1694,7 +1763,7 @@ function libSheet(name){const e=name?lib(name):null;
    for(const r of S.rh)if(norm(r.n)===norm(old))r.n=d.n;
    if(U.sx&&norm(U.sx)===norm(old))U.sx=d.n}
   plan(600)};
- $$('#lgr .chip').forEach(c=>{c.onclick=()=>{$$('#lgr .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');g=c.dataset.g;$('#lgn').value='';vib('sel');auto(false)}});
+ if(!cat)$$('#lgr .chip').forEach(c=>{c.onclick=()=>{$$('#lgr .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');g=c.dataset.g;$('#lgn').value='';vib('sel');auto(false)}});
  if(e){
   $('#ln').onchange=()=>{const d=read();
    if(!d.n){toast('warn','warn','Нужно название');$('#ln').value=e.n;return}
@@ -1702,7 +1771,7 @@ function libSheet(name){const e=name?lib(name):null;
    if(dup){toast('warn','warn','Уже есть: «'+dup.n+'»');$('#ln').value=e.n;return}
    auto(true)};
   ['#lgn','#anT','#anS','#lr2'].forEach(s=>{$(s).oninput=()=>auto(false)})}
- $('#lok').onclick=()=>{const d=read();
+ const lok=$('#lok');if(lok)lok.onclick=()=>{const d=read();
   if(!d.n){toast('warn','warn','Нужно название');return}
   const dup=S.lib.find(x=>norm(x.n)===norm(d.n)&&x!==e);
   if(dup){toast('warn','warn','Уже есть: «'+dup.n+'»');return}
@@ -1854,6 +1923,13 @@ new:e=>{const n=e.dataset.n.trim();if(!n)return;const c=e.dataset.c,x=S.lib.find
 grp:e=>{const g=e.dataset.g;U.lo[g]=U.lo[g]===false;rr()},
 lf:e=>{S.cfg.lf=e.dataset.g;plan(300);rr()},
 ladd:()=>libSheet(null),ledit:e=>libSheet(e.dataset.n),
+libv:e=>{try{localStorage.setItem('gx6_ui_libview',e.dataset.n);}catch(err){}render(true);},
+pbopen:e=>{libSheet(e.dataset.n);},
+pbadd:e=>{const p=pbFind(e.dataset.n);if(!p)return;
+ if((S.lib||[]).some(x=>norm(x.n)===norm(p.n))){toast('warn','warn','Уже есть: «'+p.n+'»');return;}
+ S.lib.push({n:p.n,g:p.g,t:p.t,s:p.s,rest:0});
+ plan(200);rr();toast('ok','plus','Упражнение добавлено');libSheet(p.n);},
+
 per:e=>{S.cfg.sp=e.dataset.p;plan(300);rr()},
 bwadd:bwSheet,
 bwdel:e=>{const d=e.dataset.d,v=S.bw[d];
