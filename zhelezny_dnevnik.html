@@ -12,7 +12,7 @@
 :root{--chest:#ff4d4f;--back:#3f8cff;--legs:#ffc53d;--sh:#3ddc84;--arms:#ff5cb8;--abs:#22d3ee;--none:#8b93a3;--ok:#3ddc84;--warn:#ffc53d;--bad:#ff4d4f;--info:#3f8cff;--gold:#e3b458;--r:18px;--rs:12px;--tab:62px;--fd:'Unbounded',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;--e:cubic-bezier(.22,.9,.26,1);--sp:cubic-bezier(.34,1.56,.44,1)}
 html[data-th=gr]{color-scheme:dark;--bg:#0a0c10;--bg2:#0e1117;--su:#141821;--s2:#1a2029;--ln:#242c38;--l2:#313b4a;--tx:#eef2f7;--t2:#9aa5b5;--t3:#606c7e;--ac:#c9f24b;--a2:#ff6b5e;--ai:#10140a;--gl:rgba(201,242,75,.16);--sc:rgba(4,6,10,.74);--m1:#1c2a12;--m2:#101a2c}
 html[data-th=ne]{color-scheme:dark;--bg:#06070c;--bg2:#0a0c14;--su:#10131f;--s2:#161a2b;--ln:#232a44;--l2:#333c66;--tx:#eaf6ff;--t2:#8fa3c8;--t3:#5c6c95;--ac:#22d3ee;--a2:#e879f9;--ai:#03151a;--gl:rgba(34,211,238,.2);--sc:rgba(3,4,10,.8);--m1:#0b2436;--m2:#2a0f38}
-html[data-th=pp]{color-scheme:light;--bg:#f3f2ed;--bg2:#e9e8e1;--su:#fff;--s2:#f6f5f0;--ln:#e2e0d6;--l2:#cfccc0;--tx:#181a1e;--t2:#5f6570;--t3:#989ea9;--ac:#2563eb;--a2:#f97316;--ai:#fff;--gl:rgba(37,99,235,.13);--sc:rgba(20,22,28,.45);--m1:#dfe7ff;--m2:#ffe9d6}
+html[data-th=pp]{color-scheme:light;--bg:#f3f2ed;--bg2:#e9e8e1;--su:#fff;--s2:#f6f5f0;--ln:#e2e0d6;--l2:#cfccc0;--tx:#181a1e;--t2:#5f6570;--t3:#656c79;--ac:#2563eb;--a2:#f97316;--ai:#fff;--gl:rgba(37,99,235,.13);--sc:rgba(20,22,28,.45);--m1:#dfe7ff;--m2:#ffe9d6}
 html[data-th=gd]{color-scheme:dark;--bg:#0e0e12;--bg2:#131318;--su:#191920;--s2:#21212b;--ln:#2d2d39;--l2:#3d3d4d;--tx:#f3efe6;--t2:#a8a294;--t3:#716d61;--ac:#e3b458;--a2:#8fd0ff;--ai:#1c1405;--gl:rgba(227,180,88,.17);--sc:rgba(6,6,10,.76);--m1:#2b2210;--m2:#101c2a}
 html[data-th=fr]{color-scheme:dark;--bg:#0c0906;--bg2:#120e09;--su:#1a140d;--s2:#231b12;--ln:#34271a;--l2:#483524;--tx:#fff3e6;--t2:#c0a68c;--t3:#806d58;--ac:#ff7a1a;--a2:#ffd23d;--ai:#211002;--gl:rgba(255,122,26,.19);--sc:rgba(8,5,2,.76);--m1:#33170a;--m2:#2a2005}
 html[data-th=lag]{color-scheme:dark;--bg:#05161e;--bg2:#071f2a;--su:#0a2632;--s2:#0e3241;--ln:#14414f;--l2:#1c5567;--tx:#eaf9ff;--t2:#8fb8c6;--t3:#6a8fa1;--ac:#0593c6;--a2:#e04c9f;--ai:#04161f;--gl:rgba(5,147,198,.22);--sc:rgba(2,10,14,.78);--m1:#0b3a4a;--m2:#3a1030}
@@ -565,7 +565,7 @@ function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.cod
 /* ---- СОСТОЯНИЕ ---- */
 let S=blank();S.cfg={th:'gr',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
 let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null};
-let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0;
+let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
 const groups=()=>[...new Set(S.lib.map(e=>e.g).filter(Boolean))].sort((a,b)=>{const x=GO.indexOf(a),y=GO.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'ru')});
 function best(n,ex){const q=norm(n);let w0=0,d0=null,r0=0;for(const d in S.days)S.days[d].forEach((e,i)=>{if(norm(e.n)!==q)return;e.s.forEach((s,j)=>{if(ex&&ex.d===d&&ex.i===i&&ex.j===j)return;if(s[1]>=1&&s[0]>w0){w0=s[0];d0=d;r0=s[1]}})});return{w:w0,d:d0,r:r0}}
@@ -592,6 +592,7 @@ function merge(dst,src){if(!src)return;
  if(src.cfg&&typeof src.cfg==='object'&&(src.cfg.sex==='m'||src.cfg.sex==='f'))dst.cfg.sex=src.cfg.sex;
  if(src.cfg&&typeof src.cfg==='object'&&!dst.cfg._lk){const c=src.cfg;dst.cfg.th=c.th||dst.cfg.th;dst.cfg.i=c.i||dst.cfg.i;dst.cfg.a=c.a||dst.cfg.a;dst.cfg.nx=c.nx||0;dst.cfg.nm=c.nm||dst.cfg.nm||'';
   if(Array.isArray(c.tb)&&c.tb.length)dst.cfg.tb=[...new Set([...c.tb,420])].sort((a,b)=>a-b);dst.cfg._lk=1}}
+const MIG=[];function migrate(o,from){let v=+from||0;for(const s of MIG)if(v<s.to){s.fn(o);v=s.to}o.v=8;return o}
 function normalize(){const map={d:'gr',n:'ne',m:'pp'};S.cfg.th=map[S.cfg.th]||S.cfg.th;if(!TH.some(t=>t.id===S.cfg.th))S.cfg.th='gr';
  if(!Array.isArray(S.cfg.tb)||!S.cfg.tb.length)S.cfg.tb=[30,60,90,120,180,300,420];
  S.cfg.tb=[...new Set(S.cfg.tb.map(Number).filter(x=>x>=5&&x<=3600))].sort((a,b)=>a-b);
@@ -639,7 +640,8 @@ function mirrorRead(){try{const o=JSON.parse(lg(NS+'_mirror')||'null');if(o&&o.d
 
 /* ---- ЗАПИСЬ ---- */
 const pack=()=>{const o={v:8};for(const s of SEC)o[s]=S[s];return o};
-function mirror(){const j=JSON.stringify(pack()),p=lg(NS+'_mirror');if(p)ls(NS+'_mirror_prev',p);ls(NS+'_mirror',j);ls(NS+'_mirror_ts',String(Date.now()))}
+function mirror(){const j=JSON.stringify(pack()),p=lg(NS+'_mirror');if(p)ls(NS+'_mirror_prev',p);ls(NS+'_mirror',j);ls(NS+'_mirror_ts',String(Date.now()));ls(NS+'_unsaved','1');
+ const day=dk();if(lg(NS+'_mirror_day_d')!==day){if(p)ls(NS+'_mirror_day',p);ls(NS+'_mirror_day_d',day)}}
 function setCS(s){U.cs=s;const d=$('#cd'),t=$('#ct');if(d)d.className='dot'+(s==='saving'?' saving':s==='err'?' err':s==='off'?' off':'');
  if(t)t.textContent=s==='ok'?'сохранено':s==='saving'?'пишу…':s==='err'?'сбой':s==='off'?'телефон':'облако'}
 function plan(ms){dirty=true;mirror();if(!CS){setCS('off');return}if(safe){setCS('err');return}setCS('saving');clearTimeout(sT);sT=setTimeout(()=>save(),ms==null?900:ms)}
@@ -648,11 +650,18 @@ async function save(force){
  if(safe&&!force){setCS('err');return}
  if(!dirty&&!force)return;
  if(busy){queue=true;return}
- const j=JSON.stringify(pack());
+  let j=JSON.stringify(pack());
  if(!force&&j===lastJ&&U.cs==='ok'){dirty=false;return}
  busy=true;queue=false;dirty=false;setCS('saving');mirror();
  try{
   let m=null;const r=await cGet(NS+'_meta');if(r){try{m=JSON.parse(r)}catch(e){m=null}}
+   if(m&&m.ts&&lastMetaTs&&m.ts!==lastMetaTs){
+    try{const rr2=await readCloud();
+     if(rr2.state){ls(NS+'_cloud_prev',JSON.stringify(rr2.state));ls(NS+'_cloud_prev_ts',String(m.ts));
+      const u=blank();u.cfg={...S.cfg};merge(u,rr2.state);merge(u,pack());
+      S={...S,...u,cfg:{...S.cfg,...u.cfg}};normalize();j=JSON.stringify(pack());
+      toast('warn','cloud','Облако успело измениться на другом устройстве — объединил, прежнюю копию облака сохранил на телефоне',7000)}}catch(e){}
+    lastMetaTs=m.ts}
   const blob=!!(m&&m.ns),g=m?1-(m.gen||0):0,parts=chunkify(j),n=parts.length;
   let old={};const pn=blob?(m.ns[g]||0):0;
   if(pn){try{old=await cMany(rng(pn).map(i=>K(g,i)))}catch(e){old={}}}
@@ -662,7 +671,7 @@ async function save(force){
   if(m&&m.parts)nm.old={gen:m.gen,parts:m.parts,prevParts:m.prevParts||null};else if(m&&m.old)nm.old=m.old;
   await cSet(NS+'_meta',JSON.stringify(nm));
   for(let i=n;i<before;i++){try{await cDel(K(g,i));await wait(45)}catch(e){}}
-  U.last=Date.now();lastJ=j;lastE='';const back=errs>0||safe;errs=0;if(force)safe=false;setCS('ok');clearTimeout(rT);
+  U.last=Date.now();lastJ=j;lastE='';lastMetaTs=nm.ts;ls(NS+'_unsaved','0');const back=errs>0||safe;errs=0;if(force)safe=false;setCS('ok');clearTimeout(rT);
   if(back){toast('ok','cloud','Связь с облаком восстановлена — всё сохранено ✓');render(true)}
  }catch(e){dirty=true;lastE=String(e.message||e);errs++;setCS('err');
   if(errs===1)toast('err','warn','Облако не ответило ('+eh(lastE)+'). Копия на телефоне есть, повторю сам.',6000);
@@ -676,7 +685,9 @@ async function probe(){if(!CS){toast('warn','warn',oldTG?'Нужен Telegram 6.
 async function reread(){if(!CS){toast('warn','warn','Облако доступно только в Telegram');return}
  toast('ok','cloud','Читаю облако ещё раз…',2200);
  try{const r=await readCloud();
-  if(r.state){const d=blank();d.cfg={...S.cfg};merge(d,r.state);merge(d,S);S={...S,...d,cfg:{...S.cfg,...d.cfg}};normalize();if(!S.rh.length)rebuild();
+   if(r.state){const vv=Math.max(+((r.state.v)||0),+((r.meta&&r.meta.v)||0));
+    if(vv>8){safe=true;setCS('err');toast('warn','warn','Облако новее приложения (v'+vv+') — запись остановлена.',8000);return}
+    lastMetaTs=(r.meta&&r.meta.ts)||0;const d=blank();d.cfg={...S.cfg};merge(d,r.state);merge(d,S);S={...S,...d,cfg:{...S.cfg,...d.cfg}};normalize();if(!S.rh.length)rebuild();
    safe=false;errs=0;lastE='';XPC.sig='';plan(400);render(true);toast('ok','cloud','Облако прочитано, данные объединены ✓')}
   else if(r.fail){safe=true;setCS('err');toast('err','warn','Облако ответило, но данные не читаются. Запись приостановлена для защиты.',6500)}
   else{safe=false;plan(400);toast('ok','cloud','Облако пусто — сохраняю текущие данные')}
@@ -686,7 +697,10 @@ function purge(silent){if(S.cfg.ret==='never')return 0;const cutD=ago(+S.cfg.ret
   if(S.wb[d]){a.w=S.wb[d];delete S.wb[d];n++}if(S.mk[d]){a.m=S.mk[d];delete S.mk[d];n++}if(Object.keys(a).length)S.arc[d]=a}
  const k=Object.keys(S.arc).sort();while(k.length>ARCC)delete S.arc[k.shift()];
  if(n&&!silent)plan();return n}
-function flush(){mirror();if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}}
+function flush(){try{if(pend){const q=pend;pend=null;clearTimeout(dT);commitSet(q[0],q[1])}
+ const t=document.activeElement;
+ if(t&&t.id){const m=/^([wr])-(\d+)-(\d+)$/.exec(t.id);if(m){clearTimeout(dT);pend=null;commitSet(+m[2],+m[3])}}}catch(e){}
+ mirror();if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}}
 
 /* ---- ТЕМЫ / ЭФФЕКТЫ ---- */
 function glow(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return'rgba(0,255,255,.16)';const v=parseInt(m[1],16);return'rgba('+(v>>16&255)+','+(v>>8&255)+','+(v&255)+',.16)'}
@@ -1472,11 +1486,11 @@ function seg3Html(){const v=libView(),L={all:'Все',base:'База',mine:'Св
 function pbCatalogHtml(){
   const q=norm(U.lq),lf=S.cfg.lf||'',inMine={};
   (S.lib||[]).forEach(x=>{inMine[norm(x.n)]=1;});
-  const list=PB.filter(x=>!inMine[norm(x.n)]&&(!lf||(x.g||'')===lf)&&
+  const list=PB.filter(x=>!inMine[norm(x.n)]&&(!lf||(lf==='Без группы'?(x.g||'')==='' :(x.g||'')===lf))&&
    (!q||norm(x.n).includes(q)||norm(x.g).includes(q)||norm(x.t).includes(q)||norm(x.s).includes(q)));
   if(!list.length)return '';
   let h='<div class="secH">Каталог · '+list.length+'</div><div class="card"><div class="it" style="display:block">';
-  for(const x of list)h+='<button class="li" data-act="pbopen" data-n="'+esc(x.n)+'"><div><div class="nm">'+esc(x.n)+'</div><div class="tg"><span class="gd" style="background:'+gcol(x.g)+'"></span> '+esc(x.g)+(x.t?' · 🎯 '+esc(x.t):'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
+  for(const x of list)h+='<button class="li" data-act="pbopen" data-n="'+esc(x.n)+'"><div><div class="nm">'+esc(x.n)+'</div><div class="tg"><span class="gd" style="background:'+gcol(x.g)+'"></span> '+esc(x.g)+(x.t?' · 🎯 '+esc(x.t):'')+(x.s?' · + '+esc(x.s):'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
   return h+'</div></div>';
 }
 function pbExtra(name){
@@ -1485,14 +1499,15 @@ function pbExtra(name){
   if(p&&!e)h+='<button class="btn big" data-act="pbadd" data-n="'+esc(name)+'">Добавить в мою базу</button>';
   return h;
 }
-function rLib(){const v=libView();let h=seg3Html()+rLibInner();if(v==='all')h+=pbCatalogHtml();return h;}
-function rLibInner(){const SRC=libSource();const q=norm(U.lq),u=usage();
- let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+I('plus','width:15px;height:15px')+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · нажми, чтобы изменить</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...libGroups(),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
+function rLib(){const v=libView();const cat=v==='all'?pbCatalogHtml():'';let h=seg3Html()+rLibInner(cat);if(cat)h+=cat;return h;}
+function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
+ let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+I('plus','width:15px;height:15px')+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · '+(libView()==='base'?'нажми, чтобы посмотреть технику':'нажми, чтобы изменить')+'</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...(libView()==='mine'?groups():libGroups()),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
  const bg={};for(const e of SRC){const g=e.g||'Без группы';if(S.cfg.lf&&g!==S.cfg.lf)continue;
   if(q&&!(norm(e.n).includes(q)||norm(e.g).includes(q)||norm(e.t).includes(q)||norm(e.s).includes(q)))continue;(bg[g]=bg[g]||[]).push(e)}
  for(const g in bg){if(S.cfg.ls==='n')bg[g].sort((a,b)=>a.n.localeCompare(b.n,'ru'));else if(S.cfg.ls==='u')bg[g].sort((a,b)=>(u[norm(b.n)]||0)-(u[norm(a.n)]||0))}
  const gs=[...GO.filter(g=>bg[g]),...Object.keys(bg).filter(g=>!GO.includes(g))];
- if(!gs.length&&!(libView()==='all'&&pbCatalogHtml()))h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(libView()==='mine'?'Ничего не нашлось. Создай новое упражнение кнопкой «Новое».':'Ничего не нашлось. Сбрось поиск или фильтр группы.')+'</p></div></div>';
+ if(!gs.length&&!catHtml){const mineEmpty=libView()==='mine'&&!(S.lib||[]).length;
+  h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(mineEmpty?'Своя база пуста. Возьми готовое упражнение из каталога.':(libView()==='mine'?'Ничего не нашлось. Сбрось поиск или фильтр.':'Ничего не нашлось. Сбрось поиск или фильтр группы.'))+'</p>'+(mineEmpty?'<button class="btn sm" data-act="libv" data-n="base">Открыть каталог</button>':'')+'</div></div>';}
  for(const g of gs){const op=q||S.cfg.lf?true:U.lo[g]!==false,co=gcol(g==='Без группы'?'':g);
   h+='<div class="lg '+(op?'op':'')+'"><button data-act="grp" data-g="'+esc(g)+'"><span class="gd" style="background:'+co+';width:11px;height:11px"></span>'+esc(g)+'<span class="cn">'+bg[g].length+'</span>'+I('chev','width:16px;height:16px')+'</button><div class="it">';
   for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?' ✓ в моих':'')+'</div><div class="tg">'+(e.t?'🎯 '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · ⏱ '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
@@ -1698,7 +1713,7 @@ function delta(i,k,v){const x=S.days[U.date][i];if(!x)return;
  if(!w&&!r&&x.s.length){w=x.s[x.s.length-1][0];r=x.s[x.s.length-1][1]}
  if(!w&&!r){const p=prev(x.n,U.date);if(p&&p.ex.s[0]){w=p.ex.s[0][0];r=p.ex.s[0][1]}}
  if(k==='w')w=Math.max(0,Math.round((w+v)*100)/100);else r=Math.max(1,r+v);
- wI.value=kg(w);rI.value=r;vib('sel');clearTimeout(dT);dT=setTimeout(()=>commitSet(i,j),1200)}
+ wI.value=kg(w);rI.value=r;vib('sel');clearTimeout(dT);pend=[i,j];dT=setTimeout(()=>{pend=null;commitSet(i,j)},1200)}
 function check(i,j){const d=U.date,x=S.days[d][i];if(!x)return;
  const wI=$('#w-'+i+'-'+j),rI=$('#r-'+i+'-'+j);if(!wI||!rI)return;
  let w=num(wI.value),r=Math.round(num(rI.value));
@@ -1756,6 +1771,7 @@ function libSheet(name){const e=name?lib(name):null;
  const read=()=>({n:$('#ln').value.trim(),g:$('#lgn').value.trim()||g,t:$('#anT').value.trim(),s:$('#anS').value.trim(),rest:cl(Math.round(num($('#lr2').value)),0,3600)});
  const auto=rename=>{if(!e)return;const d=read();if(!d.n)return;
   const dup=S.lib.find(x=>norm(x.n)===norm(d.n)&&x!==e);if(dup)return;
+   if(d.n===e.n&&(d.g||'')===(e.g||'')&&d.t===(e.t||'')&&d.s===(e.s||'')&&d.rest===(+e.rest||0))return;
   const old=e.n;Object.assign(e,d);
   if(rename&&norm(old)!==norm(d.n)){
    for(const k in S.days)for(const x of S.days[k])if(norm(x.n)===norm(old))x.n=d.n;
@@ -1779,9 +1795,14 @@ function libSheet(name){const e=name?lib(name):null;
   else{S.lib.push(d);closeSheet();plan(200);rr();toast('ok','plus','Упражнение добавлено')}};
  if(e)$('#ld').onclick=()=>{closeSheet();
   ask('Удалить из базы?','«<b>'+esc(e.n)+'</b>» исчезнет из библиотеки и программы. <b>История тренировок и рекорды останутся.</b> XP пересчитается.','Удалить',()=>{
-   S.lib=S.lib.filter(x=>x!==e);
-   for(const p of S.prog)p.ex=p.ex.filter(x=>norm(x)!==norm(e.n));
-   plan(200);rr()},true)}}
+    const li=S.lib.indexOf(e),pb=S.prog.map(p=>p.ex.slice());
+    S.lib=S.lib.filter(x=>x!==e);
+    for(const p of S.prog)p.ex=p.ex.filter(x=>norm(x)!==norm(e.n));
+    plan(200);rr();
+    toast('warn','trash','«'+e.n+'» удалено из базы',5200,()=>{
+     if(!S.lib.some(x=>norm(x.n)===norm(e.n)))S.lib.splice(cl(li<0?S.lib.length:li,0,S.lib.length),0,e);
+     S.prog.forEach((p,i)=>{if(pb[i])p.ex=pb[i].slice()});
+     plan(200);rr()})},true)}}
 function bwSheet(){sheet('<h2>'+I('scale')+'Запись веса</h2><div class="desc">Сохранится само, как только вес станет похож на правду.</div><label>Дата</label><input type="date" id="bd" value="'+today()+'" max="'+today()+'"><label>Вес, кг</label><input id="bv" class="mono" inputmode="decimal" placeholder="57,5"><div class="acts"><button class="btn" data-act="close">Готово</button></div>');
  const commit=()=>{const d=$('#bd').value,v=num($('#bv').value);
   if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
@@ -1849,7 +1870,8 @@ padd2:()=>{if(S.prog.length>=7){toast('warn','warn','Максимум 7 дней
  ask('Добавить день программы?','Появится новый пустой день. Его можно переименовать и наполнить упражнениями.','Добавить',()=>{S.prog.push({name:'День '+(S.prog.length+1),ex:[]});plan();rr();toast('ok','plus','День добавлен')})},
 prm:e=>{const i=+e.dataset.i,p=S.prog[i];
  if(S.prog.length<=1){toast('warn','warn','Оставь хотя бы один день');return}
- ask('Удалить день?','«<b>'+esc(p.name)+'</b>» исчезнет из программы. История тренировок останется.','Удалить',()=>{S.prog.splice(i,1);S.cfg.nx=cl(S.cfg.nx,0,S.prog.length-1);plan();rr()},true)},
+ ask('Удалить день?','«<b>'+esc(p.name)+'</b>» исчезнет из программы. История тренировок останется.','Удалить',()=>{const rm=S.prog[i];S.prog.splice(i,1);S.cfg.nx=cl(S.cfg.nx,0,S.prog.length-1);plan();rr();
+  toast('warn','trash','День «'+rm.name+'» удалён',5200,()=>{S.prog.splice(cl(i,0,S.prog.length),0,rm);S.cfg.nx=cl(S.cfg.nx,0,S.prog.length-1);plan();rr()})},true)},
 pu:e=>{const i=+e.dataset.i,a=S.prog;if(i>0){const t=a[i-1];a[i-1]=a[i];a[i]=t;plan();rr()}},
 pdn:e=>{const i=+e.dataset.i,a=S.prog;if(i<a.length-1){const t=a[i+1];a[i+1]=a[i];a[i]=t;plan();rr()}},
 pedit:e=>progSheet(+e.dataset.i),
@@ -2007,7 +2029,8 @@ pnok:()=>{var names=['Грудь + трицепс','Спина + бицепс','
  for(i=0;i<n;i++)p.push({name:names[i]||('День '+(i+1)),ex:[]});
  S.prog=p;S.cfg.nx=0;plan(300);closeSheet();render();toast('ok','check','Программа создана')},
 pclr:()=>{ask('Очистить программу?','История тренировок и рекорды останутся. Упражнения из базы не удалятся.','Очистить',()=>{
- S.prog=[];S.cfg.nx=0;plan(300);render();toast('ok','trash','Программа очищена')},true)},
+ const bk=S.prog.slice();S.prog=[];S.cfg.nx=0;plan(300);render();
+  toast('warn','trash','Программа очищена',5200,()=>{S.prog=bk;S.cfg.nx=0;plan(300);render()})},true)},
 tpln:e=>{var n=+e.dataset.n;
  function go(){var names=['Грудь + трицепс','Спина + бицепс','Ноги + плечи','Руки','Плечи','Пресс','Фулбоди'],p=[],i;
   for(i=0;i<n;i++)p.push({name:names[i]||('День '+(i+1)),ex:[]});
@@ -2105,8 +2128,8 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset&&t.dataset.ac){acRender(t.dataset.ac);return}
  if(t.id==='wc'){(U.wd=U.wd||{...(S.wb[today()]||{})}).c=t.value;U.we=true;wbAuto();return}
  if(t.id==='bq'){const v=num(t.value);if(v>=20&&v<=300){S.bw[today()]=v;plan(700)}return}
- if(t.id==='lq'){U.lq=t.value;const y=scrollY;render(true);scrollTo(0,y);
-  const i=$('#lq');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(x){}}return}
+  if(t.id==='lq'){U.lq=t.value;const y=scrollY;const ss=t.selectionStart,se=t.selectionEnd;render(true);scrollTo(0,y);
+   const i=$('#lq');if(i){i.focus();try{i.setSelectionRange(ss==null?i.value.length:ss,se==null?i.value.length:se)}catch(x){}}return}
  if(t.id==='anT'||t.id==='anS'){if(!U.anat)anatInit('','');
   if(t.id==='anT')U.anat.t=anatParse(t.value);else U.anat.s=anatParse(t.value);
   anatRepaint();return}
@@ -2121,7 +2144,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset&&t.dataset.act==='lvsort'){VIEW.sort=t.value;saveView();rr();return}
  if(t.dataset&&t.dataset.act==='lvhist'){VIEW.hist=t.value;VIEW.hall=false;saveView();rr();return}
  const m=/^([wr])-(\d+)-(\d+)$/.exec(t.id||'');
- if(m){clearTimeout(dT);commitSet(+m[2],+m[3])}});
+  if(m){clearTimeout(dT);pend=null;commitSet(+m[2],+m[3])}});
 document.addEventListener('focusin',e=>{const t=e.target;
  if(t.dataset&&t.dataset.ac){acRender(t.dataset.ac);
   setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},300)}});
@@ -2158,9 +2181,13 @@ async function boot(){
  if(CS){
   try{
    setBoot('Читаю облако Telegram…');
-   const r=await readCloud();
-   if(r.state){st=r.state;src='cloud'}
-   else if(r.fail){safe=true;src='fail'}
+    const r=await readCloud();
+    const vv=Math.max(+((r.state&&r.state.v)||0),+((r.meta&&r.meta.v)||0));
+    if(r.state&&vv>8){verNew=vv;safe=true;src='ver'}
+    else if(r.state){st=r.state;src='cloud';lastMetaTs=(r.meta&&r.meta.ts)||0;
+     const mts=+lg(NS+'_mirror_ts')||0,uns=lg(NS+'_unsaved')==='1';
+     if(mir&&(uns||mts>lastMetaTs+2000)){const u=blank();u.cfg={...S.cfg};merge(u,st);merge(u,mir);st=u;dirty=true;src='cloudplus'}}
+    else if(r.fail){safe=true;src='fail'}
    else{
     setBoot('Ищу данные прежних версий…');
     let L=null;try{L=await legacyScan()}catch(e){}
@@ -2177,7 +2204,8 @@ async function boot(){
   if(mir)merge(b,mir);
   merge(b,localScan());
   if(!b.lib.length&&!Object.keys(b.days).length)merge(b,startBase());
-  st=b;src=CS?'fail':'local';if(!CS)safe=false}
+  st=b;if(src!=='ver')src=CS?'fail':'local';if(!CS)safe=false}
+ if(st&&+st.v&&+st.v<8)st=migrate(st,+st.v);
  S={...S,...st,cfg:{...S.cfg,...(st.cfg||{})}};
  normalize();
  if(!S.rh.length)rebuild();
@@ -2187,6 +2215,8 @@ async function boot(){
  const b=$('#boot');if(b){b.classList.add('off');setTimeout(()=>{if(b.parentNode)b.remove()},520)}
  const nd=Object.keys(S.days).length,ne=S.lib.length;
  if(src==='cloud'){setCS('ok');lastJ=JSON.stringify(pack());toast('ok','cloud','Данные из облака на месте')}
+  else if(src==='cloudplus'){setCS('ok');toast('ok','undo','Вернул несохранённые правки с телефона — объединил с облаком',6000)}
+  else if(src==='ver'){setCS('err');toast('warn','warn','Облако новее приложения (v'+verNew+'). Обнови приложение — запись остановлена, показана копия с телефона.',9000)}
  else if(src==='mig')toast('ok','cloud','Данные перенесены: '+nd+' '+pl(nd,'тренировка','тренировки','тренировок')+', '+ne+' '+pl(ne,'упражнение','упражнения','упражнений')+'. Старые ключи не тронуты.');
  else if(src==='seed')toast('ok','cloud',OWNER?'Загружена встроенная копия: '+nd+' тренировок. Сохраняю в облако.':'Новый дневник. Список упражнений готов — начни первую тренировку.');
  else if(src==='fail'){setCS('err');toast('warn','warn','Облако не отдало данные — показана копия с телефона. Запись приостановлена для защиты.',7000);setTimeout(()=>{if(safe)reread()},12000)}
