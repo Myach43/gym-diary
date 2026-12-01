@@ -331,6 +331,11 @@ html.noanim .lv-up,html.noanim .lv-fill.lv-up::after{animation:none}
 #head .ib{flex:0 0 auto}
 #head .logo{flex:0 1 auto;min-width:0;white-space:nowrap}
 #head .pill{flex:0 1 auto;min-width:0}
+/* HDR-FIX: заголовок сжимается, плашка нет */
+#head{display:flex;align-items:center;gap:8px;min-width:0}
+#head .logo{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+#head .logo .logotx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#head .pill{flex:0 0 auto}
 .pilltx{display:inline}
 @media (max-width:380px){
   #head{gap:6px}
@@ -444,7 +449,7 @@ html.noanim .avhalo{animation:none}
 </style><body>
 <div id="amb"></div><div id="grain"></div>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em style="color:var(--ac);font-style:normal">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
-<div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
+<div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
 <div id="tbar"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
 <script>
 "use strict";
@@ -491,8 +496,8 @@ const dk=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).p
 const pd=k=>{const p=String(k).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
 const today=()=>dk(),shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)},ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
 const MO=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],WD=['вс','пн','вт','ср','чт','пт','сб'];
-const fd=k=>{const d=pd(k);return d.getDate()+' '+MO[d.getMonth()]};
-const ff=k=>{const d=pd(k);return WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()};
+const fd=k=>{const d=pd(k);if(!k||isNaN(d.getTime()))return '—';return d.getDate()+' '+MO[d.getMonth()]};
+const ff=k=>{const d=pd(k);if(!k||isNaN(d.getTime()))return '—';return WD[d.getDay()]+', '+d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear()};
 const ffull=k=>{const p=String(k).split('-');return p[2]+'.'+p[1]+'.'+p[0]};
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;if(Math.abs(m-n)>3)return 9;let p=rng(n+1);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1306,12 +1311,13 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  if(!U.sx||!names.includes(U.sx)){const u=usage();U.sx=names.sort((a,b)=>(u[norm(b)]||0)-(u[norm(a)]||0))[0]||null}
  if(U.sx&&U.sx.indexOf('undefined')>=0)U.sx=null;
  h+='<div class="card" style="overflow:visible"><h3>'+I('chart')+'Прогресс упражнения</h3>'+acw('stat',U.sx||'Выбери упражнение…','ac-stat')+'<div class="tiny" style="margin:6px 0 9px">Сейчас: <b style="color:var(--tx)">'+esc(U.sx||'—')+'</b></div>'+rangeChips('chart');
- if(U.sx){const q=norm(U.sx),rd=rangeDays('chart'),pts=[];
+ if(U.sx){const q=norm(U.sx),rd=rangeDays('chart'),raw=[];
   for(const d of Object.keys(S.days).sort()){if(!rd[d])continue;const e=S.days[d].find(x=>norm(x.n)===q);if(!e||!e.s.length)continue;
-   let mw=0,v=0;for(const s of e.s){mw=Math.max(mw,s[0]);v+=s[0]*s[1]}pts.push({d:d,w:mw,v:v})}
-  const n=pts.length;
-  for(let i=0;i<n;i++)pts[i].x=n>1?i/(n-1):0;
-  if(n){h+=chartWrap('exline',line(pts,'Макс. вес, кг',cv('--ac')),pts)+'<div class="dv"></div>'+chartWrap('exbars',bars(pts,'Объём, кг',cv('--info')),pts);
+   let mw=0,v=0;for(const s of e.s){mw=Math.max(mw,s[0]);v+=s[0]*s[1]}raw.push({d:d,w:mw,v:v})}
+  const n=raw.length;
+  const pw=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.w}));
+  const pv=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.v}));
+  if(n){h+=chartWrap('exline',line(pw,'Макс. вес, кг',cv('--ac')),pw)+'<div class="dv"></div>'+chartWrap('exbars',bars(pv,'Объём, кг',cv('--info')),pv);
    const b=best(U.sx);h+='<div class="row" style="margin-top:9px"><span class="pr">🏆 '+kg(b.w)+' кг</span><span class="tiny">'+(b.d?fd(b.d)+' · '+b.r+' повт':'')+' · за всё время</span></div>'}
   else h+='<div class="tiny">За этот период упражнение не встречалось.</div>'}
  h+='</div><div class="card"><h3>'+I('cup')+'Рекорды · макс. вес</h3>';
@@ -1327,17 +1333,18 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  if(bwRows.length)h+=foldList('bw',bwRows);
  h+='</div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono" style="color:var(--a2)">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
  return h}
+const cdt=x=>x.d!=null?x.d:x.x;
 function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mx===mn){mx+=1;mn=Math.max(0,mn-1)}
  const X=i=>p.length===1?W/2:P+i*(W-2*P)/(p.length-1),Y=v=>H-22-(v-mn)*(H-46)/((mx-mn)||1);
  let d='';p.forEach((x,i)=>{d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.y).toFixed(1)+' '});
  const a=d+'L'+X(p.length-1).toFixed(1)+' '+(H-22)+' L'+X(0).toFixed(1)+' '+(H-22)+' Z',id='g'+uid();let dots='';
- p.forEach((x,i)=>{dots+='<circle data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(x.x)+': '+kg(x.y)+'</title></circle>'});
+ p.forEach((x,i)=>{dots+='<circle data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(cdt(x))+': '+kg(x.y)+'</title></circle>'});
  const l=p[p.length-1];
- return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".3"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path d="'+a+'" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'<text x="'+P+'" y="'+(H-6)+'">'+fd(p[0].x)+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(l.x)+'</text><text x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
+ return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".3"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path d="'+a+'" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
 function bars(p,lab,col){const W=340,H=100,P=26,mx=Math.max(1,...p.map(x=>x.y)),bw=Math.min(26,(W-2*P)/p.length-4);let b='';
  p.forEach((x,i)=>{const cx=p.length===1?W/2:P+i*(W-2*P)/(p.length-1),px=cx-bw/2,h=x.y/mx*(H-40);
-  b+='<rect data-i="'+i+'" x="'+px+'" y="'+(H-22-h)+'" width="'+bw+'" height="'+Math.max(2,h)+'" rx="4" fill="'+col+'" opacity=".85"><title>'+fd(x.x)+': '+ton(x.y)+'</title></rect>'});
- return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+P+'" y1="'+(H-22)+'" x2="'+(W-P)+'" y2="'+(H-22)+'" stroke="var(--ln)"/>'+b+'<text x="'+P+'" y="'+(H-6)+'">'+fd(p[0].x)+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(p[p.length-1].x)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
+  b+='<rect data-i="'+i+'" x="'+px+'" y="'+(H-22-h)+'" width="'+bw+'" height="'+Math.max(2,h)+'" rx="4" fill="'+col+'" opacity=".85"><title>'+fd(cdt(x))+': '+ton(x.y)+'</title></rect>'});
+ return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+P+'" y1="'+(H-22)+'" x2="'+(W-P)+'" y2="'+(H-22)+'" stroke="var(--ln)"/>'+b+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(p[p.length-1]))+'</text>')+'<text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
 
 /* ===== CHART CURSOR ===== */
 var MOL=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -1353,8 +1360,9 @@ function cbShow(box,cx){
   if(!pts||!pts.length)return;
   var r=box.getBoundingClientRect();if(!r.width)return;
   var vx=(cx-r.left)/r.width*340,best=0,bd=1e9,i,d;
-  for(i=0;i<pts.length;i++){d=Math.abs(26+pts[i].x*(340-52)-vx);if(d<bd){bd=d;best=i;}}
-  var p=pts[best],lx=(26+p.x*(340-52))/340*r.width;
+  var cxp=function(q,j){return typeof q.x==='number'?q.x:(pts.length>1?j/(pts.length-1):0)};
+  for(i=0;i<pts.length;i++){d=Math.abs(26+cxp(pts[i],i)*(340-52)-vx);if(d<bd){bd=d;best=i;}}
+  var p=pts[best],lx=(26+cxp(p,best)*(340-52))/340*r.width;
   var vl=box.querySelector('.cvl'),tip=box.querySelector('.ctip');
   vl.style.display='block';vl.style.left=lx+'px';
   var l2=(p.w!=null?fmtN(p.w)+' кг':'')+(p.w!=null&&p.v!=null?' · ':'')+(p.v!=null?fmtN(p.v)+' кг':'');
