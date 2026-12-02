@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-th="gr">
+<html lang="ru" data-th="gr" data-ui="v9">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -446,9 +446,134 @@ html.noanim .avhalo{animation:none}
 .seg3 .chip{flex:1;justify-content:center;text-align:center}
 .pbinstr{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.22);font-size:13px;line-height:1.45}
 .secH{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
-</style><body>
+/* UI v9: passes follow unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 — github.com/heydamir/unslop */
+/* --- base modifiers: воспроизводят старые инлайны в ОБОИХ видах --- */
+.c-ac{color:var(--ac)}.c-a2{color:var(--a2)}.c-tx{color:var(--tx)}.c-bad{color:var(--bad)}.c-gold{color:var(--gold)}.c-t2{color:var(--t2)}
+.it-n{font-style:normal}.ta-c{text-align:center}
+.fs-12{font-size:12px}.fs-13{font-size:13px}.w700{font-weight:700}
+.pad-9{padding:9px}.pad-1113{padding:11px 13px}
+.icw{display:contents}
+.ic-13 .ic{width:13px;height:13px}.ic-14 .ic{width:14px;height:14px}.ic-15 .ic{width:15px;height:15px}.ic-16 .ic{width:16px;height:16px}
+.ic-ac .ic{color:var(--ac)}.ic-info .ic{color:var(--info)}.ic-t2 .ic{color:var(--t2)}
+/* ===== 1 spacing ===== */
+html[data-ui=v9] .card{padding:16px;margin-bottom:12px}
+html[data-ui=v9] .card .card{padding:12px;margin-bottom:8px}
+html[data-ui=v9] .li,html[data-ui=v9] .lr{min-height:40px}
+html[data-ui=v9] .row{gap:8px}
+html[data-ui=v9] .chips{gap:8px}
+html[data-ui=v9] .sheet{padding:16px}
+html[data-ui=v9] .so{padding:12px 0}
+html[data-ui=v9] .wf{margin-bottom:14px}
+html[data-ui=v9] .wf .lb{font-size:13px;font-weight:500;color:var(--t2)}
+html[data-ui=v9] .wf .lb span{font-size:11px;color:var(--t3)}
+html[data-ui=v9] .scale{gap:4px}
+html[data-ui=v9] .scale button{height:40px;border-radius:8px;font-weight:500;font-size:18px;color:var(--t2);background:var(--s2);border:1px solid var(--ln);transition:background .14s var(--e),color .14s var(--e),border-color .14s var(--e)}
+html[data-ui=v9] .scale button.on{background:var(--ac);color:var(--ai);border-color:var(--ac);transform:none;box-shadow:none}
+/* ===== 2 color ===== */
+html[data-ui=v9]{--e:cubic-bezier(.22,1,.36,1);--sp:var(--e);--r:12px;--rs:8px;--tab:56px;
+ --ok:#4cc38a;--bad:#eb7578;--warn:#c9a24a;--info:#9399aa;--ac-ink:var(--ac)}
+html[data-ui=v9][data-th=pp],html[data-ui=v9][data-th=sky]{--ok:#107535;--bad:#ca2121;--warn:#7e6326;--info:#5e6678}
+html[data-ui=v9][data-th=gr]{--bg:#101114;--bg2:#14161a;--su:#1b1d23;--s2:#252931;--ln:#303540;--l2:#3d4451;--tx:#ebedef;--t2:#b0b5bf;--t3:#848b9a;--ac:#c8f04c}
+html[data-ui=v9][data-th=ne]{--bg:#101014;--bg2:#14151a;--su:#1b1c23;--s2:#252731;--ln:#303340;--l2:#3d4151;--tx:#ebecef;--t2:#b0b3bf;--t3:#84879a;--ac:#42d9f0}
+html[data-ui=v9][data-th=pp]{--bg:#f5f4f0;--bg2:#f9f8f6;--su:#fdfdfc;--s2:#f0efea;--ln:#e0ded1;--l2:#d5d2c3;--tx:#23211a;--t2:#545140;--t3:#716d56;--ac:#134fd2}
+html[data-ui=v9][data-th=gd]{--bg:#101014;--bg2:#14141a;--su:#1b1b23;--s2:#252531;--ln:#303040;--l2:#3d3d51;--tx:#ebebef;--t2:#b0b0bf;--t3:#86869c;--ac:#e3b459}
+html[data-ui=v9][data-th=fr]{--bg:#141210;--bg2:#1a1714;--su:#231f1b;--s2:#312b25;--ln:#403830;--l2:#51473d;--tx:#efedeb;--t2:#bfb8b0;--t3:#9a8f84;--ac:#f08b42}
+html[data-ui=v9][data-th=lag]{--bg:#101314;--bg2:#14181a;--su:#1b2023;--s2:#252e31;--ln:#303b40;--l2:#3d4b51;--tx:#ebeeef;--t2:#b0babf;--t3:#84939a;--ac:#42c2f0}
+html[data-ui=v9][data-th=elc]{--bg:#101114;--bg2:#14151a;--su:#1b1d23;--s2:#252831;--ln:#303440;--l2:#3d4351;--tx:#ebecef;--t2:#b0b4bf;--t3:#84899a;--ac:#42b8f0}
+html[data-ui=v9][data-th=dep]{--bg:#101114;--bg2:#14161a;--su:#1b1e23;--s2:#252a31;--ln:#303740;--l2:#3d4551;--tx:#ebedef;--t2:#b0b6bf;--t3:#848d9a;--ac:#f599cb}
+html[data-ui=v9][data-th=mag]{--bg:#141013;--bg2:#1a1418;--su:#231b20;--s2:#31252e;--ln:#40303b;--l2:#513d4b;--tx:#efebee;--t2:#bfb0ba;--t3:#9a8493;--ac:#e052a3}
+html[data-ui=v9][data-th=sky]{--bg:#f0f3f5;--bg2:#f6f8f9;--su:#fcfdfd;--s2:#eaeff0;--ln:#d1dde0;--l2:#c3d1d5;--tx:#1a2123;--t2:#425257;--t3:#586d74;--ac:#08749b}
+html[data-ui=v9][data-th=cu]{--bg:#101114;--bg2:#14151a;--su:#1b1c23;--s2:#252831;--ln:#303340;--l2:#3d4151;--tx:#ebecef;--t2:#b0b3bf;--t3:#84889a;--ac:var(--ca,#00ffff)}
+html[data-ui=v9] #amb,html[data-ui=v9] #grain{display:none}
+html[data-ui=v9] body,html[data-ui=v9] #app,html[data-ui=v9] #boot{background:var(--bg)}
+html[data-ui=v9] .card,html[data-ui=v9] .card.glow{box-shadow:none;border-color:var(--ln)}
+html[data-ui=v9] .btn{background:var(--ac);color:var(--ai);box-shadow:none;border-radius:10px;min-height:44px;font-weight:600}
+html[data-ui=v9] .btn.sec,html[data-ui=v9] .btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+html[data-ui=v9] .btn.dgr{background:var(--s2);color:var(--bad);border:1px solid var(--ln);box-shadow:none}
+html[data-ui=v9] .chip{border-radius:8px;font-weight:500;background:var(--s2);border:1px solid var(--ln);color:var(--t2);box-shadow:none;transition:color .14s var(--e),background .14s var(--e),border-color .14s var(--e)}
+html[data-ui=v9] .chip.on{background:var(--ac);color:var(--ai);border-color:var(--ac);box-shadow:none}
+html[data-ui=v9] .segbtn.on,html[data-ui=v9] .seg .on{background:var(--s2);color:var(--tx);border:1px solid var(--l2);box-shadow:none}
+html[data-ui=v9] .tc.on{border-color:var(--l2);box-shadow:none}
+html[data-ui=v9] .banner{background:var(--s2);border:1px solid var(--ln);border-radius:12px}
+html[data-ui=v9] .pr,html[data-ui=v9] .pt,html[data-ui=v9] .gc,html[data-ui=v9] .wbn{background:none;border:none;box-shadow:none;border-radius:6px;color:var(--t2);font-family:var(--fm);font-variant-numeric:tabular-nums}
+html[data-ui=v9] .c-a2{color:var(--ac-ink)}
+/* ===== 3 icons ===== */
+html[data-ui=v9] .ic{width:18px;height:18px;stroke-width:1.5}
+html[data-ui=v9] .icw{display:inline-flex;align-items:center}
+html[data-ui=v9] .icw .ic{width:16px;height:16px}
+html[data-ui=v9] .ic-ac .ic,html[data-ui=v9] .ic-info .ic,html[data-ui=v9] .ic-t2 .ic{color:inherit}
+html[data-ui=v9] .card h3 .ic{width:18px;height:18px;color:var(--t2)}
+/* ===== 4 copy ===== */
+html[data-ui=v9] .card h3,html[data-ui=v9] .kpi .k,html[data-ui=v9] .nt,html[data-ui=v9] .sheet label,
+html[data-ui=v9] .ac .g,html[data-ui=v9] .lv-lvl span,html[data-ui=v9] .lv-strip span,html[data-ui=v9] .lv-ctl label,
+html[data-ui=v9] .lv-pick .cap,html[data-ui=v9] .dnav .dt small{text-transform:none;letter-spacing:0;font-weight:500}
+html[data-ui=v9] .card h3{font-size:13px;color:var(--t2)}
+html[data-ui=v9] .kpi .k,html[data-ui=v9] .nt,html[data-ui=v9] .ac .g,html[data-ui=v9] .lv-strip span,html[data-ui=v9] .lv-pick .cap{font-size:12px;color:var(--t3)}
+html[data-ui=v9] .sheet label,html[data-ui=v9] .lv-ctl label{font-size:12px;color:var(--t2)}
+/* ===== 5 type ===== */
+html[data-ui=v9] body{font-family:var(--fb);font-size:15px;line-height:1.5}
+html[data-ui=v9] .big{font-family:var(--fb);font-size:22px;font-weight:500;line-height:1.2}
+html[data-ui=v9] .tiny,html[data-ui=v9] .sub,html[data-ui=v9] .hint,html[data-ui=v9] .empty p{font-size:13px;color:var(--t3)}
+html[data-ui=v9] .mono,html[data-ui=v9] .kpi .v{font-variant-numeric:tabular-nums}
+html[data-ui=v9] .kpi .v{font-family:var(--fm);font-size:28px;font-weight:500}
+html[data-ui=v9] .logo{font-weight:600}
+html[data-ui=v9] .card h3,html[data-ui=v9] .dnav .dt,html[data-ui=v9] .pdd .ix,html[data-ui=v9] .sheet h2,html[data-ui=v9] .lv-name,html[data-ui=v9] .lv-cel .bg2,html[data-ui=v9] .ctip b,html[data-ui=v9] .avrow .h,html[data-ui=v9] .pempty .big{font-family:var(--fb)}
+html[data-ui=v9] .w700{font-weight:500}
+/* ===== 6 layout ===== */
+html[data-ui=v9] #head{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);border-bottom:1px solid var(--ln)}
+html[data-ui=v9] #head .pill{height:28px;border-radius:8px;background:var(--su);border:1px solid var(--ln);color:var(--t2);box-shadow:none}
+html[data-ui=v9] #head .pill .dot{width:6px;height:6px}
+html[data-ui=v9] #head .logo{flex:0 0 auto;overflow:visible}
+html[data-ui=v9] #head .logo .logotx{flex:0 0 auto;overflow:visible;text-overflow:clip}
+html[data-ui=v9] #head .sp{flex:1 1 auto;min-width:4px}
+html[data-ui=v9] #head .pill{width:28px;padding:0;justify-content:center}
+html[data-ui=v9] #head .pill .pilltx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+html[data-ui=v9] #tabbar{height:56px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);border-top:1px solid var(--ln)}
+html[data-ui=v9] #tabbar button{font-size:10px;font-weight:500;color:var(--t3)}
+html[data-ui=v9] #tabbar button.on{color:var(--tx)}
+html[data-ui=v9] #tabbar button.on .ic{transform:none}
+html[data-ui=v9] #tabbar button.on::before{height:2px;width:20px;box-shadow:none;background:var(--ac)}
+html[data-ui=v9] .sheet{border-radius:16px 16px 0 0;background:var(--su);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+html[data-ui=v9] .sheet .grab{width:32px;height:4px;background:var(--l2)}
+/* ===== 7 details ===== */
+html[data-ui=v9] .card{border-radius:12px}
+html[data-ui=v9] input,html[data-ui=v9] textarea,html[data-ui=v9] select{border-radius:8px;background:var(--s2);border:1px solid var(--ln)}
+html[data-ui=v9] input:focus,html[data-ui=v9] textarea:focus,html[data-ui=v9] select:focus{outline:2px solid var(--ac);outline-offset:2px;box-shadow:none}
+html[data-ui=v9] .sw{width:40px;height:22px;border-radius:999px;background:var(--ln);border:1px solid var(--l2);transition:background .14s var(--e)}
+html[data-ui=v9] .sw::after{top:2px;left:2px;width:16px;height:16px;transition:left .14s var(--e),background .14s var(--e)}
+html[data-ui=v9] .sw.on{background:var(--ac);border-color:var(--ac)}
+html[data-ui=v9] .sw.on::after{left:20px;background:var(--ai)}
+html[data-ui=v9] .nt,html[data-ui=v9] .pr{border-radius:6px}
+html[data-ui=v9] .pad-1113{padding:12px}
+html[data-ui=v9] .pad-9{padding:8px}
+html[data-ui=v9] .btn.sm{min-height:36px;padding:8px 12px;font-size:13px;border-radius:8px}
+/* ===== 8 visuals ===== */
+html[data-ui=v9] .chart text{font-family:var(--fm);font-size:11px;fill:var(--t3)}
+html[data-ui=v9] .chart line{stroke:var(--ln)}
+html[data-ui=v9] .cvl{width:1px;border-left:1px solid var(--l2);background:none}
+html[data-ui=v9] .ctip{border-radius:8px;background:var(--su);border:1px solid var(--ln);box-shadow:0 1px 2px rgba(0,0,0,.05);font-family:var(--fm)}
+html[data-ui=v9] .avit,html[data-ui=v9] .avcrown{display:none}
+html[data-ui=v9] .avglow,html[data-ui=v9] .avhalo{display:none}
+html[data-ui=v9] .lv-hero::before,html[data-ui=v9] .lv-hero::after{display:none}
+html[data-ui=v9] .lv-fill::after{background:none}
+html[data-ui=v9] .lv-badge,html[data-ui=v9] .lv-ttl{background:var(--s2);color:var(--t2);border:1px solid var(--ln);box-shadow:none}
+html[data-ui=v9] .tc .pv{background:var(--bg)}
+.voll{display:flex;flex-direction:column;gap:8px}
+.volrow{display:flex;align-items:center;gap:8px;min-height:24px}
+.volrow .tiny{flex:0 0 52px}
+.voltk{flex:1;height:4px;border-radius:2px;background:var(--ln);overflow:hidden}
+.voltk i{display:block;height:100%;background:var(--t3);border-radius:2px}
+.voltk i.on{background:var(--ac)}
+.volvv{flex:0 0 64px;text-align:right;font-size:12px;color:var(--t2)}
+/* ===== 9 motion ===== */
+html[data-ui=v9] .btn:active,html[data-ui=v9] .chip:active,html[data-ui=v9] .tc:active,html[data-ui=v9] .cb:active{transform:scale(.98);transition:transform .14s var(--e)}
+html[data-ui=v9] .card,html[data-ui=v9] .chip,html[data-ui=v9] .btn{transition:color .14s var(--e),background .14s var(--e),border-color .14s var(--e),transform .14s var(--e)}
+html[data-ui=v9] .sheet{animation:su .32s var(--e)}
+html[data-ui=v9] #amb::before,html[data-ui=v9] #amb::after{animation:none}
+</style>
+<body>
 <div id="amb"></div><div id="grain"></div>
-<div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em style="color:var(--ac);font-style:normal">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
+<div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
 <div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
 <div id="tbar"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
 <script>
@@ -480,7 +605,10 @@ const PARTS=['Шея','Плечо Л','Плечо П','Локоть Л','Лок�
 const RET=[['never','Никогда'],[7,'1 неделя'],[14,'2 недели'],[30,'1 месяц'],[60,'2 месяца'],[90,'3 месяца'],[180,'Полгода'],[365,'1 год']];
 const PER=[['w',7,'Неделя'],['m',30,'Месяц'],['3m',90,'3 мес'],['6m',180,'Полгода'],['y',365,'Год'],['all',99999,'Всё']];
 const T4=['Руки','Ноги + плечи','Спина + бицепс','Грудь + трицепс'],T3=['Грудь + трицепс','Спина + бицепс','Ноги + плечи'],ARCC=200,RHC=400;
-const IC={db:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',home:'<path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9.5 21v-6h5v6"/>',book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20M8 7h8M8 11h5"/>',chart:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',lib:'<path d="M4 4h6v16H4zM10 8h6v12h-6zM16 5l4 .8L17.5 20 14 19.2"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',user:'<path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle cx="12" cy="7.5" r="4"/>',check:'<path d="M4.5 12.5l5 5 10-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v4l2.5 2M9.5 2.5h5M12 2.5V6"/>',flame:'<path d="M12 22c4.4 0 7-2.8 7-6.7 0-3.3-2.2-5.4-3.8-7.3C13.7 6.2 13 4.5 13 2c-3.2 1.8-4.3 4.6-4 7-1-.4-1.8-1.2-2.2-2.5C5.4 8.2 5 10.6 5 12.5 5 19.2 7.6 22 12 22z"/>',cup:'<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5H3.5v2A3.5 3.5 0 0 0 7 10.5M17 5h3.5v2A3.5 3.5 0 0 1 17 10.5M12 15v4M8 21h8M9 19h6"/>',edit:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM13.5 7.5l3 3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 17M16 12l2.5-2.5a3.5 3.5 0 0 0-5-5L11 7"/>',swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 10 4 4 0 0 1 17.5 18z"/>',down:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',up:'<path d="M12 21V9M7 14l5-5 5 5M4 4h16"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',warn:'<path d="M12 3L1.8 20.5h20.4zM12 9.5v5M12 17.6v.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.4"/>',heart:'<path d="M12 20.5S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 2.8C20.5 15 12 20.5 12 20.5z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',note:'<path d="M5 3h14v18l-3.5-2.5L12 21l-3.5-2.5L5 21zM9 8h6M9 12h6"/>',scale:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7a5 5 0 0 1 4.5 2.8L14 12h-4L7.5 9.8A5 5 0 0 1 12 7zM12 12l1.5-2.5"/>',undo:'<path d="M4 9h10a6 6 0 0 1 0 12h-4M4 9l4-4M4 9l4 4"/>',au:'<path d="M12 19V5M6 11l6-6 6 6"/>',ad:'<path d="M12 5v14M6 13l6 6 6-6"/>',reload:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7"/>',list:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+const IC={db:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',home:'<path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9.5 21v-6h5v6"/>',book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20M8 7h8M8 11h5"/>',chart:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',lib:'<path d="M4 4h6v16H4zM10 8h6v12h-6zM16 5l4 .8L17.5 20 14 19.2"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',user:'<path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle cx="12" cy="7.5" r="4"/>',check:'<path d="M4.5 12.5l5 5 10-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v4l2.5 2M9.5 2.5h5M12 2.5V6"/>',flame:'<path d="M12 22c4.4 0 7-2.8 7-6.7 0-3.3-2.2-5.4-3.8-7.3C13.7 6.2 13 4.5 13 2c-3.2 1.8-4.3 4.6-4 7-1-.4-1.8-1.2-2.2-2.5C5.4 8.2 5 10.6 5 12.5 5 19.2 7.6 22 12 22z"/>',cup:'<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5H3.5v2A3.5 3.5 0 0 0 7 10.5M17 5h3.5v2A3.5 3.5 0 0 1 17 10.5M12 15v4M8 21h8M9 19h6"/>',edit:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM13.5 7.5l3 3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 17M16 12l2.5-2.5a3.5 3.5 0 0 0-5-5L11 7"/>',swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 10 4 4 0 0 1 17.5 18z"/>',down:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',up:'<path d="M12 21V9M7 14l5-5 5 5M4 4h16"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',warn:'<path d="M12 3L1.8 20.5h20.4zM12 9.5v5M12 17.6v.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.4"/>',heart:'<path d="M12 20.5S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 2.8C20.5 15 12 20.5 12 20.5z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',note:'<path d="M5 3h14v18l-3.5-2.5L12 21l-3.5-2.5L5 21zM9 8h6M9 12h6"/>',scale:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7a5 5 0 0 1 4.5 2.8L14 12h-4L7.5 9.8A5 5 0 0 1 12 7zM12 12l1.5-2.5"/>',undo:'<path d="M4 9h10a6 6 0 0 1 0 12h-4M4 9l4-4M4 9l4 4"/>',au:'<path d="M12 19V5M6 11l6-6 6 6"/>',ad:'<path d="M12 5v14M6 13l6 6 6-6"/>',reload:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7"/>',list:'<path d="M4 6h16M4 12h16M4 18h16"/>'};IC.trophy='<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>';IC.target='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>';
+const v9=()=>document.documentElement.getAttribute('data-ui')==='v9';
+const sk=(e,i)=>v9()?I(i):e;
+const volList=p=>{if(!p||!p.length)return '';const q=p.slice(-8),mx=Math.max(1,...q.map(x=>x.y));return '<div class="tiny">Объём, кг · последние '+q.length+'</div><div class="voll">'+q.map(x=>'<div class="volrow"><span class="tiny">'+fd(x.d)+'</span><span class="voltk"><i class="'+(x.y===mx?'on':'')+'" style="width:'+Math.round(x.y/mx*100)+'%"></i></span><span class="mono volvv">'+ton(x.y)+'</span></div>').join('')+'</div>'};
 const I=(n,s)=>'<svg class="ic" viewBox="0 0 24 24"'+(s?' style="'+s+'"':'')+'>'+(IC[n]||'')+'</svg>';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -677,7 +805,7 @@ async function save(force){
   await cSet(NS+'_meta',JSON.stringify(nm));
   for(let i=n;i<before;i++){try{await cDel(K(g,i));await wait(45)}catch(e){}}
   U.last=Date.now();lastJ=j;lastE='';lastMetaTs=nm.ts;ls(NS+'_unsaved','0');const back=errs>0||safe;errs=0;if(force)safe=false;setCS('ok');clearTimeout(rT);
-  if(back){toast('ok','cloud','Связь с облаком восстановлена — всё сохранено ✓');render(true)}
+  if(back){toast('ok','cloud',(v9()?'Связь с облаком восстановлена — всё сохранено':'Связь с облаком восстановлена — всё сохранено ✓'));render(true)}
  }catch(e){dirty=true;lastE=String(e.message||e);errs++;setCS('err');
   if(errs===1)toast('err','warn','Облако не ответило ('+eh(lastE)+'). Копия на телефоне есть, повторю сам.',6000);
   clearTimeout(rT);rT=setTimeout(()=>{if(dirty&&CS&&!safe)save()},errs<3?15000:45000)}
@@ -685,7 +813,7 @@ async function save(force){
 async function probe(){if(!CS){toast('warn','warn',oldTG?'Нужен Telegram 6.9+ для облака':'Открой приложение внутри Telegram');return}
  setCS('saving');
  try{const k=NS+'_probe',v='ok'+Date.now();await cSet(k,v);const g=await cGet(k);try{await cDel(k)}catch(e){}
-  if(g!==v)throw new Error('read-mismatch');toast('ok','cloud','Проверка прошла: запись и чтение работают ✓');setCS(errs?'err':'ok');if(dirty&&!safe)save()
+  if(g!==v)throw new Error('read-mismatch');toast('ok','cloud',(v9()?'Проверка прошла: запись и чтение работают':'Проверка прошла: запись и чтение работают ✓'));setCS(errs?'err':'ok');if(dirty&&!safe)save()
  }catch(e){lastE=String(e.message||e);setCS('err');toast('err','warn','Проверка не прошла: '+eh(lastE),6500)}}
 async function reread(){if(!CS){toast('warn','warn','Облако доступно только в Telegram');return}
  toast('ok','cloud','Читаю облако ещё раз…',2200);
@@ -693,7 +821,7 @@ async function reread(){if(!CS){toast('warn','warn','Облако доступн
    if(r.state){const vv=Math.max(+((r.state.v)||0),+((r.meta&&r.meta.v)||0));
     if(vv>8){safe=true;setCS('err');toast('warn','warn','Облако новее приложения (v'+vv+') — запись остановлена.',8000);return}
     lastMetaTs=(r.meta&&r.meta.ts)||0;const d=blank();d.cfg={...S.cfg};merge(d,r.state);merge(d,S);S={...S,...d,cfg:{...S.cfg,...d.cfg}};normalize();if(!S.rh.length)rebuild();
-   safe=false;errs=0;lastE='';XPC.sig='';plan(400);render(true);toast('ok','cloud','Облако прочитано, данные объединены ✓')}
+   safe=false;errs=0;lastE='';XPC.sig='';plan(400);render(true);toast('ok','cloud',(v9()?'Облако прочитано, данные объединены':'Облако прочитано, данные объединены ✓'))}
   else if(r.fail){safe=true;setCS('err');toast('err','warn','Облако ответило, но данные не читаются. Запись приостановлена для защиты.',6500)}
   else{safe=false;plan(400);toast('ok','cloud','Облако пусто — сохраняю текущие данные')}
  }catch(e){lastE=String(e.message||e);toast('err','warn','Не вышло: '+eh(lastE),6000)}}
@@ -709,8 +837,20 @@ function flush(){try{if(pend){const q=pend;pend=null;clearTimeout(dT);commitSet(
 
 /* ---- ТЕМЫ / ЭФФЕКТЫ ---- */
 function glow(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return'rgba(0,255,255,.16)';const v=parseInt(m[1],16);return'rgba('+(v>>16&255)+','+(v>>8&255)+','+(v&255)+',.16)'}
-function theme(save){AV_CACHE={};const e=document.documentElement;e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
- e.style.setProperty('--ca',S.cfg.a||'#00ffff');e.style.setProperty('--ci',S.cfg.i||'#ff0000');e.style.setProperty('--cg',glow(S.cfg.a));
+function acInk(e){const g=n=>{const v=(getComputedStyle(e).getPropertyValue(n)||'').trim();return /^#[0-9a-f]{6}$/i.test(v)?v:null};
+ if(!(e.getAttribute('data-ui')==='v9'&&S.cfg.th==='cu')){e.style.removeProperty('--ai');e.style.removeProperty('--ac-ink');return}
+ const ac=g('--ac')||(S.cfg.a||'#00ffff'),bg=g('--bg'),su=g('--su');
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+ const L=h=>{const c=rgb(h).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const mix=(a,b,p)=>{const A=rgb(a),B=rgb(b);return '#'+A.map((v,i)=>Math.round(v*p+B[i]*(1-p)).toString(16).padStart(2,'0')).join('')};
+ e.style.setProperty('--ai',cr('#14120e',ac)>=cr('#f5f4f0',ac)?'#14120e':'#f5f4f0');
+ if(!bg||!su)return;
+ const toward=L(bg)<.5?'#ffffff':'#000000';let ink=ac;
+ for(let i=1;i<=9;i++){const c=mix(ac,toward,i/10);ink=c;if(cr(c,bg)>=4.5&&cr(c,su)>=4.5)break}
+ e.style.setProperty('--ac-ink',ink)}
+function theme(save){AV_CACHE={};const e=document.documentElement;if(S.cfg.ui===0)e.removeAttribute('data-ui');else e.dataset.ui='v9';e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
+ e.style.setProperty('--ca',S.cfg.a||'#00ffff');e.style.setProperty('--ci',S.cfg.i||'#ff0000');e.style.setProperty('--cg',glow(S.cfg.a));acInk(e);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=cv('--bg');tgc();if(save)plan()}
 function cycle(){const ids=TH.map(t=>t.id);S.cfg.th=ids[(ids.indexOf(S.cfg.th)+1)%ids.length];theme(true);vib('sel');toast('ok','moon','Тема: '+TH.find(t=>t.id===S.cfg.th).n,1700);render(true)}
 function toast(k,ic,tx,ms,undo){const r=$('#tr'),el=document.createElement('div');el.className='toast '+k;
@@ -738,7 +878,7 @@ function acRender(c){const inp=$('[data-ac="'+c+'"]'),box=$('#ab-'+c);if(!inp||!
   for(const e of bg[g])h+='<button data-act="pick" data-c="'+c+'" data-n="'+esc(e.n)+'">'+esc(e.n)+'<span class="tiny">'+(e.rest?e.rest+'с':'')+'</span></button>'}
  if(!m.length){const f=S.lib.map(e=>[lev(q,norm(e.n)),e]).filter(z=>z[0]<=2&&q.length>=4).sort((a,b)=>a[0]-b[0])[0];
   if(f)h+='<button class="fz" data-act="pick" data-c="'+c+'" data-n="'+esc(f[1].n)+'">Похоже на «'+esc(f[1].n)+'» — взять его?</button>';
-  h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(inp.value.trim())+'">'+I('plus','width:16px;height:16px')+'Создать «'+esc(inp.value.trim())+'»</button>'}
+  h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(inp.value.trim())+'">'+'<i class="icw ic-16">'+I('plus')+'</i>'+'Создать «'+esc(inp.value.trim())+'»</button>'}
  box.innerHTML=h;box.hidden=false}
 const acHide=()=>$$('.ac').forEach(b=>b.hidden=true);
 
@@ -1226,51 +1366,51 @@ function wbAuto(){const t=today(),d=U.wd=U.wd||{...(S.wb[t]||{})},c=$('#wc');if(
  if(Object.keys(r).length)S.wb[t]=r;else delete S.wb[t];plan(500)}
 
 function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S.days[t]&&S.days[t].length&&!S.fin[t];
- let h='<div class="row" style="margin-bottom:13px"><div><div class="tiny" style="text-transform:uppercase;letter-spacing:.1em;font-weight:800">'+ff(t)+'</div><div class="big">Привет, '+esc(getName())+'</div></div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
+ let h='<div class="row" style="margin-bottom:13px"><div>'+(v9()?'<div class="big">Сегодня, '+pd(t).getDate()+' '+MO[pd(t).getMonth()]+'</div>'+(getName()?'<div class="fs-13 c-t2">'+esc(getName())+'</div>':''):'<div class="tiny" style="text-transform:uppercase;letter-spacing:.1em;font-weight:800">'+ff(t)+'</div><div class="big">Привет, '+esc(getName())+'</div>')+'</div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
  if(!CS)h+='<div class="banner">'+I('warn')+'<span class="sp">'+(oldTG?'Telegram старше 6.9 — облако недоступно. Обнови Telegram; пока данные на телефоне.':'Облако доступно только внутри Telegram. Пока данные на телефоне.')+'</span></div>';
  else if(safe)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отдало данные. Показана копия с телефона, запись приостановлена для защиты.</span><button class="btn sec sm" data-act="reread">Повторить</button></div>';
  else if(errs)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отвечает ('+esc(eh(lastE))+'). Копия на телефоне есть, повторяю сам.</span><button class="btn sec sm" data-act="retry">Повторить</button></div>';
  h+=homeWidget();
- h+='<div class="card '+(w&&!U.we?'':'glow')+'"><h3>'+I('heart')+'Как ты сегодня?<span class="sp"></span>'+(w&&!U.we?'<span class="tiny">записано ✓</span>':'')+'</h3>';
- if(w&&!U.we)h+=wbSum(w)+'<div class="row" style="margin-top:9px"><button class="btn sec sm" data-act="wedit">'+I('edit','width:15px;height:15px')+'Изменить</button></div>';
- else{const c=U.wd||w||{};h+=sc('sl','Сон','😴 → 😇',c.sl)+sc('en','Энергия','🪫 → ⚡',c.en)+sc('st','Самочувствие','плохо → отлично',c.st);
+ h+='<div class="card '+(w&&!U.we?'':'glow')+'"><h3>'+I('heart')+'Как ты сегодня?<span class="sp"></span>'+(w&&!U.we?(v9()?'<span class="tiny">записано</span>':'<span class="tiny">записано ✓</span>'):'')+'</h3>';
+ if(w&&!U.we)h+=wbSum(w)+'<div class="row" style="margin-top:9px"><button class="btn sec sm" data-act="wedit">'+'<i class="icw ic-15">'+I('edit')+'</i>'+'Изменить</button></div>';
+ else{const c=U.wd||w||{};h+=sc('sl','Сон',v9()?'мало → отдохнул':'😴 → 😇',c.sl)+sc('en','Энергия',v9()?'пусто → полон':'🪫 → ⚡',c.en)+sc('st','Самочувствие','плохо → отлично',c.st);
   const dc=c.dc||[];
-  h+='<div class="wf"><div class="lb">Дискомфорт / боль <span>'+(dc.length?dc.length+' '+pl(dc.length,'зона','зоны','зон'):'нет')+'</span></div><div class="chips">'+dc.map((x,i)=>'<span class="pt">'+esc(x.p)+' · '+x.v+'/10 <span class="x" data-act="pdel" data-i="'+i+'">✕</span></span>').join('')+'<button class="chip mini" data-act="padd">'+I('plus','width:13px;height:13px')+'Добавить</button></div></div>';
+  h+='<div class="wf"><div class="lb">Дискомфорт / боль <span>'+(dc.length?dc.length+' '+pl(dc.length,'зона','зоны','зон'):'нет')+'</span></div><div class="chips">'+dc.map((x,i)=>'<span class="pt">'+esc(x.p)+' · '+x.v+'/10 <span class="x" data-act="pdel" data-i="'+i+'">'+sk('✕','x')+'</span></span>').join('')+'<button class="chip mini" data-act="padd">'+'<i class="icw ic-13">'+I('plus')+'</i>'+'Добавить</button></div></div>';
   h+='<div class="wf"><div class="lb">Комментарий</div><textarea id="wc" placeholder="Как тело? Что беспокоит?">'+esc(c.c||'')+'</textarea></div><button class="btn wide" data-act="wsave">'+I('check')+'Готово</button>'}
  h+='</div>';
  if(act){const tot=S.days[t].length,dn=S.days[t].filter(e=>e.s.length).length;
   h+='<div class="card glow"><div class="row"><div class="ring">'+ring(tot?Math.round(dn/tot*100):0,52,cv('--ac'))+'<div class="pc">'+dn+'/'+tot+'</div></div><div class="sp"><b>Тренировка идёт</b><div class="sub">'+dn+' из '+tot+' · '+ton(tonn(t))+'</div></div><button class="btn" data-act="go">'+I('play')+'Продолжить</button></div></div>'}
- else if(S.fin[t])h+='<div class="card"><div class="row"><span class="fin">'+I('check','width:14px;height:14px')+'Сегодня завершена</span><div class="sp"></div><button class="btn sec sm" data-act="go">Открыть</button></div></div>';
- h+='<div class="card"><h3>'+I('bolt')+'Быстрый старт</h3><div class="ol">'+(S.prog.length?'<button data-act="next">'+I('play','color:var(--ac)')+'<span>День программы: <b>'+esc(nx?nx.name:'—')+'</b></span><span class="tiny">с подтверждением</span></button>':'<button data-act="pnew">'+I('cal','color:var(--ac)')+'<span>Собрать программу</span><span class="tiny">1–7 дней</span></button>')+'<button data-act="repeat">'+I('undo','color:var(--info)')+'<span>Повторить прошлую тренировку</span></button><button data-act="empty">'+I('plus','color:var(--t2)')+'<span>Пустая тренировка</span></button></div></div>';
+ else if(S.fin[t])h+='<div class="card"><div class="row"><span class="fin">'+'<i class="icw ic-14">'+I('check')+'</i>'+'Сегодня завершена</span><div class="sp"></div><button class="btn sec sm" data-act="go">Открыть</button></div></div>';
+ h+='<div class="card"><h3>'+I('bolt')+'Быстрый старт</h3><div class="ol">'+(S.prog.length?'<button data-act="next">'+'<i class="icw ic-ac">'+I('play')+'</i>'+'<span>День программы: <b>'+esc(nx?nx.name:'—')+'</b></span><span class="tiny">с подтверждением</span></button>':'<button data-act="pnew">'+'<i class="icw ic-ac">'+I('cal')+'</i>'+'<span>Собрать программу</span><span class="tiny">1–7 дней</span></button>')+'<button data-act="repeat">'+'<i class="icw ic-info">'+I('undo')+'</i>'+'<span>Повторить прошлую тренировку</span></button><button data-act="empty">'+'<i class="icw ic-t2">'+I('plus')+'</i>'+'<span>Пустая тренировка</span></button></div></div>';
  if(!S.prog.length)h+='<div class="card pempty"><div class="big">Программы пока нет</div><div class="sub">Создай 1–7 дней и наполни их упражнениями</div><button class="btn" data-act="pnew">Создать программу</button></div>';
  else{
  h+='<div class="card"><h3>'+I('cal')+'Программа · '+S.prog.length+' '+pl(S.prog.length,'день','дня','дней')+'<span class="sp"></span><button class="ib '+(U.pe?'on':'')+'" data-act="pe">'+I('edit')+'</button></h3>';
  S.prog.forEach((p,i)=>{h+='<div class="pdd '+(i===S.cfg.nx?'nx':'')+'"><span class="ix">'+(i+1)+'</span><div class="sp"><div class="pn">'+esc(p.name)+' '+(i===S.cfg.nx?'<span class="nt">· следующий</span>':'')+'</div><div class="pc">'+p.ex.length+' '+pl(p.ex.length,'упражнение','упражнения','упражнений')+'</div></div>'+(U.pe?'<button class="ib" data-act="pu" data-i="'+i+'">'+I('au')+'</button><button class="ib" data-act="pdn" data-i="'+i+'">'+I('ad')+'</button><button class="ib" data-act="pedit" data-i="'+i+'">'+I('edit')+'</button><button class="ib" data-act="prm" data-i="'+i+'">'+I('trash')+'</button>':'<button class="btn ghost sm" data-act="start" data-i="'+i+'">Начать</button>')+'</div>'});
- if(U.pe){if(S.prog.length<7)h+='<button class="btn ghost wide" data-act="padd2">'+I('plus','width:15px;height:15px')+'Добавить день (спросит подтверждение)</button>';h+='<button class="btn dgr wide" data-act="pclr" style="margin-top:8px">'+I('trash','width:15px;height:15px')+'Очистить программу</button>'}
+ if(U.pe){if(S.prog.length<7)h+='<button class="btn ghost wide" data-act="padd2">'+'<i class="icw ic-15">'+I('plus')+'</i>'+'Добавить день (спросит подтверждение)</button>';h+='<button class="btn dgr wide" data-act="pclr" style="margin-top:8px">'+'<i class="icw ic-15">'+I('trash')+'</i>'+'Очистить программу</button>'}
  h+='</div>';
  }
- h+='<div class="card"><h3>'+I('flame')+'Активность<span class="sp"></span><span class="tiny">'+mcount()+' трен. за месяц</span></h3>'+heat(15)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono" style="color:var(--a2)">'+st+' нед.</b> подряд · нажми на день, чтобы открыть</div></div>';
+ h+='<div class="card"><h3>'+I('flame')+'Активность<span class="sp"></span><span class="tiny">'+mcount()+' трен. за месяц</span></h3>'+heat(15)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+st+' нед.</b> подряд · нажми на день, чтобы открыть</div></div>';
  const bw=S.bw[t],ks=Object.keys(S.bw).sort();
  h+='<div class="card"><h3>'+I('scale')+'Вес тела</h3><div class="row"><input id="bq" class="mono" inputmode="decimal" style="flex:1" placeholder="'+(bw?kg(bw):'например 57,5')+'" value="'+(bw?kg(bw):'')+'"><span class="sub">кг</span><button class="btn sm" data-act="bq">Записать</button></div>'+(ks.length?'<div class="tiny" style="margin-top:7px">Последний: '+kg(S.bw[ks[ks.length-1]])+' кг · '+fd(ks[ks.length-1])+'</div>':'')+'</div>';
  return h}
 
 function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
  let h='<div class="dnav"><button class="ib" data-act="prevd">'+I('left')+'</button><div class="dt">'+(d===today()?'Сегодня':ff(d))+'<small>'+(d===today()?ff(d):d)+'</small></div><button class="ib" data-act="nextd" '+(d>=today()?'disabled style="opacity:.3"':'')+'>'+I('chev')+'</button><button class="ib" data-act="td">'+I('cal')+'</button></div>';
- if(fin)h+='<div class="row" style="margin-bottom:9px"><span class="fin">'+I('check','width:14px;height:14px')+'Тренировка завершена</span><div class="sp"></div><button class="btn ghost sm" data-act="reopen">Открыть снова</button></div>';
+ if(fin)h+='<div class="row" style="margin-bottom:9px"><span class="fin">'+'<i class="icw ic-14">'+I('check')+'</i>'+'Тренировка завершена</span><div class="sp"></div><button class="btn ghost sm" data-act="reopen">Открыть снова</button></div>';
  h+='<div class="mk '+(mk&&mk.i?'st':'')+'">'+I(mk&&mk.i?'star':'note')+'<div class="sp">'+(mk&&mk.t?esc(mk.t):'<span class="tiny">Заметка к этому дню…</span>')+'</div><button class="ib" data-act="mk">'+I('edit')+'</button></div>';
- if(U.ssm)h+='<div class="card glow" style="padding:11px 13px"><div class="row">'+I('link','color:var(--ac)')+'<b style="font-size:13px">Выбери упражнения</b><div class="sp"></div><button class="btn sm" data-act="ssmake" '+(U.sss.length<2?'disabled':'')+'>Объединить ('+U.sss.length+')</button><button class="ib" data-act="ssx">'+I('x')+'</button></div></div>';
- if(!ex.length)h+='<div class="card"><div class="empty">'+I('db')+'<p>В этот день пусто. Добавь первое упражнение ниже — или начни день программы на вкладке «Сегодня».</p></div></div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono" style="color:var(--a2)">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
+ if(U.ssm)h+='<div class="card glow pad-1113"><div class="row">'+'<i class="icw ic-ac">'+I('link')+'</i>'+'<b class="fs-13">Выбери упражнения</b><div class="sp"></div><button class="btn sm" data-act="ssmake" '+(U.sss.length<2?'disabled':'')+'>Объединить ('+U.sss.length+')</button><button class="ib" data-act="ssx">'+I('x')+'</button></div></div>';
+ if(!ex.length)h+='<div class="card"><div class="empty">'+I('db')+'<p>В этот день пусто. Добавь первое упражнение ниже — или начни день программы на вкладке «Сегодня».</p></div></div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
  else{const bs=bests();let i=0;
   while(i<ex.length){const g=ex[i].ss;
    if(g){let j=i;while(j<ex.length&&ex[j].ss===g)j++;
-    h+='<div class="rail"><div class="rh">'+I('link','width:14px;height:14px')+'Суперсет · отдых после A'+(j-i)+'<div class="sp"></div><button class="ib" data-act="ssclr" data-g="'+g+'">'+I('x')+'</button></div>';
+    h+='<div class="rail"><div class="rh">'+'<i class="icw ic-14">'+I('link')+'</i>'+'Суперсет · отдых после A'+(j-i)+'<div class="sp"></div><button class="ib" data-act="ssclr" data-g="'+g+'">'+I('x')+'</button></div>';
     for(let k=i;k<j;k++)h+=exCard(ex[k],k,d,'A'+(k-i+1),bs);h+='</div>';i=j}
    else{h+=exCard(ex[i],i,d,null,bs);i++}}
-  h+='<div class="card" style="padding:11px 13px"><div class="row"><div class="sub"><b class="mono">'+ex.length+'</b> упр. · <b class="mono">'+nsets(d)+'</b> подх. · <b class="mono">'+ton(tonn(d))+'</b></div><div class="sp"></div>'+(!fin?'<button class="btn sm" data-act="fin">'+I('check','width:15px;height:15px')+'Завершить</button>':'')+'</div></div>'}
- h+='<div class="card" style="overflow:visible"><h3>'+I('plus')+'Добавить упражнение</h3>'+acw('day','Название или группа мышц, например «спина»…')+'<div class="row" style="margin-top:9px"><button class="btn ghost sm" data-act="ssm">'+I('link','width:14px;height:14px')+'Собрать суперсет</button><div class="sp"></div><span class="tiny">регистр и «е/ё» не важны</span></div></div>';
+  h+='<div class="card pad-1113"><div class="row"><div class="sub"><b class="mono">'+ex.length+'</b> упр. · <b class="mono">'+nsets(d)+'</b> подх. · <b class="mono">'+ton(tonn(d))+'</b></div><div class="sp"></div>'+(!fin?'<button class="btn sm" data-act="fin">'+'<i class="icw ic-15">'+I('check')+'</i>'+'Завершить</button>':'')+'</div></div>'}
+ h+='<div class="card" style="overflow:visible"><h3>'+I('plus')+'Добавить упражнение</h3>'+acw('day','Название или группа мышц, например «спина»…')+'<div class="row" style="margin-top:9px"><button class="btn ghost sm" data-act="ssm">'+'<i class="icw ic-14">'+I('link')+'</i>'+'Собрать суперсет</button><div class="sp"></div><span class="tiny">регистр и «е/ё» не важны</span></div></div>';
  return h}
 function exCard(e,i,d,lab,bs){const L=lib(e.n)||{g:'',t:'',s:''},p=prev(e.n,d),b=bs[norm(e.n)],rec=b&&b.d===d,sel=U.sss.includes(i);
- let h='<div class="ex '+(sel?'sel':'')+'" id="ex-'+i+'"><div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'<button class="ck '+(sel?'dn':'')+'" data-act="sssel" data-i="'+i+'" style="width:34px;height:34px">'+I('check')+'</button>':'')+(!U.ssm&&!e.ss?'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>':'')+'<div class="sp"><div class="nm">'+esc(e.n)+' '+(rec?'<span class="pr">🏆 рекорд</span>':'')+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">🎯 '+esc(L.t)+'</span>':'')+(L.s?'<span class="tiny">+ '+esc(L.s)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
+ let h='<div class="ex '+(sel?'sel':'')+'" id="ex-'+i+'"><div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'<button class="ck '+(sel?'dn':'')+'" data-act="sssel" data-i="'+i+'" style="width:34px;height:34px">'+I('check')+'</button>':'')+(!U.ssm&&!e.ss?'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>':'')+'<div class="sp"><div class="nm">'+esc(e.n)+' '+(rec?'<span class="pr">'+sk('🏆','trophy')+' рекорд</span>':'')+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">'+sk('🎯','target')+' '+esc(L.t)+'</span>':'')+(L.s?'<span class="tiny">+ '+esc(L.s)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
  if(p)h+='<div class="hint">прошлый раз ('+fd(p.d)+'): '+esc(p.ex.s.map(x=>kg(x[0])+'×'+x[1]).join(' · '))+'</div>';
  e.s.forEach((s,j)=>{h+=row(i,j,s,true)});
  h+=row(i,e.s.length,null,false,p,e);
@@ -1293,13 +1433,13 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  for(const d in S.days)for(const e of S.days[d]){if(!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';if(!gl[g]||d>gl[g])gl[g]=d}
  const recs=S.rh.filter(r=>r.d>=c);
  let h='<div class="chips" style="margin-bottom:11px">'+PER.map(p=>'<button class="chip '+(S.cfg.sp===p[0]?'on':'')+'" data-act="per" data-p="'+p[0]+'">'+p[2]+'</button>').join('')+'</div>';
- h+='<div class="card"><h3>'+I('chart')+'Итоги · '+PER.find(p=>p[0]===S.cfg.sp)[2].toLowerCase()+'</h3><div class="kpi"><div><div class="v mono">'+ds.length+'</div><div class="k">тренировок</div></div><div><div class="v mono">'+sets+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tn)+'</div><div class="k">тоннаж</div></div><div><div class="v mono" style="color:var(--gold)">'+recs.length+' 🏆</div><div class="k">рекордов</div></div></div></div>';
+ h+='<div class="card"><h3>'+I('chart')+'Итоги · '+PER.find(p=>p[0]===S.cfg.sp)[2].toLowerCase()+'</h3><div class="kpi"><div><div class="v mono">'+ds.length+'</div><div class="k">тренировок</div></div><div><div class="v mono">'+sets+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tn)+'</div><div class="k">тоннаж</div></div><div><div class="v mono c-gold">'+recs.length+' '+sk('🏆','trophy')+'</div><div class="k">рекордов</div></div></div></div>';
  const sd=rangeDays('sets'),gsL={};let localSets=0;
  for(const d in sd){const arr=sd[d]||[];for(const e of arr){if(!e.s||!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';localSets+=e.s.length;gsL[g]=(gsL[g]||0)+e.s.length}}
  const G=groups(),all=[...G,'Без группы'].filter(g=>gsL[g]||S.lib.some(e=>(e.g||'Без группы')===g)),mx=Math.max(1,...Object.values(gsL));
  h+='<div class="card"><h3>'+I('db')+'Мышцы · подходы</h3>'+rangeChips('sets');
  for(const g of all){const n=gsL[g]||0,co=gcol(g==='Без группы'?'':g);
-  h+='<div class="br"><span class="bl"><span class="gd" style="background:'+co+'"></span>'+esc(g)+'</span><div class="tk"><div class="fi" style="width:'+Math.round(n/mx*100)+'%;background:linear-gradient(90deg,color-mix(in srgb,'+co+' 55%,transparent),'+co+')"></div></div><span class="bv">'+n+'</span></div>'}
+  h+='<div class="br"><span class="bl"><span class="gd" style="background:'+co+'"></span>'+esc(g)+'</span><div class="tk"><div class="fi" style="width:'+Math.round(n/mx*100)+'%;background:'+(v9()?co:'linear-gradient(90deg,color-mix(in srgb,'+co+' 55%,transparent),'+co+')')+'"></div></div><span class="bv">'+n+'</span></div>'}
  const wr=[],spanD=(function(){const k=(U.ranges&&U.ranges.sets)||'30d';return k==='all'?9999:({'7d':7,'30d':30,'3m':91,'6m':182,'1y':365})[k]||30})();
  if(spanD>=28)for(const g of G){const n=gsL[g]||0,sh=localSets?n/localSets:0;
   if(!n)wr.push(['cool',g+': 0 подходов за период. Давно не тренировалась.']);
@@ -1310,28 +1450,28 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  const names=[...new Set(Object.values(S.days).flat().map(e=>e.n))];
  if(!U.sx||!names.includes(U.sx)){const u=usage();U.sx=names.sort((a,b)=>(u[norm(b)]||0)-(u[norm(a)]||0))[0]||null}
  if(U.sx&&U.sx.indexOf('undefined')>=0)U.sx=null;
- h+='<div class="card" style="overflow:visible"><h3>'+I('chart')+'Прогресс упражнения</h3>'+acw('stat',U.sx||'Выбери упражнение…','ac-stat')+'<div class="tiny" style="margin:6px 0 9px">Сейчас: <b style="color:var(--tx)">'+esc(U.sx||'—')+'</b></div>'+rangeChips('chart');
+ h+='<div class="card" style="overflow:visible"><h3>'+I('chart')+'Прогресс упражнения</h3>'+acw('stat',U.sx||'Выбери упражнение…','ac-stat')+'<div class="tiny" style="margin:6px 0 9px">Сейчас: <b class="c-tx">'+esc(U.sx||'—')+'</b></div>'+rangeChips('chart');
  if(U.sx){const q=norm(U.sx),rd=rangeDays('chart'),raw=[];
   for(const d of Object.keys(S.days).sort()){if(!rd[d])continue;const e=S.days[d].find(x=>norm(x.n)===q);if(!e||!e.s.length)continue;
    let mw=0,v=0;for(const s of e.s){mw=Math.max(mw,s[0]);v+=s[0]*s[1]}raw.push({d:d,w:mw,v:v})}
   const n=raw.length;
   const pw=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.w}));
   const pv=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.v}));
-  if(n){h+=chartWrap('exline',line(pw,'Макс. вес, кг',cv('--ac')),pw)+'<div class="dv"></div>'+chartWrap('exbars',bars(pv,'Объём, кг',cv('--info')),pv);
-   const b=best(U.sx);h+='<div class="row" style="margin-top:9px"><span class="pr">🏆 '+kg(b.w)+' кг</span><span class="tiny">'+(b.d?fd(b.d)+' · '+b.r+' повт':'')+' · за всё время</span></div>'}
+  if(n){h+=chartWrap('exline',line(pw,'Макс. вес, кг',cv('--ac')),pw)+'<div class="dv"></div>'+(v9()?volList(pv):chartWrap('exbars',bars(pv,'Объём, кг',cv('--info')),pv));
+   const b=best(U.sx);h+='<div class="row" style="margin-top:9px"><span class="pr">'+sk('🏆','trophy')+' '+kg(b.w)+' кг</span><span class="tiny">'+(b.d?fd(b.d)+' · '+b.r+' повт':'')+' · за всё время</span></div>'}
   else h+='<div class="tiny">За этот период упражнение не встречалось.</div>'}
  h+='</div><div class="card"><h3>'+I('cup')+'Рекорды · макс. вес</h3>';
  const bs=Object.values(bests()).sort((a,b)=>b.d.localeCompare(a.d));
  if(!bs.length)h+='<div class="tiny">Пока нет записанных подходов.</div>';
- else{const rows=bs.slice(0,20).map(b=>'<div class="lr"><span class="gd" style="background:'+gcol((lib(b.n)||{}).g)+'"></span><span class="sp" style="font-weight:700">'+esc(b.n)+'</span><span class="mono" style="color:var(--gold)">'+kg(b.w)+' кг</span><span class="tiny">'+fd(b.d)+'</span></div>');h+=foldList('rec',rows)}
+ else{const rows=bs.slice(0,20).map(b=>'<div class="lr"><span class="gd" style="background:'+gcol((lib(b.n)||{}).g)+'"></span><span class="sp w700">'+esc(b.n)+'</span><span class="mono c-gold">'+kg(b.w)+' кг</span><span class="tiny">'+fd(b.d)+'</span></div>');h+=foldList('rec',rows)}
  if(recs.length){h+='<div class="dv"></div><div class="tiny" style="margin-bottom:5px">Новые рекорды за период:</div>';
-  const rows=recs.slice(-20).reverse().map(r=>'<div class="lr"><span>🏆</span><span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг × '+r.r+'</span><span class="tiny">'+fd(r.d)+'</span></div>');h+=foldList('recnew',rows)}
- h+='</div><div class="card"><h3>'+I('scale')+'Вес тела<span class="sp"></span><button class="btn sec sm" data-act="bwadd">'+I('plus','width:14px;height:14px')+'Запись</button></h3>';
+  const rows=recs.slice(-20).reverse().map(r=>'<div class="lr"><span>'+sk('🏆','trophy')+'</span><span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг × '+r.r+'</span><span class="tiny">'+fd(r.d)+'</span></div>');h+=foldList('recnew',rows)}
+ h+='</div><div class="card"><h3>'+I('scale')+'Вес тела<span class="sp"></span><button class="btn sec sm" data-act="bwadd">'+'<i class="icw ic-14">'+I('plus')+'</i>'+'Запись</button></h3>';
  const bp=Object.keys(S.bw).filter(d=>d>=c).sort().map(d=>({x:d,y:S.bw[d]}));
  h+=bp.length?line(bp,'кг',cv('--a2')):'<div class="tiny">Нет записей за период.</div>';
  const bwRows=Object.keys(S.bw).sort().reverse().map(d=>'<div class="lr"><span class="tiny">'+ff(d)+'</span><div class="sp"></div><span class="mono">'+kg(S.bw[d])+' кг</span><button class="ib" data-act="bwdel" data-d="'+d+'">'+I('trash')+'</button></div>');
  if(bwRows.length)h+=foldList('bw',bwRows);
- h+='</div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono" style="color:var(--a2)">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
+ h+='</div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
  return h}
 const cdt=x=>x.d!=null?x.d:x.x;
 function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mx===mn){mx+=1;mn=Math.max(0,mn-1)}
@@ -1463,7 +1603,7 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
  else if(VIEW.sort==='name')gr.sort((a,b)=>a.g.localeCompare(b.g,'ru'));
  else gr.sort((a,b)=>a.lvl-b.lvl||a.xp-b.xp);
  h+='<div class="card"><h3>'+I('grid')+'Прокачка по группам мышц</h3><div class="lv-glist">';
- gr.forEach(g=>{const gb=bar('g:'+g.g,g.pct);h+='<div class="lv-g"><div class="row1"><div class="lv-badge">'+badge(g.g,g.color)+'</div><div><div class="nm">'+esc(g.g)+'</div><div class="tt">'+esc(g.title)+'</div></div><div class="lv"><b style="color:'+g.color+'">'+g.lvl+'</b><span>LVL'+(g.max?' MAX':'')+'</span></div></div><div class="bar"><i class="'+gb.c+'" style="'+gb.s+';background:linear-gradient(90deg,'+g.color+','+cv('--ac')+')"></i></div><div class="nums"><span>'+(g.max?g.xp+' XP · максимум':g.into+' / '+g.need+' XP')+'</span><span>'+(g.max?'∞':'+'+(g.need-g.into)+' до '+(g.lvl+1))+'</span></div></div>'});
+ gr.forEach(g=>{const gb=bar('g:'+g.g,g.pct);h+='<div class="lv-g"><div class="row1"><div class="lv-badge">'+badge(g.g,g.color)+'</div><div><div class="nm">'+esc(g.g)+'</div><div class="tt">'+esc(g.title)+'</div></div><div class="lv"><b style="color:'+g.color+'">'+g.lvl+'</b><span>LVL'+(g.max?' MAX':'')+'</span></div></div><div class="bar"><i class="'+gb.c+'" style="'+gb.s+';background:'+(v9()?g.color:'linear-gradient(90deg,'+g.color+','+cv('--ac')+')')+'"></i></div><div class="nums"><span>'+(g.max?g.xp+' XP · максимум':g.into+' / '+g.need+' XP')+'</span><span>'+(g.max?'∞':'+'+(g.need-g.into)+' до '+(g.lvl+1))+'</span></div></div>'});
  h+='</div><div class="lv-note">Основная группа — <b>5 XP</b> за упражнение. Синергисты — <b>2 XP</b> (в 2,5 раза меньше), максимум 2 группы. Упражнение без группы групповой XP не даёт.</div></div>';
  h+='<div class="card"><h3>'+I('list')+'Из чего сложился общий XP</h3><div class="lv-break"><div><b>'+P.breakdown.bonus+'</b><span>за тренировки</span></div><div><b>'+P.breakdown.sets+'</b><span>за подходы</span></div><div><b style="color:var(--gold)">'+P.stats.recs+'</b><span>рекордов 1ПМ</span></div></div><div class="lv-note">Тренировка: 1–2 упражнения — <b>20 XP</b>, 3 и больше — <b>50 XP + 5</b> за каждое после третьего.<br>Подход (вес &gt; 0, повторы &gt; 0): рабочий — <b>2 XP</b>, лёгкий (ниже 90% рекорда 1ПМ) — <b>1 XP</b>, новый рекорд — <b>3 XP</b>.<br>Рекорд для XP считается по формуле 1ПМ: вес × (1 + повторы / 30). На записи и рекорды в «Дневнике» это не влияет.</div></div>';
  const ev=P.history.filter(x=>VIEW.hist==='all'||x.kind===VIEW.hist),show=VIEW.hall?ev:ev.slice(0,8);
@@ -1498,7 +1638,7 @@ function pbCatalogHtml(){
    (!q||norm(x.n).includes(q)||norm(x.g).includes(q)||norm(x.t).includes(q)||norm(x.s).includes(q)));
   if(!list.length)return '';
   let h='<div class="secH">Каталог · '+list.length+'</div><div class="card"><div class="it" style="display:block">';
-  for(const x of list)h+='<button class="li" data-act="pbopen" data-n="'+esc(x.n)+'"><div><div class="nm">'+esc(x.n)+'</div><div class="tg"><span class="gd" style="background:'+gcol(x.g)+'"></span> '+esc(x.g)+(x.t?' · 🎯 '+esc(x.t):'')+(x.s?' · + '+esc(x.s):'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
+  for(const x of list)h+='<button class="li" data-act="pbopen" data-n="'+esc(x.n)+'"><div><div class="nm">'+esc(x.n)+'</div><div class="tg"><span class="gd" style="background:'+gcol(x.g)+'"></span> '+esc(x.g)+(x.t?' · '+sk('🎯','target')+' '+esc(x.t):'')+(x.s?' · + '+esc(x.s):'')+'</div></div>'+'<i class="icw ic-15">'+I('chev')+'</i>'+'</button>';
   return h+'</div></div>';
 }
 function pbExtra(name){
@@ -1509,7 +1649,7 @@ function pbExtra(name){
 }
 function rLib(){const v=libView();const cat=v==='all'?pbCatalogHtml():'';let h=seg3Html()+rLibInner(cat);if(cat)h+=cat;return h;}
 function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
- let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+I('plus','width:15px;height:15px')+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · '+(libView()==='base'?'нажми, чтобы посмотреть технику':'нажми, чтобы изменить')+'</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...(libView()==='mine'?groups():libGroups()),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
+ let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+'<i class="icw ic-15">'+I('plus')+'</i>'+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · '+(libView()==='base'?'нажми, чтобы посмотреть технику':'нажми, чтобы изменить')+'</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...(libView()==='mine'?groups():libGroups()),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
  const bg={};for(const e of SRC){const g=e.g||'Без группы';if(S.cfg.lf&&g!==S.cfg.lf)continue;
   if(q&&!(norm(e.n).includes(q)||norm(e.g).includes(q)||norm(e.t).includes(q)||norm(e.s).includes(q)))continue;(bg[g]=bg[g]||[]).push(e)}
  for(const g in bg){if(S.cfg.ls==='n')bg[g].sort((a,b)=>a.n.localeCompare(b.n,'ru'));else if(S.cfg.ls==='u')bg[g].sort((a,b)=>(u[norm(b.n)]||0)-(u[norm(a.n)]||0))}
@@ -1517,19 +1657,20 @@ function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
  if(!gs.length&&!catHtml){const mineEmpty=libView()==='mine'&&!(S.lib||[]).length;
   h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(mineEmpty?'Своя база пуста. Возьми готовое упражнение из каталога.':(libView()==='mine'?'Ничего не нашлось. Сбрось поиск или фильтр.':'Ничего не нашлось. Сбрось поиск или фильтр группы.'))+'</p>'+(mineEmpty?'<button class="btn sm" data-act="libv" data-n="base">Открыть каталог</button>':'')+'</div></div>';}
  for(const g of gs){const op=q||S.cfg.lf?true:U.lo[g]!==false,co=gcol(g==='Без группы'?'':g);
-  h+='<div class="lg '+(op?'op':'')+'"><button data-act="grp" data-g="'+esc(g)+'"><span class="gd" style="background:'+co+';width:11px;height:11px"></span>'+esc(g)+'<span class="cn">'+bg[g].length+'</span>'+I('chev','width:16px;height:16px')+'</button><div class="it">';
-  for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?' ✓ в моих':'')+'</div><div class="tg">'+(e.t?'🎯 '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · ⏱ '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+I('chev','width:15px;height:15px')+'</button>';
+  h+='<div class="lg '+(op?'op':'')+'"><button data-act="grp" data-g="'+esc(g)+'"><span class="gd" style="background:'+co+';width:11px;height:11px"></span>'+esc(g)+'<span class="cn">'+bg[g].length+'</span>'+'<i class="icw ic-16">'+I('chev')+'</i>'+'</button><div class="it">';
+  for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?(v9()?' · в моих':' ✓ в моих'):'')+'</div><div class="tg">'+(e.t?sk('🎯','target')+' '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · '+sk('⏱','timer')+' '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+'<i class="icw ic-15">'+I('chev')+'</i>'+'</button>';
   h+='</div></div>'}
  return h}
 function rSet(){let h='<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
  if(S.cfg.th==='cu')h+='<div class="row" style="margin-top:11px"><div class="sp"><div class="tiny" style="margin-bottom:4px">Акцент</div><input type="color" id="ca" value="'+esc(S.cfg.a)+'"></div><div class="sp"><div class="tiny" style="margin-bottom:4px">Второй цвет</div><input type="color" id="ci" value="'+esc(S.cfg.i)+'"></div></div>';
+ h+='<div class="so"><div class="o2"><b>Новый вид</b><span>тихий, чугун и мел</span></div><button class="sw '+(S.cfg.ui===0?'':'on')+'" data-act="ui"></button></div>';
  h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div></div>';
- h+='<div class="card"><h3>'+I('timer')+'Таймер отдыха</h3><div class="so"><div class="o2"><b>Автозапуск после подхода</b><span>в суперсете — после последнего упражнения</span></div><button class="sw '+(S.cfg.at?'on':'')+'" data-act="tat"></button></div><label>Отдых по умолчанию</label><select id="rd">'+[45,60,90,120,150,180,240,300,420].map(v=>'<option value="'+v+'"'+(S.cfg.rest===v?' selected':'')+'>'+fmtDur(v)+'</option>').join('')+'</select><label>Быстрое меню таймера</label><div class="chips">'+S.cfg.tb.map(v=>'<span class="chip mini">'+(v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'с')+' <span class="x" data-act="tbdel" data-v="'+v+'">✕</span></span>').join('')+'</div><div class="row" style="margin-top:8px"><input id="tbnew" class="mono" inputmode="numeric" placeholder="секунды, напр. 240" style="flex:1"><button class="btn sec sm" data-act="tbadd">Добавить</button></div><div class="chips" style="margin-top:7px">'+[30,60,90,120,180,300,420,600].filter(v=>!S.cfg.tb.includes(v)).map(v=>'<button class="chip mini" data-act="tbq" data-v="'+v+'">+ '+fmtDur(v)+'</button>').join('')+'</div></div>';
- h+='<div class="card"><h3>'+I('heart')+'Хранение самочувствия</h3><div class="sub" style="margin-bottom:9px">Автоудаление старых записей: сон, энергия, самочувствие, боль, комментарии и заметки дней. <b style="color:var(--tx)">Тренировки, веса и рекорды не удаляются никогда.</b> Перед удалением запись уходит в архив (до '+ARCC+').</div><label>Удалять старше</label><select id="ret">'+RET.map(r=>'<option value="'+r[0]+'"'+(String(S.cfg.ret)===String(r[0])?' selected':'')+'>'+r[1]+'</option>').join('')+'</select><div class="row" style="margin-top:11px"><button class="btn sec sm" data-act="arc">'+I('book','width:14px;height:14px')+'Архив ('+Object.keys(S.arc).length+')</button><div class="sp"></div><button class="btn dgr sm" data-act="pnow">Очистить сейчас</button></div></div>';
+ h+='<div class="card"><h3>'+I('timer')+'Таймер отдыха</h3><div class="so"><div class="o2"><b>Автозапуск после подхода</b><span>в суперсете — после последнего упражнения</span></div><button class="sw '+(S.cfg.at?'on':'')+'" data-act="tat"></button></div><label>Отдых по умолчанию</label><select id="rd">'+[45,60,90,120,150,180,240,300,420].map(v=>'<option value="'+v+'"'+(S.cfg.rest===v?' selected':'')+'>'+fmtDur(v)+'</option>').join('')+'</select><label>Быстрое меню таймера</label><div class="chips">'+S.cfg.tb.map(v=>'<span class="chip mini">'+(v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'с')+' <span class="x" data-act="tbdel" data-v="'+v+'">'+sk('✕','x')+'</span></span>').join('')+'</div><div class="row" style="margin-top:8px"><input id="tbnew" class="mono" inputmode="numeric" placeholder="секунды, напр. 240" style="flex:1"><button class="btn sec sm" data-act="tbadd">Добавить</button></div><div class="chips" style="margin-top:7px">'+[30,60,90,120,180,300,420,600].filter(v=>!S.cfg.tb.includes(v)).map(v=>'<button class="chip mini" data-act="tbq" data-v="'+v+'">+ '+fmtDur(v)+'</button>').join('')+'</div></div>';
+ h+='<div class="card"><h3>'+I('heart')+'Хранение самочувствия</h3><div class="sub" style="margin-bottom:9px">Автоудаление старых записей: сон, энергия, самочувствие, боль, комментарии и заметки дней. <b class="c-tx">Тренировки, веса и рекорды не удаляются никогда.</b> Перед удалением запись уходит в архив (до '+ARCC+').</div><label>Удалять старше</label><select id="ret">'+RET.map(r=>'<option value="'+r[0]+'"'+(String(S.cfg.ret)===String(r[0])?' selected':'')+'>'+r[1]+'</option>').join('')+'</select><div class="row" style="margin-top:11px"><button class="btn sec sm" data-act="arc">'+'<i class="icw ic-14">'+I('book')+'</i>'+'Архив ('+Object.keys(S.arc).length+')</button><div class="sp"></div><button class="btn dgr sm" data-act="pnow">Очистить сейчас</button></div></div>';
  h+='<div class="card"><h3>'+I('cal')+'Шаблоны программы</h3><div class="sub" style="margin-bottom:9px">Заменят только список дней. История тренировок не тронется. Дни создаются пустыми.</div><div class="chips">'+[1,2,3,4,5,6,7].map(n=>'<button class="chip mini" data-act="tpln" data-n="'+n+'">'+n+' '+pl(n,'день','дня','дней')+'</button>').join('')+'</div></div>';
  const mt=+lg(NS+'_mirror_ts')||0;
  const st2=!CS?(oldTG?'Telegram старше 6.9 — облако недоступно':'Облако только внутри Telegram'):safe?'Чтение не удалось — запись приостановлена для защиты':U.cs==='ok'?'Сохранено в облаке Telegram':U.cs==='err'?'Ошибка: '+eh(lastE)+' — повторяю сам':U.cs==='saving'?'Сохраняю…':'Облако подключено';
- h+='<div class="card"><h3>'+I('cloud')+'Данные и облако</h3><div class="lr"><span class="gd" style="background:'+(U.cs==='ok'?cv('--ok'):U.cs==='err'?cv('--bad'):cv('--t3'))+'"></span><span class="sp">'+esc(st2)+'</span>'+(U.last?'<span class="tiny">'+new Date(U.last).toLocaleTimeString('ru').slice(0,5)+'</span>':'')+'</div><div class="lr"><span class="tiny">Тренировок: '+Object.keys(S.days).length+' · упражнений: '+S.lib.length+(U.legacy?' · старых ключей не тронуто: '+U.legacy:'')+'</span></div>'+(mt?'<div class="lr"><span class="tiny">Копия на телефоне: '+new Date(mt).toLocaleString('ru')+'</span></div>':'')+'<div class="row" style="margin-top:9px;flex-wrap:wrap"><button class="btn sm" data-act="exp">'+I('down','width:15px;height:15px')+'Экспорт</button><button class="btn sec sm" data-act="imp">'+I('up','width:15px;height:15px')+'Импорт</button><button class="btn sec sm" data-act="retry">Сохранить сейчас</button><button class="btn sec sm" data-act="probe">Проверить облако</button>'+(safe?'<button class="btn sec sm" data-act="reread">Повторить чтение</button>':'')+(mt?'<button class="btn ghost sm" data-act="mrest">Восстановить копию телефона</button>':'')+'</div><div class="tiny" style="margin-top:9px">Запись в два поколения ключей: пока новое пишется, предыдущее цело. Пишутся только изменившиеся куски, с паузами и повторами. Ключи старых версий не удаляются.</div></div>';
+ h+='<div class="card"><h3>'+I('cloud')+'Данные и облако</h3><div class="lr"><span class="gd" style="background:'+(U.cs==='ok'?cv('--ok'):U.cs==='err'?cv('--bad'):cv('--t3'))+'"></span><span class="sp">'+esc(st2)+'</span>'+(U.last?'<span class="tiny">'+new Date(U.last).toLocaleTimeString('ru').slice(0,5)+'</span>':'')+'</div><div class="lr"><span class="tiny">Тренировок: '+Object.keys(S.days).length+' · упражнений: '+S.lib.length+(U.legacy?' · старых ключей не тронуто: '+U.legacy:'')+'</span></div>'+(mt?'<div class="lr"><span class="tiny">Копия на телефоне: '+new Date(mt).toLocaleString('ru')+'</span></div>':'')+'<div class="row" style="margin-top:9px;flex-wrap:wrap"><button class="btn sm" data-act="exp">'+'<i class="icw ic-15">'+I('down')+'</i>'+'Экспорт</button><button class="btn sec sm" data-act="imp">'+'<i class="icw ic-15">'+I('up')+'</i>'+'Импорт</button><button class="btn sec sm" data-act="retry">Сохранить сейчас</button><button class="btn sec sm" data-act="probe">Проверить облако</button>'+(safe?'<button class="btn sec sm" data-act="reread">Повторить чтение</button>':'')+(mt?'<button class="btn ghost sm" data-act="mrest">Восстановить копию телефона</button>':'')+'</div><div class="tiny" style="margin-top:9px">Запись в два поколения ключей: пока новое пишется, предыдущее цело. Пишутся только изменившиеся куски, с паузами и повторами. Ключи старых версий не удаляются.</div></div>';
  return h}
 
 /* ===== ДЕЙСТВИЯ ===== */
@@ -1728,7 +1869,7 @@ function check(i,j){const d=U.date,x=S.days[d][i];if(!x)return;
  if(!w&&!r){
   if(x.s.length){w=x.s[x.s.length-1][0];r=x.s[x.s.length-1][1]}
   else{const p=prev(x.n,d);if(p&&p.ex.s[0]){w=p.ex.s[0][0];r=p.ex.s[0][1]}}
-  if(!r){wI.focus();toast('warn','warn','Введи вес и повторы — дальше ✓ скопирует их');return}}
+  if(!r){wI.focus();toast('warn','warn',(v9()?'Введи вес и повторы — дальше они скопируются':'Введи вес и повторы — дальше ✓ скопирует их'));return}}
  if(w<0){toast('warn','warn','Вес не может быть отрицательным');wI.focus();return}
  if(r<1){toast('warn','warn','Повторы должны быть хотя бы 1');rI.focus();return}
  const b=best(x.n);x.s[j]=[w,r];
@@ -1758,8 +1899,8 @@ function create(c,n){sheet('<h2>'+I('plus')+'Новое упражнение</h2
  let g='';$$('#ng .chip').forEach(x=>{x.onclick=()=>{$$('#ng .chip').forEach(y=>y.classList.remove('on'));x.classList.add('on');g=x.dataset.g;vib('sel')}});
  $('#nok').onclick=()=>{S.lib.push({n,g,t:$('#nt').value.trim(),s:$('#ns').value.trim(),rest:0});closeSheet();pick(c,n);plan();toast('ok','plus','Упражнение создано')}}
 function exSheet(i){const x=S.days[U.date][i];if(!x)return;
- sheet('<h2>'+I('dots')+esc(x.n)+'</h2><div class="ol"> <button data-act="rep" data-i="'+i+'">'+I('swap','color:var(--info)')+'Заменить упражнение</button> <button data-act="rest" data-i="'+i+'">'+I('timer','color:var(--ac)')+'Свой отдых<span class="tiny">'+((lib(x.n)||{}).rest||S.cfg.rest)+' с</span></button> <button data-act="exup" data-i="'+i+'">'+I('au')+'Выше в списке</button> <button data-act="exdn" data-i="'+i+'">'+I('ad')+'Ниже в списке</button> <button data-act="exrm" data-i="'+i+'" style="color:var(--bad)">'+I('trash')+'Убрать из тренировки</button></div>')}
-const pex=p=>p.ex.map((n,k)=>'<div class="lr"><span class="gd" style="background:'+gcol((lib(n)||{}).g)+'"></span><span class="sp" style="font-weight:700;font-size:13px">'+esc(n)+'</span><button class="ib" data-pd="'+k+'">'+I('x')+'</button></div>').join('')||'<div class="tiny">Пока пусто — добавь ниже.</div>';
+ sheet('<h2>'+I('dots')+esc(x.n)+'</h2><div class="ol"> <button data-act="rep" data-i="'+i+'">'+'<i class="icw ic-info">'+I('swap')+'</i>'+'Заменить упражнение</button> <button data-act="rest" data-i="'+i+'">'+'<i class="icw ic-ac">'+I('timer')+'</i>'+'Свой отдых<span class="tiny">'+((lib(x.n)||{}).rest||S.cfg.rest)+' с</span></button> <button data-act="exup" data-i="'+i+'">'+I('au')+'Выше в списке</button> <button data-act="exdn" data-i="'+i+'">'+I('ad')+'Ниже в списке</button> <button data-act="exrm" data-i="'+i+'" class="c-bad">'+I('trash')+'Убрать из тренировки</button></div>')}
+const pex=p=>p.ex.map((n,k)=>'<div class="lr"><span class="gd" style="background:'+gcol((lib(n)||{}).g)+'"></span><span class="sp w700 fs-13">'+esc(n)+'</span><button class="ib" data-pd="'+k+'">'+I('x')+'</button></div>').join('')||'<div class="tiny">Пока пусто — добавь ниже.</div>';
 function progSheet(i){const p=S.prog[i];if(!p)return;
  sheet('<h2>'+I('cal')+'День программы</h2><div class="desc">Изменения сохраняются сами.</div><input type="hidden" id="pi" value="'+i+'"><label>Название дня</label><input id="pn" value="'+esc(p.name)+'"><label>Упражнения (<span id="pc">'+p.ex.length+'</span>)</label><div id="pl">'+pex(p)+'</div><label>Добавить упражнение</label>'+acw('prog','Название или группа мышц…')+'<div class="acts"><button class="btn" data-act="close">Готово</button></div>');
  $('#pn').oninput=()=>{const v=$('#pn').value.trim();if(v){p.name=v;plan(600)}};
@@ -1767,7 +1908,7 @@ function progSheet(i){const p=S.prog[i];if(!p)return;
   if(b){p.ex.splice(+b.dataset.pd,1);$('#pl').innerHTML=pex(p);const cn=$('#pc');if(cn)cn.textContent=p.ex.length;plan(200);vib('sel')}})}
 function start(i){const p=S.prog[i];if(!p)return;
  const t=today(),cur=S.days[t]||[],miss=p.ex.filter(n=>!cur.some(e=>norm(e.n)===norm(n)));
- ask('Начать день программы?','<b>'+esc(p.name)+'</b> · '+p.ex.length+' '+pl(p.ex.length,'упражнение','упражнения','упражнений')+'.<br>'+(cur.length?'Сегодня уже есть '+cur.length+' упр. — добавятся только недостающие ('+miss.length+'), записи не тронутся.':'Упражнения добавятся с пустыми подходами и подсказками прошлого раза.')+(!p.ex.length?'<br><br>В этом дне пока нет упражнений — наполни его через ✎ в программе.':''),'Начать',()=>{
+ ask('Начать день программы?','<b>'+esc(p.name)+'</b> · '+p.ex.length+' '+pl(p.ex.length,'упражнение','упражнения','упражнений')+'.<br>'+(cur.length?'Сегодня уже есть '+cur.length+' упр. — добавятся только недостающие ('+miss.length+'), записи не тронутся.':'Упражнения добавятся с пустыми подходами и подсказками прошлого раза.')+(!p.ex.length?'<br><br>В этом дне пока нет упражнений — наполни его через '+sk('✎','edit')+' в программе.':''),'Начать',()=>{
   S.days[t]=cur;
   for(const n of miss){if(!lib(n))S.lib.push({n,g:'',t:'',s:'',rest:0});S.days[t].push({n:lib(n).n,s:[]})}
   delete S.fin[t];S.cfg.nx=(i+1)%S.prog.length;plan();U.date=t;U.auto=1;goto('diary');vib('ok');toast('ok','play','День «'+p.name+'» начат')})}
@@ -1840,7 +1981,7 @@ lvhall:()=>{VIEW.hall=!VIEW.hall;rr()},
 lvexp:exportProgress,
 lvrecalc:()=>{XPC.sig='';computeXP(true);toast('ok','reload','XP пересчитан из дневника',2200);rr()},
 nogroup:()=>{S.cfg.lf='Без группы';plan(300);goto('lib')},
-cloud:()=>{const st=!CS?(oldTG?'Telegram старше 6.9 — облачное хранилище недоступно. Обнови Telegram; пока всё пишется на телефон.':'Открой приложение через Telegram — данные будут в облаке того же бота. Сейчас режим телефона.'):safe?'Облако ответило, но данные не прочитались. Запись приостановлена, чтобы не затереть облако.':U.cs==='ok'?'Всё сохранено ✓':U.cs==='err'?'Последняя попытка не удалась: '+eh(lastE)+'. Повторяю автоматически.':'Сохраняю…';
+cloud:()=>{const st=!CS?(oldTG?'Telegram старше 6.9 — облачное хранилище недоступно. Обнови Telegram; пока всё пишется на телефон.':'Открой приложение через Telegram — данные будут в облаке того же бота. Сейчас режим телефона.'):safe?'Облако ответило, но данные не прочитались. Запись приостановлена, чтобы не затереть облако.':U.cs==='ok'?(v9()?'Всё сохранено':'Всё сохранено ✓'):U.cs==='err'?'Последняя попытка не удалась: '+eh(lastE)+'. Повторяю автоматически.':'Сохраняю…';
  sheet('<h2>'+I('cloud')+'Облако Telegram</h2><div class="desc">'+esc(st)+'<br><br>Тренировок: <b>'+Object.keys(S.days).length+'</b> · упражнений: <b>'+S.lib.length+'</b>'+(U.last?'<br>Последнее сохранение: <b>'+new Date(U.last).toLocaleTimeString('ru')+'</b>':'')+(U.legacy?'<br>Ключи старых версий не тронуты: <b>'+U.legacy+'</b>':'')+'</div><div class="acts"><button class="btn sec" data-act="close">Закрыть</button><button class="btn sec" data-act="probe">Проверить</button>'+(safe?'<button class="btn" data-act="reread">Повторить чтение</button><button class="btn dgr" data-act="force">Записать принудительно</button>':'<button class="btn" data-act="retry">Сохранить сейчас</button>')+'</div>')},
 retry:()=>{closeSheet();if(!CS){toast('warn','warn','Облако доступно только внутри Telegram');return}dirty=true;plan(50);toast('ok','cloud','Сохраняю…',1500)},
 probe:()=>{closeSheet();probe()},
@@ -1889,7 +2030,7 @@ prevd:()=>{U.date=shift(U.date,-1);U.auto=0;rr()},
 nextd:()=>{if(U.date<today()){U.date=shift(U.date,1);U.auto=U.date===today()?1:0;rr()}},
 td:()=>{U.date=today();U.auto=1;rr()},
 mk:()=>{const d=U.date,m=S.mk[d]||{};
- sheet('<h2>'+I('note')+'Заметка · '+fd(d)+'</h2><div class="desc">Сохраняется само, пока ты печатаешь.</div><label>Комментарий к дню</label><textarea id="mt" placeholder="Как прошла тренировка, события…">'+esc(m.t||'')+'</textarea><div class="so" style="margin-top:9px"><div class="o2"><b>Важная ⭐</b><span>пометить день звездой</span></div><button class="sw '+(m.i?'on':'')+'" id="mi"></button></div><div class="acts"><button class="btn" data-act="close">Готово</button></div>');
+ sheet('<h2>'+I('note')+'Заметка · '+fd(d)+'</h2><div class="desc">Сохраняется само, пока ты печатаешь.</div><label>Комментарий к дню</label><textarea id="mt" placeholder="Как прошла тренировка, события…">'+esc(m.t||'')+'</textarea><div class="so" style="margin-top:9px"><div class="o2"><b>Важная '+sk('⭐','star')+'</b><span>пометить день звездой</span></div><button class="sw '+(m.i?'on':'')+'" id="mi"></button></div><div class="acts"><button class="btn" data-act="close">Готово</button></div>');
  const commit=()=>{const t=$('#mt').value.trim(),i=$('#mi').classList.contains('on')?1:0;
   if(!t&&!i)delete S.mk[d];else S.mk[d]={i,t};plan(500)};
  $('#mt').oninput=commit;
@@ -1940,7 +2081,7 @@ ssmake:()=>{if(U.sss.length<2)return;
  U.ssm=false;U.sss=[];plan();rr();vib('ok');toast('ok','link','Суперсет из '+chosen.length+' собран')},
 ssclr:e=>{for(const x of S.days[U.date])if(x.ss===e.dataset.g)delete x.ss;plan();rr();toast('ok','link','Суперсет разъединён')},
 fin:()=>{const d=U.date,rc=S.rh.filter(r=>r.d===d);
- sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi"><div><div class="v mono">'+(S.days[d]||[]).length+'</div><div class="k">упражнений</div></div><div><div class="v mono">'+nsets(d)+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tonn(d))+'</div><div class="k">тоннаж</div></div><div><div class="v mono" style="color:var(--gold)">'+rc.length+' 🏆</div><div class="k">рекордов</div></div></div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">🏆<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Сегодня».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">Завершить ✓</button></div>')},
+ sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi"><div><div class="v mono">'+(S.days[d]||[]).length+'</div><div class="k">упражнений</div></div><div><div class="v mono">'+nsets(d)+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tonn(d))+'</div><div class="k">тоннаж</div></div><div><div class="v mono c-gold">'+rc.length+' '+sk('🏆','trophy')+'</div><div class="k">рекордов</div></div></div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Сегодня».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+(v9()?I('check')+'Завершить':'Завершить ✓')+'</button></div>')},
 finok:()=>{S.fin[U.date]=1;closeSheet();plan();confetti();vib('ok');rr();toast('ok','cup','Тренировка завершена. Красавчик!')},
 reopen:()=>{delete S.fin[U.date];plan();rr()},
 pick:e=>pick(e.dataset.c,e.dataset.n),
@@ -1970,6 +2111,7 @@ bq:()=>{const v=num($('#bq').value);
 th:e=>{S.cfg.th=e.dataset.id;theme(true);vib('sel');rr()},
 tanim:()=>{S.cfg.anim=S.cfg.anim?0:1;theme(true);rr()},
 tvib:()=>{S.cfg.vib=S.cfg.vib?0:1;plan();rr();vib('ok')},
+ui:()=>{S.cfg.ui=S.cfg.ui===0?1:0;plan();theme(false);rr();vib('sel');toast('ok','moon',S.cfg.ui===0?'Вид: прежний':'Вид: новый')},
 tat:()=>{S.cfg.at=S.cfg.at?0:1;plan();rr()},
 tbdel:e=>{if(S.cfg.tb.length<=1){toast('warn','warn','Оставь хотя бы одну кнопку');return}
  S.cfg.tb=S.cfg.tb.filter(x=>x!==+e.dataset.v);plan();rr();tbar()},
@@ -1986,7 +2128,7 @@ arc:()=>{const ks=Object.keys(S.arc).sort().reverse();
    if(a.w.dc)s+=(s?' · ':'')+a.w.dc.map(x=>x.p+' '+x.v+'/10').join(', ');
    if(a.w.c)s+=(s?' · ':'')+'«'+a.w.c+'»'}
   if(a.m&&a.m.t)s+=(s?' · ':'')+'заметка: «'+a.m.t+'»';
-  return'<div class="lr"><span class="tiny" style="flex:none">'+fd(d)+'</span><span class="sp sub" style="font-size:12px">'+esc(s||'—')+'</span></div>'}).join(''):'<div class="tiny">Архив пока пуст.</div>'))},
+  return'<div class="lr"><span class="tiny" style="flex:none">'+fd(d)+'</span><span class="sp sub fs-12">'+esc(s||'—')+'</span></div>'}).join(''):'<div class="tiny">Архив пока пуст.</div>'))},
 exp:()=>{const j=JSON.stringify(pack());
  sheet('<h2>'+I('down')+'Экспорт резервной копии</h2><div class="desc">'+Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(j.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.</div><div class="acts" style="margin-top:0"><button class="btn" id="ed">'+I('down')+'JSON</button><button class="btn sec" id="ev">CSV</button><button class="btn sec" id="ec">'+I('copy')+'Копировать</button></div><label>Или скопируй вручную</label><textarea class="code" id="et" readonly>'+esc(j)+'</textarea>');
  const dl=(txt,name,type)=>{try{const b=new Blob([txt],{type}),a=document.createElement('a');
@@ -2000,7 +2142,7 @@ exp:()=>{const j=JSON.stringify(pack());
   dl('\ufeff'+c,'gym-'+today()+'.csv','text/csv;charset=utf-8')};
  $('#ec').onclick=async()=>{try{await navigator.clipboard.writeText(j);toast('ok','copy','Скопировано в буфер')}catch(e){$('#et').select();toast('warn','copy','Выделено — скопируй вручную')}};
  $('#et').onclick=e=>e.target.select()},
-imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов.</div><input type="file" id="if" accept=".json,.txt,application/json" style="padding:9px"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
+imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов.</div><input type="file" id="if" accept=".json,.txt,application/json" class="pad-9"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
  $('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{$('#it').value=String(r.result||'')};r.onerror=()=>toast('err','warn','Файл не читается');r.readAsText(f)};
  $('#io').onclick=()=>{let d;
@@ -2029,7 +2171,7 @@ anatm:e=>{if(!U.anat)anatInit('','');const id=e.dataset.id,m=anatById(id);if(!m)
  if(ft&&ft.oninput)ft.oninput();
  if(fs&&fs.oninput)fs.oninput()},
 pnew:()=>{U.pn={n:3};
- var h='<div class="pcount"><button data-act="pnm" data-d="-1">−</button><span class="n" id="pnc">3</span><button data-act="pnm" data-d="1">+</button></div><div class="sub" style="text-align:center;color:var(--t2);font-size:13px">Дни будут пустыми — наполнишь сам. Названия подскажем.</div><div class="avacts"><button class="btn" data-act="pnok">Создать</button></div>';
+ var h='<div class="pcount"><button data-act="pnm" data-d="-1">−</button><span class="n" id="pnc">3</span><button data-act="pnm" data-d="1">+</button></div><div class="sub" class="ta-c c-t2 fs-13">Дни будут пустыми — наполнишь сам. Названия подскажем.</div><div class="avacts"><button class="btn" data-act="pnok">Создать</button></div>';
  sheet('<h2>'+I('plus')+'Новая программа</h2>'+h)},
 pnm:e=>{U.pn=U.pn||{n:3};U.pn.n=Math.max(1,Math.min(7,U.pn.n+(+e.dataset.d)));
  var c=$('#pnc');if(c)c.textContent=U.pn.n;vib('sel')},
@@ -2182,6 +2324,7 @@ function setBoot(t){const e=$('#bs');if(e)e.textContent=t}
 function paintTabs(){const bar=$('#tabbar');if(!bar)return;
  bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===U.tab?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('')}
 async function boot(){
+ try{const m0=JSON.parse(lg(NS+'_mirror')||'null');if(m0&&m0.cfg&&m0.cfg.ui===0)S.cfg.ui=0}catch(e){}
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
  tgi();theme(false);paintTabs();
  const mir=mirrorRead();
