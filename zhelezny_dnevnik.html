@@ -438,13 +438,17 @@ html.noanim .avhalo{animation:none}
 .wfr{margin-bottom:12px}
 .wfr .lb{display:flex;align-items:baseline;gap:8px}
 .wfr .lb span{flex:1;font-size:11px;color:var(--t3)}
-.wfv{font-size:18px;color:var(--tx)}
-.wbr{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:4px 0 0}
-.wbr::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ln)}
-.wbr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ac);border:2px solid var(--bg);margin-top:-8px}
-.wbr::-moz-range-track{height:4px;border-radius:2px;background:var(--ln)}
-.wbr::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
+.wfv{font-size:18px;color:var(--tx);min-width:24px;text-align:right}
+.wfr.act .wfv{color:var(--ac-ink)}
+.wbr{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:4px 0 0;background-color:transparent;background-size:100% 6px;background-position:0 50%;background-repeat:no-repeat;border-radius:3px}
+.wbr::-webkit-slider-runnable-track{height:6px;background:transparent;border:none}
+.wbr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.35);margin-top:-9px}
+.wbr::-moz-range-track{height:6px;background:transparent;border:none}
+.wbr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .wbr:focus{outline:2px solid var(--ac);outline-offset:2px}
+.wft{display:flex;justify-content:space-between;margin-top:2px}
+.wft i{font-style:normal;font-size:11px;color:var(--t3);font-family:var(--fm)}
+.wft i.on{color:var(--ac-ink)}
 html[data-ui=v9] .card{padding:16px;margin-bottom:12px}
 html[data-ui=v9] .card .card{padding:12px;margin-bottom:8px}
 html[data-ui=v9] .li,html[data-ui=v9] .lr{min-height:40px}
@@ -476,9 +480,9 @@ html[data-ui=v9][data-th=cu]{--bg:#101114;--bg2:#14151a;--su:#1b1c23;--s2:#25283
 html[data-ui=v9][data-th=midnight]{--bg:#0b0f16;--bg2:#0f141d;--su:#141a24;--s2:#1b222e;--ln:#232b38;--l2:#2e3745;--tx:#FBF9E4;--t2:#b6bdc9;--t3:#87909d;--ac:#5B88B2;--info:#8fa3bf}
 html[data-ui=v9][data-th=midnight] .heat i.l4{background:#122C4F}
 html[data-ui=v9] body,html[data-ui=v9] #app,html[data-ui=v9] #boot{background:var(--bg)}
-html[data-ui=v9] .card,html[data-ui=v9] .card.glow{box-shadow:none;border-color:var(--ln)}
-html[data-ui=v9] .btn{background:var(--ac);color:var(--ai);box-shadow:none;border-radius:10px;min-height:44px;font-weight:600}
-html[data-ui=v9] .btn.sec,html[data-ui=v9] .btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+html[data-ui=v9] .card,html[data-ui=v9] .card.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04);border-color:var(--ln)}
+html[data-ui=v9] .btn{background:var(--ac);color:var(--ai);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.18);border-radius:10px;min-height:44px;font-weight:600}
+html[data-ui=v9] .btn.sec,html[data-ui=v9] .btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 html[data-ui=v9] .btn.dgr{background:var(--s2);color:var(--bad);border:1px solid var(--ln);box-shadow:none}
 html[data-ui=v9] .chip{border-radius:8px;font-weight:500;background:var(--s2);border:1px solid var(--ln);color:var(--t2);box-shadow:none;transition:color .14s var(--e),background .14s var(--e),border-color .14s var(--e)}
 html[data-ui=v9] .chip.on{background:var(--ac);color:var(--ai);border-color:var(--ac);box-shadow:none}
@@ -561,9 +565,13 @@ html[data-ui=v9] .tc .pv{background:var(--bg)}
 .voltk i.on{background:var(--ac)}
 .volvv{flex:0 0 64px;text-align:right;font-size:12px;color:var(--t2)}
 /* ===== 9 motion ===== */
-html[data-ui=v9] .btn:active,html[data-ui=v9] .chip:active,html[data-ui=v9] .tc:active,html[data-ui=v9] .cb:active{transform:scale(.98);transition:transform .14s var(--e)}
+html[data-ui=v9] .btn:active,html[data-ui=v9] .chip:active,html[data-ui=v9] .tc:active,html[data-ui=v9] .cb:active{transform:scale(.97);transition:transform .14s var(--e)}
 html[data-ui=v9] .card,html[data-ui=v9] .chip,html[data-ui=v9] .btn{transition:color .14s var(--e),background .14s var(--e),border-color .14s var(--e),transform .14s var(--e)}
 html[data-ui=v9] .sheet{animation:su .32s var(--e)}
+html[data-ui=v9] *::-webkit-scrollbar{width:6px;height:6px}
+html[data-ui=v9] *::-webkit-scrollbar-track{background:transparent}
+html[data-ui=v9] *::-webkit-scrollbar-thumb{background:var(--l2);border-radius:3px}
+html[data-ui=v9] *::-webkit-scrollbar-thumb:hover{background:var(--t3)}
 </style>
 <body>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
@@ -604,7 +612,10 @@ const volList=p=>{if(!p||!p.length)return '';const q=p.slice(-8),mx=Math.max(1,.
 const I=(n,s)=>'<svg class="ic" viewBox="0 0 24 24"'+(s?' style="'+s+'"':'')+'>'+(IC[n]||'')+'</svg>';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const scR=(k,l,hint,v)=>'<div class="wf wfr"><div class="lb">'+l+' <span>'+hint+'</span><b class="mono wfv" id="wfv-'+k+'">'+(v||'—')+'</b></div><input type="range" min="1" max="5" step="1" value="'+(v||3)+'" data-wb="'+k+'" class="wbr" aria-label="'+esc(l)+'"></div>';
+const wbFill=v=>'linear-gradient(90deg,var(--ac) 0 '+((v-1)*25)+'%,var(--ln) '+((v-1)*25)+'% 100%)';
+const scR=(k,l,hint,v)=>{const n=v||0,s=n||3;return '<div class="wf wfr" id="wfr-'+k+'"><div class="lb">'+l+' <span>'+hint+'</span><b class="mono wfv" id="wfv-'+k+'">'+(n||'—')+'</b></div><input type="range" min="1" max="5" step="1" value="'+s+'" data-wb="'+k+'" class="wbr" aria-label="'+esc(l)+'" style="background-image:'+wbFill(s)+'"><div class="wft">'+[1,2,3,4,5].map(i=>'<i class="'+(i===n?'on':'')+'">'+i+'</i>').join('')+'</div></div>'};
+function wbPaint(k,v,el){const b=$('#wfv-'+k);if(b)b.textContent=v;if(el&&el.style)el.style.backgroundImage=wbFill(v);
+ const w=$('#wfr-'+k);if(!w)return;w.classList.add('act');const ts=w.querySelectorAll('.wft i');for(let i=0;i<ts.length;i++)ts[i].classList.toggle('on',i+1===v)}
 const kpiCell=(lab,val,delta,cls)=>'<div class="kpi2c"><div class="v mono'+(cls?' '+cls:'')+'">'+val+'</div><div class="k">'+lab+'</div>'+(delta?'<div class="kd mono">'+delta+'</div>':'')+'</div>';
 function kpiPrev(){const sp=S.cfg.sp;if(sp==='all')return null;const ms={w:7,m:30,'3m':91,'6m':182,y:365}[sp]*86400000;const now=Date.now(),a={},b={};for(const d in S.days){const t=new Date(d+'T12:00:00').getTime();if(t>=now-ms&&t<now)a[d]=S.days[d];else if(t>=now-2*ms&&t<now-ms)b[d]=S.days[d];}return{a,b};}
 function kpiD(kind){const p=kpiPrev();if(!p)return '';const sum=o=>{let d=0,s=0,t=0;for(const k in o){const arr=o[k]||[];d++;for(const e of arr){if(!e.s)continue;s+=e.s.length;for(const x of e.s)t+=x[0]*x[1];}}return{d,s,t}};const a=sum(p.a),b=sum(p.b);const m={d:'d',s:'s',t:'t'}[kind];if(!m)return '';if(!a[m]&&!b[m])return '';const dv=a[m]-b[m];return (dv>0?'+':'')+(kind==='t'?ton(dv):dv)+' к прошлому периоду';}
@@ -694,7 +705,7 @@ function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.cod
 /* ---- СОСТОЯНИЕ ---- */
 let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
 let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null};
-let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0;
+let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
 const groups=()=>[...new Set(S.lib.map(e=>e.g).filter(Boolean))].sort((a,b)=>{const x=GO.indexOf(a),y=GO.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'ru')});
 function best(n,ex){const q=norm(n);let w0=0,d0=null,r0=0;for(const d in S.days)S.days[d].forEach((e,i)=>{if(norm(e.n)!==q)return;e.s.forEach((s,j)=>{if(ex&&ex.d===d&&ex.i===i&&ex.j===j)return;if(s[1]>=1&&s[0]>w0){w0=s[0];d0=d;r0=s[1]}})});return{w:w0,d:d0,r:r0}}
@@ -769,8 +780,11 @@ function mirrorRead(){try{const o=JSON.parse(lg(NS+'_mirror')||'null');if(o&&o.d
 
 /* ---- ЗАПИСЬ ---- */
 const pack=()=>{const o={v:8};for(const s of SEC)o[s]=S[s];return o};
-function mirror(){const j=JSON.stringify(pack()),p=lg(NS+'_mirror');if(p)ls(NS+'_mirror_prev',p);ls(NS+'_mirror',j);ls(NS+'_mirror_ts',String(Date.now()));ls(NS+'_unsaved','1');
+function mirrorNow(){const j=JSON.stringify(pack()),p=lg(NS+'_mirror');if(p)ls(NS+'_mirror_prev',p);ls(NS+'_mirror',j);ls(NS+'_mirror_ts',String(Date.now()));ls(NS+'_unsaved','1');
  const day=dk();if(lg(NS+'_mirror_day_d')!==day){if(p)ls(NS+'_mirror_day',p);ls(NS+'_mirror_day_d',day)}}
+function mirror(){if(!U.drag){if(mirT){clearTimeout(mirT);mirT=null}mirLast=Date.now();mirrorNow();return}
+ const now=Date.now();if(now-mirLast>=250){mirLast=now;mirrorNow();return}
+ if(!mirT)mirT=setTimeout(()=>{mirT=null;mirLast=Date.now();mirrorNow()},250)}
 function setCS(s){U.cs=s;const d=$('#cd'),t=$('#ct');if(d)d.className='dot'+(s==='saving'?' saving':s==='err'?' err':s==='off'?' off':'');
  if(t)t.textContent=s==='ok'?'сохранено':s==='saving'?'пишу…':s==='err'?'сбой':s==='off'?'телефон':'облако'}
 function plan(ms){dirty=true;mirror();if(!CS){setCS('off');return}if(safe){setCS('err');return}setCS('saving');clearTimeout(sT);sT=setTimeout(()=>save(),ms==null?900:ms)}
@@ -781,7 +795,7 @@ async function save(force){
  if(busy){queue=true;return}
   let j=JSON.stringify(pack());
  if(!force&&j===lastJ&&U.cs==='ok'){dirty=false;return}
- busy=true;queue=false;dirty=false;setCS('saving');mirror();
+ busy=true;queue=false;dirty=false;setCS('saving');mirrorNow();
  try{
   let m=null;const r=await cGet(NS+'_meta');if(r){try{m=JSON.parse(r)}catch(e){m=null}}
    if(m&&m.ts&&lastMetaTs&&m.ts!==lastMetaTs){
@@ -826,10 +840,14 @@ function purge(silent){if(S.cfg.ret==='never')return 0;const cutD=ago(+S.cfg.ret
   if(S.wb[d]){a.w=S.wb[d];delete S.wb[d];n++}if(S.mk[d]){a.m=S.mk[d];delete S.mk[d];n++}if(Object.keys(a).length)S.arc[d]=a}
  const k=Object.keys(S.arc).sort();while(k.length>ARCC)delete S.arc[k.shift()];
  if(n&&!silent)plan();return n}
-function flush(){try{if(pend){const q=pend;pend=null;clearTimeout(dT);commitSet(q[0],q[1])}
+function flush(){try{if(dragT){clearTimeout(dragT);dragT=null}U.drag=0;
+ if(lqT){clearTimeout(lqT);lqT=null}
+ if(wbT){clearTimeout(wbT);wbT=null;wbLast=Date.now();wbAuto()}
+ if(pend){const q=pend;pend=null;clearTimeout(dT);commitSet(q[0],q[1])}
  const t=document.activeElement;
  if(t&&t.id){const m=/^([wr])-(\d+)-(\d+)$/.exec(t.id);if(m){clearTimeout(dT);pend=null;commitSet(+m[2],+m[3])}}}catch(e){}
- mirror();if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}}
+ if(mirT){clearTimeout(mirT);mirT=null}
+ mirrorNow();if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}}
 
 /* ---- ТЕМЫ / ЭФФЕКТЫ ---- */
 function glow(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return'rgba(0,255,255,.16)';const v=parseInt(m[1],16);return'rgba('+(v>>16&255)+','+(v>>8&255)+','+(v&255)+',.16)'}
@@ -1884,7 +1902,7 @@ function pick(c,n){acHide();
   if(!lib(n))S.lib.push({n,g:'',t:'',s:'',rest:0});
   x.n=lib(n).n;closeSheet();U.anch='ex-'+i;plan();rr();toast('ok','swap','«'+old+'» → «'+x.n+'»')}}
 function create(c,n){anatInit('','');
- sheet('<h2>'+I('plus')+'Новое упражнение</h2><div class="desc">«<b>'+esc(n)+'</b>» — укажи группу мышц. Всё можно поменять потом в «Базе».</div><label>Группа</label><div class="chips" id="ng">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip" data-g="'+esc(g)+'">'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="ngn" placeholder="…или новая группа" style="margin-top:7px"><div id="anatwrap">'+anatBlock()+'</div><label>Целевая мышца</label><input id="anT" placeholder="например Широчайшие"><label>Синергисты</label><input id="anS" placeholder="например Бицепс"><label>Свой отдых, сек (0 = по умолчанию)</label><input id="nr2" class="mono" inputmode="numeric" value="0"><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="nok">Создать</button></div>');
+ sheet('<h2>'+I('plus')+'Новое упражнение</h2><div class="desc">«<b>'+esc(n)+'</b>» — укажи группу мышц. Всё можно поменять потом в «Базе».</div><label>Группа</label><div class="chips" id="ng">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip" data-g="'+esc(g)+'">'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="ngn" placeholder="…или новая группа" style="margin-top:8px;margin-bottom:8px"><div id="anatwrap">'+anatBlock()+'</div><label>Целевая мышца</label><input id="anT" placeholder="например Широчайшие"><label>Синергисты</label><input id="anS" placeholder="например Бицепс"><label>Свой отдых, сек (0 = по умолчанию)</label><input id="nr2" class="mono" inputmode="numeric" value="0"><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="nok">Создать</button></div>');
  let g='';$$('#ng .chip').forEach(x=>{x.onclick=()=>{$$('#ng .chip').forEach(y=>y.classList.remove('on'));x.classList.add('on');g=x.dataset.g;$('#ngn').value='';vib('sel')}});
  $('#nok').onclick=()=>{S.lib.push({n,g:$('#ngn').value.trim()||g,t:$('#anT').value.trim(),s:$('#anS').value.trim(),rest:cl(Math.round(num($('#nr2').value)),0,3600)});closeSheet();pick(c,n);plan();toast('ok','plus','Упражнение создано')}}
 function exSheet(i){const x=S.days[U.date][i];if(!x)return;
@@ -1904,7 +1922,7 @@ function start(i){const p=S.prog[i];if(!p)return;
 function libSheet(name){const e=name?lib(name):null;
  const p=(!e&&name)?pbFind(name):null;const V=e||p;const cat=!!(p&&!e);
  anatInit(V?V.t:'',V?V.s:'');
- sheet('<h2>'+I(cat?'lib':(e?'edit':'plus'))+(cat?esc(V.n):(e?'Упражнение':'Новое упражнение'))+'</h2><div class="desc">'+(cat?'Готовое упражнение из каталога. Добавь в свою базу — потом сможешь править под себя.':(e?'Правки сохраняются сами. Переименование обновит историю и программу.':'Заполни название и нажми «Создать».'))+'</div><label>Название</label><input id="ln" value="'+esc(V?V.n:'')+'"'+(cat?' readonly':'')+'><label>Группа мышц</label><div class="chips" id="lgr">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip '+(V&&(V.g||'')===g?'on':'')+'" data-g="'+esc(g)+'"'+(cat?' disabled':'')+'>'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="lgn" placeholder="…или новая группа" style="margin-top:7px"'+(cat?' readonly':'')+'><div id="anatwrap">'+anatBlock()+'</div><label>Целевые мышцы</label><input id="anT" value="'+esc(V?V.t:'')+'" placeholder="например Широчайшие"'+(cat?' readonly':'')+'><label>Синергисты</label><input id="anS" value="'+esc(V?V.s:'')+'" placeholder="например Бицепс"'+(cat?' readonly':'')+'><label>Свой отдых, сек (0 = по умолчанию)</label><input id="lr2" class="mono" inputmode="numeric" value="'+(V?(V.rest||0):0)+'"'+(cat?' readonly':'')+'><div class="acts">'+(e?'<button class="btn dgr" id="ld">Удалить</button>':'')+(cat?'':'<button class="btn" id="lok">'+(e?'Готово':'Создать')+'</button>')+'</div>'+pbExtra(name));
+ sheet('<h2>'+I(cat?'lib':(e?'edit':'plus'))+(cat?esc(V.n):(e?'Упражнение':'Новое упражнение'))+'</h2><div class="desc">'+(cat?'Готовое упражнение из каталога. Добавь в свою базу — потом сможешь править под себя.':(e?'Правки сохраняются сами. Переименование обновит историю и программу.':'Заполни название и нажми «Создать».'))+'</div><label>Название</label><input id="ln" value="'+esc(V?V.n:'')+'"'+(cat?' readonly':'')+'><label>Группа мышц</label><div class="chips" id="lgr">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip '+(V&&(V.g||'')===g?'on':'')+'" data-g="'+esc(g)+'"'+(cat?' disabled':'')+'>'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="lgn" placeholder="…или новая группа" style="margin-top:8px;margin-bottom:8px"'+(cat?' readonly':'')+'><div id="anatwrap">'+anatBlock()+'</div><label>Целевые мышцы</label><input id="anT" value="'+esc(V?V.t:'')+'" placeholder="например Широчайшие"'+(cat?' readonly':'')+'><label>Синергисты</label><input id="anS" value="'+esc(V?V.s:'')+'" placeholder="например Бицепс"'+(cat?' readonly':'')+'><label>Свой отдых, сек (0 = по умолчанию)</label><input id="lr2" class="mono" inputmode="numeric" value="'+(V?(V.rest||0):0)+'"'+(cat?' readonly':'')+'><div class="acts">'+(e?'<button class="btn dgr" id="ld">Удалить</button>':'')+(cat?'':'<button class="btn" id="lok">'+(e?'Готово':'Создать')+'</button>')+'</div>'+pbExtra(name));
  let g=V?(V.g||''):'';
  const read=()=>({n:$('#ln').value.trim(),g:$('#lgn').value.trim()||g,t:$('#anT').value.trim(),s:$('#anS').value.trim(),rest:cl(Math.round(num($('#lr2').value)),0,3600)});
  const auto=rename=>{if(!e)return;const d=read();if(!d.n)return;
@@ -2263,19 +2281,20 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');
  if((a==='check'||a==='ssave')&&Date.now()-autoT<600){e.preventDefault();return}
  if(A[a]){e.preventDefault();A[a](el)}});
 document.addEventListener('input',e=>{const t=e.target;
- if(t.dataset&&t.dataset.wb){const k=t.dataset.wb,v=+t.value,d=U.wd=U.wd||{...(S.wb[today()]||{})};d[k]=v;U.we=true;const b=$('#wfv-'+k);if(b)b.textContent=v;wbAuto();return}
+ if(t.dataset&&t.dataset.wb){const k=t.dataset.wb,v=+t.value,d=U.wd=U.wd||{...(S.wb[today()]||{})};d[k]=v;U.we=true;wbPaint(k,v,t);
+  const now=Date.now();if(now-wbLast>=200){wbLast=now;wbAuto()}else{clearTimeout(wbT);wbT=setTimeout(()=>{wbT=null;wbLast=Date.now();wbAuto()},200)}return}
  if(t.dataset&&t.dataset.ac){acRender(t.dataset.ac);return}
  if(t.id==='wc'){(U.wd=U.wd||{...(S.wb[today()]||{})}).c=t.value;U.we=true;wbAuto();return}
  if(t.id==='bq'){const v=num(t.value);if(v>=20&&v<=300){S.bw[today()]=v;plan(700)}return}
-  if(t.id==='lq'){U.lq=t.value;const y=scrollY;const ss=t.selectionStart,se=t.selectionEnd;render(true);scrollTo(0,y);
-   const i=$('#lq');if(i){i.focus();try{i.setSelectionRange(ss==null?i.value.length:ss,se==null?i.value.length:se)}catch(x){}}return}
+  if(t.id==='lq'){U.lq=t.value;const ss=t.selectionStart,se=t.selectionEnd;clearTimeout(lqT);lqT=setTimeout(()=>{lqT=null;const y=scrollY;render(true);scrollTo(0,y);
+   const i=$('#lq');if(i){i.focus();try{i.setSelectionRange(ss==null?i.value.length:ss,se==null?i.value.length:se)}catch(x){}}},140);return}
  if(t.id==='anT'||t.id==='anS'){if(!U.anat)anatInit('','');
   if(t.id==='anT')U.anat.t=anatParse(t.value);else U.anat.s=anatParse(t.value);
   anatRepaint();return}
  if(t.id==='ca'){S.cfg.a=t.value;theme(true);return}
  if(t.id==='ci'){S.cfg.i=t.value;theme(true);return}});
 document.addEventListener('change',e=>{const t=e.target;
- if(t.dataset&&t.dataset.wb){U.we=true;wbAuto();rr();return}
+ if(t.dataset&&t.dataset.wb){U.drag=0;if(dragT){clearTimeout(dragT);dragT=null}if(wbT){clearTimeout(wbT);wbT=null}U.we=true;wbLast=Date.now();wbAuto();rr();return}
  if(t.classList&&t.classList.contains('anatsel')){if(!U.anat)anatInit('','');U.anat.grp=t.value;U.anat.more=0;anatGrpRefresh();return}
  if(t.id==='rd'){S.cfg.rest=+t.value;plan(200);toast('ok','timer','Отдых по умолчанию: '+t.value+' с');return}
  if(t.id==='lsort'){S.cfg.ls=t.value;plan(200);rr();return}
@@ -2285,6 +2304,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset&&t.dataset.act==='lvhist'){VIEW.hist=t.value;VIEW.hall=false;saveView();rr();return}
  const m=/^([wr])-(\d+)-(\d+)$/.exec(t.id||'');
   if(m){clearTimeout(dT);pend=null;commitSet(+m[2],+m[3])}});
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.wb){U.drag=1;clearTimeout(dragT);dragT=setTimeout(()=>{dragT=null;U.drag=0;mirror()},5000);const w=t.closest('.wfr');if(w)w.classList.add('act')}},{passive:true});
+document.addEventListener('pointerup',()=>{if(U.drag){U.drag=0;if(dragT){clearTimeout(dragT);dragT=null}mirror()}$$('.wfr.act').forEach(x=>x.classList.remove('act'))},{passive:true});
+document.addEventListener('pointercancel',()=>{if(U.drag){U.drag=0;if(dragT){clearTimeout(dragT);dragT=null}mirror()}$$('.wfr.act').forEach(x=>x.classList.remove('act'))},{passive:true});
 document.addEventListener('focusin',e=>{const t=e.target;
  if(t.dataset&&t.dataset.ac){acRender(t.dataset.ac);
   setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},300)}});
