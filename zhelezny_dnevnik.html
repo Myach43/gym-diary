@@ -32,12 +32,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 
 input::placeholder,textarea::placeholder{color:var(--t3)}textarea{resize:vertical;min-height:66px}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
-#amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#amb::before,#amb::after{content:"";position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.55}
-#amb::before{background:radial-gradient(circle,var(--m1),transparent 66%);top:-26vmax;left:-16vmax;animation:d1 27s ease-in-out infinite alternate}
-#amb::after{background:radial-gradient(circle,var(--m2),transparent 66%);bottom:-28vmax;right:-18vmax;animation:d2 33s ease-in-out infinite alternate}
-@keyframes d1{to{transform:translate(9vmax,7vmax) scale(1.14)}}@keyframes d2{to{transform:translate(-8vmax,-6vmax) scale(1.1)}}
-#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 #app{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 100px)}
 @media(min-width:780px){#app{border-inline:1px solid var(--ln);box-shadow:0 0 90px rgba(0,0,0,.4)}}
 #head{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 9px) 13px 9px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--ln)}
@@ -145,10 +139,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .heat i.l3{background:color-mix(in srgb,var(--ac) 76%,var(--s2));border-color:transparent}
 .heat i.l4{background:var(--ac);border-color:transparent;box-shadow:0 0 7px var(--gl)}
 .heat i.td{outline:2px solid var(--a2);outline-offset:1px}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi div{background:var(--s2);border:1px solid var(--ln);border-radius:14px;padding:11px}
-.kpi .v{font-family:var(--fm);font-weight:800;font-size:21px;line-height:1.1}
-.kpi .k{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
 .br{display:flex;align-items:center;gap:8px;margin-bottom:7px}
 .br .bl{width:82px;font-size:12px;font-weight:800;color:var(--t2);flex:none;display:flex;align-items:center;gap:5px}
 .br .tk{flex:1;height:14px;background:var(--s2);border-radius:7px;overflow:hidden;border:1px solid var(--ln)}
@@ -295,18 +285,6 @@ textarea.code{font-family:var(--fm);font-size:11px;min-height:110px;white-space:
 .lv-break b{font-family:var(--fm);font-weight:800;font-size:18px;display:block}
 .lv-break span{font-size:9.5px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
 .lv-note{font-size:11.5px;color:var(--t3);line-height:1.5;margin-top:9px}
-.lv-home{position:relative;overflow:hidden;border-radius:20px;padding:14px;margin-bottom:12px;border:1px solid var(--l2);background:var(--su);display:flex;align-items:center;gap:13px}
-.lv-home i.bg{position:absolute;inset:0;background:linear-gradient(120deg,var(--ac),var(--a2));opacity:.12}.lv-home>*{position:relative;z-index:2}
-.lv-home .av{width:58px;height:58px;flex:none;border-radius:13px;background:var(--s2);border:1px solid var(--l2);display:grid;place-items:center}
-.lv-home .av svg{width:50px;height:50px;image-rendering:pixelated;shape-rendering:crispEdges}
-.lv-home .mid{flex:1;min-width:0}.lv-home .l1{display:flex;align-items:baseline;gap:8px}
-.lv-home .l1 b{font-family:var(--fm);font-weight:800;font-size:22px;line-height:1}
-.lv-home .l1 em{font-style:normal;font-size:10px;font-weight:800;color:var(--ai);background:var(--ac);padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
-.lv-home .bar{height:9px;border-radius:6px;background:var(--s2);border:1px solid var(--ln);overflow:hidden;margin-top:8px}
-.lv-home .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--a2));border-radius:6px;transform-origin:left}
-.lv-home .l2{display:flex;justify-content:space-between;font-size:10.5px;color:var(--t3);font-weight:700;margin-top:5px;font-family:var(--fm)}
-.lv-home .go{width:36px;height:36px;flex:none;border-radius:11px;background:var(--s2);border:1px solid var(--l2);display:grid;place-items:center;color:var(--t2)}
-.lv-home .go .ic{width:17px;height:17px}
 .lv-cel{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}.lv-cel.on{display:flex}
 .lv-cel .sc{position:absolute;inset:0;background:var(--sc);animation:fi .3s ease}
 .lv-cel .box{position:relative;z-index:2;width:100%;max-width:400px;background:var(--su);border:1px solid var(--l2);border-radius:24px;padding:24px 20px;text-align:center;overflow:hidden;animation:np .5s var(--sp)}
@@ -457,6 +435,16 @@ html.noanim .avhalo{animation:none}
 .ic-13 .ic{width:13px;height:13px}.ic-14 .ic{width:14px;height:14px}.ic-15 .ic{width:15px;height:15px}.ic-16 .ic{width:16px;height:16px}
 .ic-ac .ic{color:var(--ac)}.ic-info .ic{color:var(--info)}.ic-t2 .ic{color:var(--t2)}
 /* ===== 1 spacing ===== */
+.wfr{margin-bottom:12px}
+.wfr .lb{display:flex;align-items:baseline;gap:8px}
+.wfr .lb span{flex:1;font-size:11px;color:var(--t3)}
+.wfv{font-size:18px;color:var(--tx)}
+.wbr{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:4px 0 0}
+.wbr::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ln)}
+.wbr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ac);border:2px solid var(--bg);margin-top:-8px}
+.wbr::-moz-range-track{height:4px;border-radius:2px;background:var(--ln)}
+.wbr::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
+.wbr:focus{outline:2px solid var(--ac);outline-offset:2px}
 html[data-ui=v9] .card{padding:16px;margin-bottom:12px}
 html[data-ui=v9] .card .card{padding:12px;margin-bottom:8px}
 html[data-ui=v9] .li,html[data-ui=v9] .lr{min-height:40px}
@@ -487,7 +475,6 @@ html[data-ui=v9][data-th=sky]{--bg:#f0f3f5;--bg2:#f6f8f9;--su:#fcfdfd;--s2:#eaef
 html[data-ui=v9][data-th=cu]{--bg:#101114;--bg2:#14151a;--su:#1b1c23;--s2:#252831;--ln:#303340;--l2:#3d4151;--tx:#ebecef;--t2:#b0b3bf;--t3:#84889a;--ac:var(--ca,#00ffff)}
 html[data-ui=v9][data-th=midnight]{--bg:#0b0f16;--bg2:#0f141d;--su:#141a24;--s2:#1b222e;--ln:#232b38;--l2:#2e3745;--tx:#FBF9E4;--t2:#b6bdc9;--t3:#87909d;--ac:#5B88B2;--info:#8fa3bf}
 html[data-ui=v9][data-th=midnight] .heat i.l4{background:#122C4F}
-html[data-ui=v9] #amb,html[data-ui=v9] #grain{display:none}
 html[data-ui=v9] body,html[data-ui=v9] #app,html[data-ui=v9] #boot{background:var(--bg)}
 html[data-ui=v9] .card,html[data-ui=v9] .card.glow{box-shadow:none;border-color:var(--ln)}
 html[data-ui=v9] .btn{background:var(--ac);color:var(--ai);box-shadow:none;border-radius:10px;min-height:44px;font-weight:600}
@@ -507,18 +494,17 @@ html[data-ui=v9] .icw .ic{width:16px;height:16px}
 html[data-ui=v9] .ic-ac .ic,html[data-ui=v9] .ic-info .ic,html[data-ui=v9] .ic-t2 .ic{color:inherit}
 html[data-ui=v9] .card h3 .ic{width:18px;height:18px;color:var(--t2)}
 /* ===== 4 copy ===== */
-html[data-ui=v9] .card h3,html[data-ui=v9] .kpi .k,html[data-ui=v9] .nt,html[data-ui=v9] .sheet label,
+html[data-ui=v9] .card h3,html[data-ui=v9] .nt,html[data-ui=v9] .sheet label,
 html[data-ui=v9] .ac .g,html[data-ui=v9] .lv-lvl span,html[data-ui=v9] .lv-strip span,html[data-ui=v9] .lv-ctl label,
 html[data-ui=v9] .lv-pick .cap,html[data-ui=v9] .dnav .dt small{text-transform:none;letter-spacing:0;font-weight:500}
 html[data-ui=v9] .card h3{font-size:13px;color:var(--t2)}
-html[data-ui=v9] .kpi .k,html[data-ui=v9] .nt,html[data-ui=v9] .ac .g,html[data-ui=v9] .lv-strip span,html[data-ui=v9] .lv-pick .cap{font-size:12px;color:var(--t3)}
+html[data-ui=v9] .nt,html[data-ui=v9] .ac .g,html[data-ui=v9] .lv-strip span,html[data-ui=v9] .lv-pick .cap{font-size:12px;color:var(--t3)}
 html[data-ui=v9] .sheet label,html[data-ui=v9] .lv-ctl label{font-size:12px;color:var(--t2)}
 /* ===== 5 type ===== */
 html[data-ui=v9] body{font-family:var(--fb);font-size:15px;line-height:1.5}
 html[data-ui=v9] .big{font-family:var(--fb);font-size:22px;font-weight:500;line-height:1.2}
 html[data-ui=v9] .tiny,html[data-ui=v9] .sub,html[data-ui=v9] .hint,html[data-ui=v9] .empty p{font-size:13px;color:var(--t3)}
-html[data-ui=v9] .mono,html[data-ui=v9] .kpi .v{font-variant-numeric:tabular-nums}
-html[data-ui=v9] .kpi .v{font-family:var(--fm);font-size:28px;font-weight:500}
+html[data-ui=v9] .mono{font-variant-numeric:tabular-nums}
 html[data-ui=v9] .logo{font-weight:600}
 html[data-ui=v9] .card h3,html[data-ui=v9] .dnav .dt,html[data-ui=v9] .pdd .ix,html[data-ui=v9] .sheet h2,html[data-ui=v9] .lv-name,html[data-ui=v9] .lv-cel .bg2,html[data-ui=v9] .ctip b,html[data-ui=v9] .avrow .h,html[data-ui=v9] .pempty .big{font-family:var(--fb)}
 html[data-ui=v9] .w700{font-weight:500}
@@ -539,6 +525,12 @@ html[data-ui=v9] #tabbar button.on::before{height:2px;width:20px;box-shadow:none
 html[data-ui=v9] .sheet{border-radius:16px 16px 0 0;background:var(--su);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 html[data-ui=v9] .sheet .grab{width:32px;height:4px;background:var(--l2)}
 /* ===== 7 details ===== */
+.kpi2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.kpi2c{padding:4px 0;border-top:1px solid var(--ln)}
+.kpi2c:first-child,.kpi2c:nth-child(2){border-top:none}
+.kpi2c .v{font-size:28px;font-weight:500;line-height:1.1}
+.kpi2c .k{font-size:12px;color:var(--t3);margin-top:2px}
+.kpi2c .kd{font-size:11px;color:var(--t3);margin-top:4px}
 html[data-ui=v9] .card{border-radius:12px}
 html[data-ui=v9] input,html[data-ui=v9] textarea,html[data-ui=v9] select{border-radius:8px;background:var(--s2);border:1px solid var(--ln)}
 html[data-ui=v9] input:focus,html[data-ui=v9] textarea:focus,html[data-ui=v9] select:focus{outline:2px solid var(--ac);outline-offset:2px;box-shadow:none}
@@ -572,10 +564,8 @@ html[data-ui=v9] .tc .pv{background:var(--bg)}
 html[data-ui=v9] .btn:active,html[data-ui=v9] .chip:active,html[data-ui=v9] .tc:active,html[data-ui=v9] .cb:active{transform:scale(.98);transition:transform .14s var(--e)}
 html[data-ui=v9] .card,html[data-ui=v9] .chip,html[data-ui=v9] .btn{transition:color .14s var(--e),background .14s var(--e),border-color .14s var(--e),transform .14s var(--e)}
 html[data-ui=v9] .sheet{animation:su .32s var(--e)}
-html[data-ui=v9] #amb::before,html[data-ui=v9] #amb::after{animation:none}
 </style>
 <body>
-<div id="amb"></div><div id="grain"></div>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
 <div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
 <div id="tbar"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
@@ -609,12 +599,15 @@ const RET=[['never','Никогда'],[7,'1 неделя'],[14,'2 недели']
 const PER=[['w',7,'Неделя'],['m',30,'Месяц'],['3m',90,'3 мес'],['6m',180,'Полгода'],['y',365,'Год'],['all',99999,'Всё']];
 const T4=['Руки','Ноги + плечи','Спина + бицепс','Грудь + трицепс'],T3=['Грудь + трицепс','Спина + бицепс','Ноги + плечи'],ARCC=200,RHC=400;
 const IC={db:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',home:'<path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9.5 21v-6h5v6"/>',book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20M8 7h8M8 11h5"/>',chart:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',lib:'<path d="M4 4h6v16H4zM10 8h6v12h-6zM16 5l4 .8L17.5 20 14 19.2"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',user:'<path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle cx="12" cy="7.5" r="4"/>',check:'<path d="M4.5 12.5l5 5 10-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v4l2.5 2M9.5 2.5h5M12 2.5V6"/>',flame:'<path d="M12 22c4.4 0 7-2.8 7-6.7 0-3.3-2.2-5.4-3.8-7.3C13.7 6.2 13 4.5 13 2c-3.2 1.8-4.3 4.6-4 7-1-.4-1.8-1.2-2.2-2.5C5.4 8.2 5 10.6 5 12.5 5 19.2 7.6 22 12 22z"/>',cup:'<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5H3.5v2A3.5 3.5 0 0 0 7 10.5M17 5h3.5v2A3.5 3.5 0 0 1 17 10.5M12 15v4M8 21h8M9 19h6"/>',edit:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM13.5 7.5l3 3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',link:'<path d="M9.5 14.5l5-5M8 12l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 17M16 12l2.5-2.5a3.5 3.5 0 0 0-5-5L11 7"/>',swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 10 4 4 0 0 1 17.5 18z"/>',down:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',up:'<path d="M12 21V9M7 14l5-5 5 5M4 4h16"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',warn:'<path d="M12 3L1.8 20.5h20.4zM12 9.5v5M12 17.6v.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.4"/>',heart:'<path d="M12 20.5S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 2.8C20.5 15 12 20.5 12 20.5z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',note:'<path d="M5 3h14v18l-3.5-2.5L12 21l-3.5-2.5L5 21zM9 8h6M9 12h6"/>',scale:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7a5 5 0 0 1 4.5 2.8L14 12h-4L7.5 9.8A5 5 0 0 1 12 7zM12 12l1.5-2.5"/>',undo:'<path d="M4 9h10a6 6 0 0 1 0 12h-4M4 9l4-4M4 9l4 4"/>',au:'<path d="M12 19V5M6 11l6-6 6 6"/>',ad:'<path d="M12 5v14M6 13l6 6 6-6"/>',reload:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7"/>',list:'<path d="M4 6h16M4 12h16M4 18h16"/>'};IC.trophy='<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>';IC.target='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>';
-const v9=()=>document.documentElement.getAttribute('data-ui')==='v9';
-const sk=(e,i)=>v9()?I(i):e;
+const sk=(e,i)=>I(i);
 const volList=p=>{if(!p||!p.length)return '';const q=p.slice(-8),mx=Math.max(1,...q.map(x=>x.y));return '<div class="tiny">Объём, кг · последние '+q.length+'</div><div class="voll">'+q.map(x=>'<div class="volrow"><span class="tiny">'+fd(x.d)+'</span><span class="voltk"><i class="'+(x.y===mx?'on':'')+'" style="width:'+Math.round(x.y/mx*100)+'%"></i></span><span class="mono volvv">'+ton(x.y)+'</span></div>').join('')+'</div>'};
 const I=(n,s)=>'<svg class="ic" viewBox="0 0 24 24"'+(s?' style="'+s+'"':'')+'>'+(IC[n]||'')+'</svg>';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scR=(k,l,hint,v)=>'<div class="wf wfr"><div class="lb">'+l+' <span>'+hint+'</span><b class="mono wfv" id="wfv-'+k+'">'+(v||'—')+'</b></div><input type="range" min="1" max="5" step="1" value="'+(v||3)+'" data-wb="'+k+'" class="wbr" aria-label="'+esc(l)+'"></div>';
+const kpiCell=(lab,val,delta,cls)=>'<div class="kpi2c"><div class="v mono'+(cls?' '+cls:'')+'">'+val+'</div><div class="k">'+lab+'</div>'+(delta?'<div class="kd mono">'+delta+'</div>':'')+'</div>';
+function kpiPrev(){const sp=S.cfg.sp;if(sp==='all')return null;const ms={w:7,m:30,'3m':91,'6m':182,y:365}[sp]*86400000;const now=Date.now(),a={},b={};for(const d in S.days){const t=new Date(d+'T12:00:00').getTime();if(t>=now-ms&&t<now)a[d]=S.days[d];else if(t>=now-2*ms&&t<now-ms)b[d]=S.days[d];}return{a,b};}
+function kpiD(kind){const p=kpiPrev();if(!p)return '';const sum=o=>{let d=0,s=0,t=0;for(const k in o){const arr=o[k]||[];d++;for(const e of arr){if(!e.s)continue;s+=e.s.length;for(const x of e.s)t+=x[0]*x[1];}}return{d,s,t}};const a=sum(p.a),b=sum(p.b);const m={d:'d',s:'s',t:'t'}[kind];if(!m)return '';if(!a[m]&&!b[m])return '';const dv=a[m]-b[m];return (dv>0?'+':'')+(kind==='t'?ton(dv):dv)+' к прошлому периоду';}
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),uid=()=>Math.random().toString(36).slice(2,9);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
@@ -739,7 +732,7 @@ function normalize(){const map={d:'gr',n:'ne',m:'pp'};S.cfg.th=map[S.cfg.th]||S.
    e.s=(e.s||[]).filter(Array.isArray).map(x=>[num(x[0]),Math.round(num(x[1]))]);const k=norm(e.n);
    if(seen[k]){seen[k].s.push(...e.s);if(e.ss&&!seen[k].ss)seen[k].ss=e.ss}else{const o={n:e.n,s:e.s};if(e.ss)o.ss=e.ss;seen[k]=o;out.push(o)}}S.days[d]=out}
  for(const r of S.rh)r.n=cn[norm(r.n)]||r.n;
- S.prog=S.prog.slice(0,7);S.cfg.nx=cl(S.cfg.nx||0,0,S.prog.length-1);S.rh=(S.rh||[]).slice(-RHC)}
+ S.prog=S.prog.slice(0,7);S.cfg.nx=cl(S.cfg.nx||0,0,S.prog.length-1);S.rh=(S.rh||[]).slice(-RHC);delete S.cfg.ui;}
 
 /* ---- ЧТЕНИЕ ОБЛАКА ---- */
 async function readParts(m){for(const g of[m.gen,1-m.gen]){try{const p=g===m.gen?m.parts:(m.prevParts||null);if(!p)continue;
@@ -808,7 +801,7 @@ async function save(force){
   await cSet(NS+'_meta',JSON.stringify(nm));
   for(let i=n;i<before;i++){try{await cDel(K(g,i));await wait(45)}catch(e){}}
   U.last=Date.now();lastJ=j;lastE='';lastMetaTs=nm.ts;ls(NS+'_unsaved','0');const back=errs>0||safe;errs=0;if(force)safe=false;setCS('ok');clearTimeout(rT);
-  if(back){toast('ok','cloud',(v9()?'Связь с облаком восстановлена — всё сохранено':'Связь с облаком восстановлена — всё сохранено ✓'));render(true)}
+  if(back){toast('ok','cloud','Связь с облаком восстановлена — всё сохранено');render(true)}
  }catch(e){dirty=true;lastE=String(e.message||e);errs++;setCS('err');
   if(errs===1)toast('err','warn','Облако не ответило ('+eh(lastE)+'). Копия на телефоне есть, повторю сам.',6000);
   clearTimeout(rT);rT=setTimeout(()=>{if(dirty&&CS&&!safe)save()},errs<3?15000:45000)}
@@ -816,7 +809,7 @@ async function save(force){
 async function probe(){if(!CS){toast('warn','warn',oldTG?'Нужен Telegram 6.9+ для облака':'Открой приложение внутри Telegram');return}
  setCS('saving');
  try{const k=NS+'_probe',v='ok'+Date.now();await cSet(k,v);const g=await cGet(k);try{await cDel(k)}catch(e){}
-  if(g!==v)throw new Error('read-mismatch');toast('ok','cloud',(v9()?'Проверка прошла: запись и чтение работают':'Проверка прошла: запись и чтение работают ✓'));setCS(errs?'err':'ok');if(dirty&&!safe)save()
+  if(g!==v)throw new Error('read-mismatch');toast('ok','cloud','Проверка прошла: запись и чтение работают');setCS(errs?'err':'ok');if(dirty&&!safe)save()
  }catch(e){lastE=String(e.message||e);setCS('err');toast('err','warn','Проверка не прошла: '+eh(lastE),6500)}}
 async function reread(){if(!CS){toast('warn','warn','Облако доступно только в Telegram');return}
  toast('ok','cloud','Читаю облако ещё раз…',2200);
@@ -824,7 +817,7 @@ async function reread(){if(!CS){toast('warn','warn','Облако доступн
    if(r.state){const vv=Math.max(+((r.state.v)||0),+((r.meta&&r.meta.v)||0));
     if(vv>8){safe=true;setCS('err');toast('warn','warn','Облако новее приложения (v'+vv+') — запись остановлена.',8000);return}
     lastMetaTs=(r.meta&&r.meta.ts)||0;const d=blank();d.cfg={...S.cfg};merge(d,r.state);merge(d,S);S={...S,...d,cfg:{...S.cfg,...d.cfg}};normalize();if(!S.rh.length)rebuild();
-   safe=false;errs=0;lastE='';XPC.sig='';plan(400);render(true);toast('ok','cloud',(v9()?'Облако прочитано, данные объединены':'Облако прочитано, данные объединены ✓'))}
+   safe=false;errs=0;lastE='';XPC.sig='';plan(400);render(true);toast('ok','cloud','Облако прочитано, данные объединены')}
   else if(r.fail){safe=true;setCS('err');toast('err','warn','Облако ответило, но данные не читаются. Запись приостановлена для защиты.',6500)}
   else{safe=false;plan(400);toast('ok','cloud','Облако пусто — сохраняю текущие данные')}
  }catch(e){lastE=String(e.message||e);toast('err','warn','Не вышло: '+eh(lastE),6000)}}
@@ -852,7 +845,7 @@ function acInk(e){const g=n=>{const v=(getComputedStyle(e).getPropertyValue(n)||
  const toward=L(bg)<.5?'#ffffff':'#000000';let ink=ac;
  for(let i=1;i<=9;i++){const c=mix(ac,toward,i/10);ink=c;if(cr(c,bg)>=4.5&&cr(c,su)>=4.5)break}
  e.style.setProperty('--ac-ink',ink)}
-function theme(save){AV_CACHE={};const e=document.documentElement;if(S.cfg.ui===0)e.removeAttribute('data-ui');else e.dataset.ui='v9';e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
+function theme(save){AV_CACHE={};const e=document.documentElement;e.dataset.ui='v9';e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
  e.style.setProperty('--ca',S.cfg.a||'#00ffff');e.style.setProperty('--ci',S.cfg.i||'#ff0000');e.style.setProperty('--cg',glow(S.cfg.a));acInk(e);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=cv('--bg');tgc();if(save)plan()}
 function cycle(){const ids=TH.map(t=>t.id);S.cfg.th=ids[(ids.indexOf(S.cfg.th)+1)%ids.length];theme(true);vib('sel');toast('ok','moon','Тема: '+TH.find(t=>t.id===S.cfg.th).n,1700);render(true)}
@@ -1329,9 +1322,7 @@ function checkLevels(silent){const P=computeXP();let seen;try{seen=JSON.parse(lg
   if(g.lvl>was){if(!silent)toast('rec','cup',g.g+' достигла LVL '+g.lvl+' — '+g.title,4200);seen.g[g.g]=g.lvl}
   else if(g.lvl<was)seen.g[g.g]=g.lvl});
  ls('gx6_lv_seen',JSON.stringify(seen))}
-function homeWidget(){const P=computeXP(),T=P.total,bh=bar('total',T.pct);
- const gl={};P.groups.forEach(g=>{gl[g.g]=g.lvl});U.avTier=T.tier||0;U.avGl=gl;
- return '<div class="lv-home" data-act="goprof"><i class="bg"></i><div class="av">'+avPhoto(S.cfg.sex==='f'?'f':'m',avLoad(),50,U.avTier||0)+'</div><div class="mid"><div class="l1"><b>LVL '+T.lvl+'</b><em>'+esc(T.title)+'</em></div><div class="bar"><i class="'+bh.c+'" style="'+bh.s+'"></i></div><div class="l2"><span>'+(T.max?T.xp+' XP · MAX':T.into+'/'+T.need+' XP')+'</span><span>'+(P.best?esc(P.best.g)+' '+P.best.lvl:'—')+'</span></div></div><button class="go" data-act="goprof">'+I('chev')+'</button></div>'}
+function avSync(){const P=computeXP(),T=P.total,gl={};P.groups.forEach(g=>{gl[g.g]=g.lvl});U.avTier=T.tier||0;U.avGl=gl;}
 
 /* ---- РЕНДЕР ---- */
 const TABS=[['home','Сегодня','home'],['diary','Дневник','book'],['stats','Прогресс','chart'],['prof','Профиль','user'],['lib','База','lib'],['set','Ещё','gear']];
@@ -1355,7 +1346,6 @@ function heat(w){const e=new Date();e.setDate(e.getDate()-((e.getDay()+6)%7)+6);
   const n=nsets(k),l=n===0?0:n<8?1:n<16?2:n<26?3:4;
   c+='<i class="l'+l+(k===t?' td':'')+'" data-act="day" data-d="'+k+'" title="'+fd(k)+': '+n+' подх."></i>'}
  return'<div class="heat">'+c+'</div>'}
-const sc=(k,l,hint,v)=>'<div class="wf"><div class="lb">'+l+' <span>'+hint+'</span></div><div class="scale">'+[1,2,3,4,5].map(n=>'<button data-act="sc" data-k="'+k+'" data-v="'+n+'" class="'+(v===n?'on':'')+'">'+n+'</button>').join('')+'</div></div>';
 function segHtml(act,cur,opts){var h='<div class="seg">',i;
  for(i=0;i<opts.length;i++)h+='<button class="segbtn'+(opts[i][0]===cur?' on':'')+'" data-act="'+act+'" data-v="'+opts[i][0]+'">'+opts[i][1]+'</button>';
  return h+'</div>'}
@@ -1369,14 +1359,14 @@ function wbAuto(){const t=today(),d=U.wd=U.wd||{...(S.wb[t]||{})},c=$('#wc');if(
  if(Object.keys(r).length)S.wb[t]=r;else delete S.wb[t];plan(500)}
 
 function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S.days[t]&&S.days[t].length&&!S.fin[t];
- let h='<div class="row" style="margin-bottom:13px"><div>'+(v9()?'<div class="big">Сегодня, '+pd(t).getDate()+' '+MO[pd(t).getMonth()]+'</div>'+(getName()?'<div class="fs-13 c-t2">'+esc(getName())+'</div>':''):'<div class="tiny" style="text-transform:uppercase;letter-spacing:.1em;font-weight:800">'+ff(t)+'</div><div class="big">Привет, '+esc(getName())+'</div>')+'</div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
+ let h='<div class="row" style="margin-bottom:13px"><div>'+'<div class="big">Сегодня, '+pd(t).getDate()+' '+MO[pd(t).getMonth()]+'</div>'+(getName()?'<div class="fs-13 c-t2">'+esc(getName())+'</div>':'')+'</div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
  if(!CS)h+='<div class="banner">'+I('warn')+'<span class="sp">'+(oldTG?'Telegram старше 6.9 — облако недоступно. Обнови Telegram; пока данные на телефоне.':'Облако доступно только внутри Telegram. Пока данные на телефоне.')+'</span></div>';
  else if(safe)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отдало данные. Показана копия с телефона, запись приостановлена для защиты.</span><button class="btn sec sm" data-act="reread">Повторить</button></div>';
  else if(errs)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отвечает ('+esc(eh(lastE))+'). Копия на телефоне есть, повторяю сам.</span><button class="btn sec sm" data-act="retry">Повторить</button></div>';
- h+=homeWidget();
- h+='<div class="card '+(w&&!U.we?'':'glow')+'"><h3>'+I('heart')+'Как ты сегодня?<span class="sp"></span>'+(w&&!U.we?(v9()?'<span class="tiny">записано</span>':'<span class="tiny">записано ✓</span>'):'')+'</h3>';
+ avSync();
+ h+='<div class="card"><h3>'+I('heart')+'Как ты сегодня?<span class="sp"></span>'+(w&&!U.we?'<span class="tiny">записано</span>':'')+'</h3>';
  if(w&&!U.we)h+=wbSum(w)+'<div class="row" style="margin-top:9px"><button class="btn sec sm" data-act="wedit">'+'<i class="icw ic-15">'+I('edit')+'</i>'+'Изменить</button></div>';
- else{const c=U.wd||w||{};h+=sc('sl','Сон',v9()?'мало → отдохнул':'😴 → 😇',c.sl)+sc('en','Энергия',v9()?'пусто → полон':'🪫 → ⚡',c.en)+sc('st','Самочувствие','плохо → отлично',c.st);
+ else{const c=U.wd||w||{};h+=scR('sl','Сон','мало → отдохнул',c.sl)+scR('en','Энергия','пусто → полон',c.en)+scR('st','Самочувствие','плохо → отлично',c.st);
   const dc=c.dc||[];
   h+='<div class="wf"><div class="lb">Дискомфорт / боль <span>'+(dc.length?dc.length+' '+pl(dc.length,'зона','зоны','зон'):'нет')+'</span></div><div class="chips">'+dc.map((x,i)=>'<span class="pt">'+esc(x.p)+' · '+x.v+'/10 <span class="x" data-act="pdel" data-i="'+i+'">'+sk('✕','x')+'</span></span>').join('')+'<button class="chip mini" data-act="padd">'+'<i class="icw ic-13">'+I('plus')+'</i>'+'Добавить</button></div></div>';
   h+='<div class="wf"><div class="lb">Комментарий</div><textarea id="wc" placeholder="Как тело? Что беспокоит?">'+esc(c.c||'')+'</textarea></div><button class="btn wide" data-act="wsave">'+I('check')+'Готово</button>'}
@@ -1436,13 +1426,13 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  for(const d in S.days)for(const e of S.days[d]){if(!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';if(!gl[g]||d>gl[g])gl[g]=d}
  const recs=S.rh.filter(r=>r.d>=c);
  let h='<div class="chips" style="margin-bottom:11px">'+PER.map(p=>'<button class="chip '+(S.cfg.sp===p[0]?'on':'')+'" data-act="per" data-p="'+p[0]+'">'+p[2]+'</button>').join('')+'</div>';
- h+='<div class="card"><h3>'+I('chart')+'Итоги · '+PER.find(p=>p[0]===S.cfg.sp)[2].toLowerCase()+'</h3><div class="kpi"><div><div class="v mono">'+ds.length+'</div><div class="k">тренировок</div></div><div><div class="v mono">'+sets+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tn)+'</div><div class="k">тоннаж</div></div><div><div class="v mono c-gold">'+recs.length+' '+sk('🏆','trophy')+'</div><div class="k">рекордов</div></div></div></div>';
+ h+='<div class="card"><h3>'+I('chart')+'Итоги · '+PER.find(p=>p[0]===S.cfg.sp)[2].toLowerCase()+'</h3><div class="kpi2">'+kpiCell('тренировок',ds.length,kpiD('d'))+kpiCell('подходов',sets,kpiD('s'))+kpiCell('тоннаж',ton(tn),kpiD('t'))+kpiCell('рекордов',recs.length+' '+sk('🏆','trophy'),kpiD('r'),'c-gold')+'</div></div>';
  const sd=rangeDays('sets'),gsL={};let localSets=0;
  for(const d in sd){const arr=sd[d]||[];for(const e of arr){if(!e.s||!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';localSets+=e.s.length;gsL[g]=(gsL[g]||0)+e.s.length}}
  const G=groups(),all=[...G,'Без группы'].filter(g=>gsL[g]||S.lib.some(e=>(e.g||'Без группы')===g)),mx=Math.max(1,...Object.values(gsL));
  h+='<div class="card"><h3>'+I('db')+'Мышцы · подходы</h3>'+rangeChips('sets');
  for(const g of all){const n=gsL[g]||0,co=gcol(g==='Без группы'?'':g);
-  h+='<div class="br"><span class="bl"><span class="gd" style="background:'+co+'"></span>'+esc(g)+'</span><div class="tk"><div class="fi" style="width:'+Math.round(n/mx*100)+'%;background:'+(v9()?co:'linear-gradient(90deg,color-mix(in srgb,'+co+' 55%,transparent),'+co+')')+'"></div></div><span class="bv">'+n+'</span></div>'}
+  h+='<div class="br"><span class="bl"><span class="gd" style="background:'+co+'"></span>'+esc(g)+'</span><div class="tk"><div class="fi" style="width:'+Math.round(n/mx*100)+'%;background:'+co+'"></div></div><span class="bv">'+n+'</span></div>'}
  const wr=[],spanD=(function(){const k=(U.ranges&&U.ranges.sets)||'30d';return k==='all'?9999:({'7d':7,'30d':30,'3m':91,'6m':182,'1y':365})[k]||30})();
  if(spanD>=28)for(const g of G){const n=gsL[g]||0,sh=localSets?n/localSets:0;
   if(!n)wr.push(['cool',g+': 0 подходов за период. Давно не тренировалась.']);
@@ -1460,7 +1450,7 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
   const n=raw.length;
   const pw=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.w}));
   const pv=raw.map((p,i)=>({d:p.d,w:p.w,v:p.v,x:n>1?i/(n-1):0,y:p.v}));
-  if(n){h+=chartWrap('exline',line(pw,'Макс. вес, кг',cv('--ac')),pw)+'<div class="dv"></div>'+(v9()?volList(pv):chartWrap('exbars',bars(pv,'Объём, кг',cv('--info')),pv));
+  if(n){h+=chartWrap('exline',line(pw,'Макс. вес, кг',cv('--ac')),pw)+'<div class="dv"></div>'+volList(pv);
    const b=best(U.sx);h+='<div class="row" style="margin-top:9px"><span class="pr">'+sk('🏆','trophy')+' '+kg(b.w)+' кг</span><span class="tiny">'+(b.d?fd(b.d)+' · '+b.r+' повт':'')+' · за всё время</span></div>'}
   else h+='<div class="tiny">За этот период упражнение не встречалось.</div>'}
  h+='</div><div class="card"><h3>'+I('cup')+'Рекорды · макс. вес</h3>';
@@ -1484,10 +1474,6 @@ function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min
  p.forEach((x,i)=>{dots+='<circle data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(cdt(x))+': '+kg(x.y)+'</title></circle>'});
  const l=p[p.length-1];
  return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".3"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path d="'+a+'" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
-function bars(p,lab,col){const W=340,H=100,P=26,mx=Math.max(1,...p.map(x=>x.y)),bw=Math.min(26,(W-2*P)/p.length-4);let b='';
- p.forEach((x,i)=>{const cx=p.length===1?W/2:P+i*(W-2*P)/(p.length-1),px=cx-bw/2,h=x.y/mx*(H-40);
-  b+='<rect data-i="'+i+'" x="'+px+'" y="'+(H-22-h)+'" width="'+bw+'" height="'+Math.max(2,h)+'" rx="4" fill="'+col+'" opacity=".85"><title>'+fd(cdt(x))+': '+ton(x.y)+'</title></rect>'});
- return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+P+'" y1="'+(H-22)+'" x2="'+(W-P)+'" y2="'+(H-22)+'" stroke="var(--ln)"/>'+b+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(p[p.length-1]))+'</text>')+'<text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
 
 /* ===== CHART CURSOR ===== */
 var MOL=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -1606,7 +1592,7 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
  else if(VIEW.sort==='name')gr.sort((a,b)=>a.g.localeCompare(b.g,'ru'));
  else gr.sort((a,b)=>a.lvl-b.lvl||a.xp-b.xp);
  h+='<div class="card"><h3>'+I('grid')+'Прокачка по группам мышц</h3><div class="lv-glist">';
- gr.forEach(g=>{const gb=bar('g:'+g.g,g.pct);h+='<div class="lv-g"><div class="row1"><div class="lv-badge">'+badge(g.g,g.color)+'</div><div><div class="nm">'+esc(g.g)+'</div><div class="tt">'+esc(g.title)+'</div></div><div class="lv"><b style="color:'+g.color+'">'+g.lvl+'</b><span>LVL'+(g.max?' MAX':'')+'</span></div></div><div class="bar"><i class="'+gb.c+'" style="'+gb.s+';background:'+(v9()?g.color:'linear-gradient(90deg,'+g.color+','+cv('--ac')+')')+'"></i></div><div class="nums"><span>'+(g.max?g.xp+' XP · максимум':g.into+' / '+g.need+' XP')+'</span><span>'+(g.max?'∞':'+'+(g.need-g.into)+' до '+(g.lvl+1))+'</span></div></div>'});
+ gr.forEach(g=>{const gb=bar('g:'+g.g,g.pct);h+='<div class="lv-g"><div class="row1"><div class="lv-badge">'+badge(g.g,g.color)+'</div><div><div class="nm">'+esc(g.g)+'</div><div class="tt">'+esc(g.title)+'</div></div><div class="lv"><b style="color:'+g.color+'">'+g.lvl+'</b><span>LVL'+(g.max?' MAX':'')+'</span></div></div><div class="bar"><i class="'+gb.c+'" style="'+gb.s+';background:'+g.color+'"></i></div><div class="nums"><span>'+(g.max?g.xp+' XP · максимум':g.into+' / '+g.need+' XP')+'</span><span>'+(g.max?'∞':'+'+(g.need-g.into)+' до '+(g.lvl+1))+'</span></div></div>'});
  h+='</div><div class="lv-note">Основная группа — <b>5 XP</b> за упражнение. Синергисты — <b>2 XP</b> (в 2,5 раза меньше), максимум 2 группы. Упражнение без группы групповой XP не даёт.</div></div>';
  h+='<div class="card"><h3>'+I('list')+'Из чего сложился общий XP</h3><div class="lv-break"><div><b>'+P.breakdown.bonus+'</b><span>за тренировки</span></div><div><b>'+P.breakdown.sets+'</b><span>за подходы</span></div><div><b style="color:var(--gold)">'+P.stats.recs+'</b><span>рекордов 1ПМ</span></div></div><div class="lv-note">Тренировка: 1–2 упражнения — <b>20 XP</b>, 3 и больше — <b>50 XP + 5</b> за каждое после третьего.<br>Подход (вес &gt; 0, повторы &gt; 0): рабочий — <b>2 XP</b>, лёгкий (ниже 90% рекорда 1ПМ) — <b>1 XP</b>, новый рекорд — <b>3 XP</b>.<br>Рекорд для XP считается по формуле 1ПМ: вес × (1 + повторы / 30). На записи и рекорды в «Дневнике» это не влияет.</div></div>';
  const ev=P.history.filter(x=>VIEW.hist==='all'||x.kind===VIEW.hist),show=VIEW.hall?ev:ev.slice(0,8);
@@ -1661,12 +1647,11 @@ function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
   h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(mineEmpty?'Своя база пуста. Возьми готовое упражнение из каталога.':(libView()==='mine'?'Ничего не нашлось. Сбрось поиск или фильтр.':'Ничего не нашлось. Сбрось поиск или фильтр группы.'))+'</p>'+(mineEmpty?'<button class="btn sm" data-act="libv" data-n="base">Открыть каталог</button>':'')+'</div></div>';}
  for(const g of gs){const op=q||S.cfg.lf?true:U.lo[g]!==false,co=gcol(g==='Без группы'?'':g);
   h+='<div class="lg '+(op?'op':'')+'"><button data-act="grp" data-g="'+esc(g)+'"><span class="gd" style="background:'+co+';width:11px;height:11px"></span>'+esc(g)+'<span class="cn">'+bg[g].length+'</span>'+'<i class="icw ic-16">'+I('chev')+'</i>'+'</button><div class="it">';
-  for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?(v9()?' · в моих':' ✓ в моих'):'')+'</div><div class="tg">'+(e.t?sk('🎯','target')+' '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · '+sk('⏱','timer')+' '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+'<i class="icw ic-15">'+I('chev')+'</i>'+'</button>';
+  for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?' · в моих':'')+'</div><div class="tg">'+(e.t?sk('🎯','target')+' '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · '+sk('⏱','timer')+' '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+'<i class="icw ic-15">'+I('chev')+'</i>'+'</button>';
   h+='</div></div>'}
  return h}
 function rSet(){let h='<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
  if(S.cfg.th==='cu')h+='<div class="row" style="margin-top:11px"><div class="sp"><div class="tiny" style="margin-bottom:4px">Акцент</div><input type="color" id="ca" value="'+esc(S.cfg.a)+'"></div><div class="sp"><div class="tiny" style="margin-bottom:4px">Второй цвет</div><input type="color" id="ci" value="'+esc(S.cfg.i)+'"></div></div>';
- h+='<div class="so"><div class="o2"><b>Новый вид</b><span>тихий, чугун и мел</span></div><button class="sw '+(S.cfg.ui===0?'':'on')+'" data-act="ui"></button></div>';
  h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div></div>';
  h+='<div class="card"><h3>'+I('timer')+'Таймер отдыха</h3><div class="so"><div class="o2"><b>Автозапуск после подхода</b><span>в суперсете — после последнего упражнения</span></div><button class="sw '+(S.cfg.at?'on':'')+'" data-act="tat"></button></div><label>Отдых по умолчанию</label><select id="rd">'+[45,60,90,120,150,180,240,300,420].map(v=>'<option value="'+v+'"'+(S.cfg.rest===v?' selected':'')+'>'+fmtDur(v)+'</option>').join('')+'</select><label>Быстрое меню таймера</label><div class="chips">'+S.cfg.tb.map(v=>'<span class="chip mini">'+(v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'с')+' <span class="x" data-act="tbdel" data-v="'+v+'">'+sk('✕','x')+'</span></span>').join('')+'</div><div class="row" style="margin-top:8px"><input id="tbnew" class="mono" inputmode="numeric" placeholder="секунды, напр. 240" style="flex:1"><button class="btn sec sm" data-act="tbadd">Добавить</button></div><div class="chips" style="margin-top:7px">'+[30,60,90,120,180,300,420,600].filter(v=>!S.cfg.tb.includes(v)).map(v=>'<button class="chip mini" data-act="tbq" data-v="'+v+'">+ '+fmtDur(v)+'</button>').join('')+'</div></div>';
  h+='<div class="card"><h3>'+I('heart')+'Хранение самочувствия</h3><div class="sub" style="margin-bottom:9px">Автоудаление старых записей: сон, энергия, самочувствие, боль, комментарии и заметки дней. <b class="c-tx">Тренировки, веса и рекорды не удаляются никогда.</b> Перед удалением запись уходит в архив (до '+ARCC+').</div><label>Удалять старше</label><select id="ret">'+RET.map(r=>'<option value="'+r[0]+'"'+(String(S.cfg.ret)===String(r[0])?' selected':'')+'>'+r[1]+'</option>').join('')+'</select><div class="row" style="margin-top:11px"><button class="btn sec sm" data-act="arc">'+'<i class="icw ic-14">'+I('book')+'</i>'+'Архив ('+Object.keys(S.arc).length+')</button><div class="sp"></div><button class="btn dgr sm" data-act="pnow">Очистить сейчас</button></div></div>';
@@ -1872,7 +1857,7 @@ function check(i,j){const d=U.date,x=S.days[d][i];if(!x)return;
  if(!w&&!r){
   if(x.s.length){w=x.s[x.s.length-1][0];r=x.s[x.s.length-1][1]}
   else{const p=prev(x.n,d);if(p&&p.ex.s[0]){w=p.ex.s[0][0];r=p.ex.s[0][1]}}
-  if(!r){wI.focus();toast('warn','warn',(v9()?'Введи вес и повторы — дальше они скопируются':'Введи вес и повторы — дальше ✓ скопирует их'));return}}
+  if(!r){wI.focus();toast('warn','warn','Введи вес и повторы — дальше они скопируются');return}}
  if(w<0){toast('warn','warn','Вес не может быть отрицательным');wI.focus();return}
  if(r<1){toast('warn','warn','Повторы должны быть хотя бы 1');rI.focus();return}
  const b=best(x.n);x.s[j]=[w,r];
@@ -1898,9 +1883,10 @@ function pick(c,n){acHide();
  else if(c==='rep'){const i=+$('#ri').value,x=S.days[U.date][i],old=x.n;
   if(!lib(n))S.lib.push({n,g:'',t:'',s:'',rest:0});
   x.n=lib(n).n;closeSheet();U.anch='ex-'+i;plan();rr();toast('ok','swap','«'+old+'» → «'+x.n+'»')}}
-function create(c,n){sheet('<h2>'+I('plus')+'Новое упражнение</h2><div class="desc">«<b>'+esc(n)+'</b>» — укажи группу мышц. Всё можно поменять потом в «Базе».</div><label>Группа</label><div class="chips" id="ng">'+[...GO,''].map(g=>'<button class="chip" data-g="'+esc(g)+'">'+esc(g||'Без группы')+'</button>').join('')+'</div><label>Целевая мышца</label><input id="nt" placeholder="например Бицепс"><label>Синергисты</label><input id="ns" placeholder="например Предплечье"><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="nok">Создать</button></div>');
- let g='';$$('#ng .chip').forEach(x=>{x.onclick=()=>{$$('#ng .chip').forEach(y=>y.classList.remove('on'));x.classList.add('on');g=x.dataset.g;vib('sel')}});
- $('#nok').onclick=()=>{S.lib.push({n,g,t:$('#nt').value.trim(),s:$('#ns').value.trim(),rest:0});closeSheet();pick(c,n);plan();toast('ok','plus','Упражнение создано')}}
+function create(c,n){anatInit('','');
+ sheet('<h2>'+I('plus')+'Новое упражнение</h2><div class="desc">«<b>'+esc(n)+'</b>» — укажи группу мышц. Всё можно поменять потом в «Базе».</div><label>Группа</label><div class="chips" id="ng">'+[...new Set([...groups(),...GO,...PB.map(x=>x.g),''])].map(g=>'<button class="chip" data-g="'+esc(g)+'">'+esc(g||'Без группы')+'</button>').join('')+'</div><input id="ngn" placeholder="…или новая группа" style="margin-top:7px"><div id="anatwrap">'+anatBlock()+'</div><label>Целевая мышца</label><input id="anT" placeholder="например Широчайшие"><label>Синергисты</label><input id="anS" placeholder="например Бицепс"><label>Свой отдых, сек (0 = по умолчанию)</label><input id="nr2" class="mono" inputmode="numeric" value="0"><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="nok">Создать</button></div>');
+ let g='';$$('#ng .chip').forEach(x=>{x.onclick=()=>{$$('#ng .chip').forEach(y=>y.classList.remove('on'));x.classList.add('on');g=x.dataset.g;$('#ngn').value='';vib('sel')}});
+ $('#nok').onclick=()=>{S.lib.push({n,g:$('#ngn').value.trim()||g,t:$('#anT').value.trim(),s:$('#anS').value.trim(),rest:cl(Math.round(num($('#nr2').value)),0,3600)});closeSheet();pick(c,n);plan();toast('ok','plus','Упражнение создано')}}
 function exSheet(i){const x=S.days[U.date][i];if(!x)return;
  sheet('<h2>'+I('dots')+esc(x.n)+'</h2><div class="ol"> <button data-act="rep" data-i="'+i+'">'+'<i class="icw ic-info">'+I('swap')+'</i>'+'Заменить упражнение</button> <button data-act="rest" data-i="'+i+'">'+'<i class="icw ic-ac">'+I('timer')+'</i>'+'Свой отдых<span class="tiny">'+((lib(x.n)||{}).rest||S.cfg.rest)+' с</span></button> <button data-act="exup" data-i="'+i+'">'+I('au')+'Выше в списке</button> <button data-act="exdn" data-i="'+i+'">'+I('ad')+'Ниже в списке</button> <button data-act="exrm" data-i="'+i+'" class="c-bad">'+I('trash')+'Убрать из тренировки</button></div>')}
 const pex=p=>p.ex.map((n,k)=>'<div class="lr"><span class="gd" style="background:'+gcol((lib(n)||{}).g)+'"></span><span class="sp w700 fs-13">'+esc(n)+'</span><button class="ib" data-pd="'+k+'">'+I('x')+'</button></div>').join('')||'<div class="tiny">Пока пусто — добавь ниже.</div>';
@@ -1984,7 +1970,7 @@ lvhall:()=>{VIEW.hall=!VIEW.hall;rr()},
 lvexp:exportProgress,
 lvrecalc:()=>{XPC.sig='';computeXP(true);toast('ok','reload','XP пересчитан из дневника',2200);rr()},
 nogroup:()=>{S.cfg.lf='Без группы';plan(300);goto('lib')},
-cloud:()=>{const st=!CS?(oldTG?'Telegram старше 6.9 — облачное хранилище недоступно. Обнови Telegram; пока всё пишется на телефон.':'Открой приложение через Telegram — данные будут в облаке того же бота. Сейчас режим телефона.'):safe?'Облако ответило, но данные не прочитались. Запись приостановлена, чтобы не затереть облако.':U.cs==='ok'?(v9()?'Всё сохранено':'Всё сохранено ✓'):U.cs==='err'?'Последняя попытка не удалась: '+eh(lastE)+'. Повторяю автоматически.':'Сохраняю…';
+cloud:()=>{const st=!CS?(oldTG?'Telegram старше 6.9 — облачное хранилище недоступно. Обнови Telegram; пока всё пишется на телефон.':'Открой приложение через Telegram — данные будут в облаке того же бота. Сейчас режим телефона.'):safe?'Облако ответило, но данные не прочитались. Запись приостановлена, чтобы не затереть облако.':U.cs==='ok'?'Всё сохранено':U.cs==='err'?'Последняя попытка не удалась: '+eh(lastE)+'. Повторяю автоматически.':'Сохраняю…';
  sheet('<h2>'+I('cloud')+'Облако Telegram</h2><div class="desc">'+esc(st)+'<br><br>Тренировок: <b>'+Object.keys(S.days).length+'</b> · упражнений: <b>'+S.lib.length+'</b>'+(U.last?'<br>Последнее сохранение: <b>'+new Date(U.last).toLocaleTimeString('ru')+'</b>':'')+(U.legacy?'<br>Ключи старых версий не тронуты: <b>'+U.legacy+'</b>':'')+'</div><div class="acts"><button class="btn sec" data-act="close">Закрыть</button><button class="btn sec" data-act="probe">Проверить</button>'+(safe?'<button class="btn" data-act="reread">Повторить чтение</button><button class="btn dgr" data-act="force">Записать принудительно</button>':'<button class="btn" data-act="retry">Сохранить сейчас</button>')+'</div>')},
 retry:()=>{closeSheet();if(!CS){toast('warn','warn','Облако доступно только внутри Telegram');return}dirty=true;plan(50);toast('ok','cloud','Сохраняю…',1500)},
 probe:()=>{closeSheet();probe()},
@@ -2084,7 +2070,7 @@ ssmake:()=>{if(U.sss.length<2)return;
  U.ssm=false;U.sss=[];plan();rr();vib('ok');toast('ok','link','Суперсет из '+chosen.length+' собран')},
 ssclr:e=>{for(const x of S.days[U.date])if(x.ss===e.dataset.g)delete x.ss;plan();rr();toast('ok','link','Суперсет разъединён')},
 fin:()=>{const d=U.date,rc=S.rh.filter(r=>r.d===d);
- sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi"><div><div class="v mono">'+(S.days[d]||[]).length+'</div><div class="k">упражнений</div></div><div><div class="v mono">'+nsets(d)+'</div><div class="k">подходов</div></div><div><div class="v mono">'+ton(tonn(d))+'</div><div class="k">тоннаж</div></div><div><div class="v mono c-gold">'+rc.length+' '+sk('🏆','trophy')+'</div><div class="k">рекордов</div></div></div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Сегодня».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+(v9()?I('check')+'Завершить':'Завершить ✓')+'</button></div>')},
+ sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi2">'+kpiCell('упражнений',(S.days[d]||[]).length,'')+kpiCell('подходов',nsets(d),'')+kpiCell('тоннаж',ton(tonn(d)),'')+kpiCell('рекордов',rc.length+' '+sk('🏆','trophy'),'','c-gold')+'</div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Сегодня».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+I('check')+'Завершить'+'</button></div>')},
 finok:()=>{S.fin[U.date]=1;closeSheet();plan();confetti();vib('ok');rr();toast('ok','cup','Тренировка завершена. Красавчик!')},
 reopen:()=>{delete S.fin[U.date];plan();rr()},
 pick:e=>pick(e.dataset.c,e.dataset.n),
@@ -2114,7 +2100,6 @@ bq:()=>{const v=num($('#bq').value);
 th:e=>{S.cfg.th=e.dataset.id;theme(true);vib('sel');rr()},
 tanim:()=>{S.cfg.anim=S.cfg.anim?0:1;theme(true);rr()},
 tvib:()=>{S.cfg.vib=S.cfg.vib?0:1;plan();rr();vib('ok')},
-ui:()=>{S.cfg.ui=S.cfg.ui===0?1:0;plan();theme(false);rr();vib('sel');toast('ok','moon',S.cfg.ui===0?'Вид: прежний':'Вид: новый')},
 tat:()=>{S.cfg.at=S.cfg.at?0:1;plan();rr()},
 tbdel:e=>{if(S.cfg.tb.length<=1){toast('warn','warn','Оставь хотя бы одну кнопку');return}
  S.cfg.tb=S.cfg.tb.filter(x=>x!==+e.dataset.v);plan();rr();tbar()},
@@ -2278,6 +2263,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');
  if((a==='check'||a==='ssave')&&Date.now()-autoT<600){e.preventDefault();return}
  if(A[a]){e.preventDefault();A[a](el)}});
 document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.wb){const k=t.dataset.wb,v=+t.value,d=U.wd=U.wd||{...(S.wb[today()]||{})};d[k]=v;U.we=true;const b=$('#wfv-'+k);if(b)b.textContent=v;wbAuto();return}
  if(t.dataset&&t.dataset.ac){acRender(t.dataset.ac);return}
  if(t.id==='wc'){(U.wd=U.wd||{...(S.wb[today()]||{})}).c=t.value;U.we=true;wbAuto();return}
  if(t.id==='bq'){const v=num(t.value);if(v>=20&&v<=300){S.bw[today()]=v;plan(700)}return}
@@ -2289,6 +2275,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='ca'){S.cfg.a=t.value;theme(true);return}
  if(t.id==='ci'){S.cfg.i=t.value;theme(true);return}});
 document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.wb){U.we=true;wbAuto();rr();return}
  if(t.classList&&t.classList.contains('anatsel')){if(!U.anat)anatInit('','');U.anat.grp=t.value;U.anat.more=0;anatGrpRefresh();return}
  if(t.id==='rd'){S.cfg.rest=+t.value;plan(200);toast('ok','timer','Отдых по умолчанию: '+t.value+' с');return}
  if(t.id==='lsort'){S.cfg.ls=t.value;plan(200);rr();return}
@@ -2327,7 +2314,6 @@ function setBoot(t){const e=$('#bs');if(e)e.textContent=t}
 function paintTabs(){const bar=$('#tabbar');if(!bar)return;
  bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===U.tab?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('')}
 async function boot(){
- try{const m0=JSON.parse(lg(NS+'_mirror')||'null');if(m0&&m0.cfg&&m0.cfg.ui===0)S.cfg.ui=0}catch(e){}
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
  tgi();theme(false);paintTabs();
  const mir=mirrorRead();
