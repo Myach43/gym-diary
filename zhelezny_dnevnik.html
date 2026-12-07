@@ -575,18 +575,6 @@ html[data-ui=v9] *::-webkit-scrollbar{width:6px;height:6px}
 html[data-ui=v9] *::-webkit-scrollbar-track{background:transparent}
 html[data-ui=v9] *::-webkit-scrollbar-thumb{background:var(--l2);border-radius:3px}
 html[data-ui=v9] *::-webkit-scrollbar-thumb:hover{background:var(--t3)}
-/* Движение v12 */
-html[data-ui=v9] .panel:not(.quiet)>*{animation-name:motion-rise;animation-duration:.26s;animation-delay:calc(var(--i,0)*24ms)}
-@keyframes motion-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-html[data-ui=v9] #tabbar .mo-ind{position:absolute;top:0;left:0;width:20px;height:2px;border-radius:0 0 2px 2px;background:var(--ac);pointer-events:none;transition:transform .24s var(--e)}
-html[data-ui=v9] #tabbar button.on::before{opacity:0}
-html[data-ui=v9] #sr .mo-sheet,html[data-ui=v9] #sr .mo-scrim,html[data-ui=v9] .toast.mo-toast{animation:none}
-html[data-ui=v9] .sheet .grab{position:relative;touch-action:none;cursor:grab}
-html[data-ui=v9] .sheet .grab::before{content:'';position:absolute;inset:-10px -12px;touch-action:none}
-@media(prefers-reduced-motion:reduce){
- html[data-ui=v9] #tabbar .mo-ind{transition:none}
- html[data-ui=v9] .btn:active,html[data-ui=v9] .chip:active,html[data-ui=v9] .tc:active,html[data-ui=v9] .cb:active{transform:none}
-}
 </style>
 <body>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
@@ -932,25 +920,15 @@ function theme(save){AV_CACHE={};const e=document.documentElement;e.dataset.ui='
 function cycle(){const ids=TH.map(t=>t.id);S.cfg.th=ids[(ids.indexOf(S.cfg.th)+1)%ids.length];theme(true);vib('sel');toast('ok','moon','Тема: '+TH.find(t=>t.id===S.cfg.th).n,1700);render(true)}
 function toast(k,ic,tx,ms,undo){const r=$('#tr'),el=document.createElement('div');el.className='toast '+k;
  el.innerHTML=I(ic)+'<span>'+esc(tx)+'</span>'+(undo?'<button>Вернуть</button>':'');
- let life,closing=false,enter;
- const kill=()=>{if(closing||!el.isConnected)return;closing=true;clearTimeout(life);
-  let from;if(enter&&!motionReduced()){const s=getComputedStyle(el);from={opacity:s.opacity,transform:s.transform}}
-  if(enter)enter.cancel();el.classList.add('out');
-  if(el.classList.contains('mo-toast')){
-   const exit=motionPlay(el,[from||{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.985)'}],180,'cubic-bezier(.4,0,1,1)');
-   if(exit){exit.onfinish=()=>el.remove();exit.oncancel=()=>el.remove()}
-   else el.remove();
-  }else setTimeout(()=>el.remove(),260)};
- if(undo){const b=el.querySelector('button');b.onclick=()=>{if(closing)return;b.onclick=null;undo();kill()}}
- r.appendChild(el);while(r.children.length>3)r.firstChild.remove();
- if(el.animate){el.classList.add('mo-toast');enter=motionPlay(el,[{opacity:0,transform:'translateY(12px) scale(.985)'},{opacity:1,transform:'none'}],240);if(enter)enter.onfinish=()=>{enter.cancel();enter=null}}
- life=setTimeout(kill,ms||(undo?5200:3000))}
+ const kill=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};
+ if(undo)el.querySelector('button').onclick=()=>{undo();kill()};
+ r.appendChild(el);while(r.children.length>3)r.firstChild.remove();setTimeout(kill,ms||(undo?5200:3000))}
 function confetti(){if(!S.cfg.anim)return;const r=$('#cf'),c=[cv('--ac'),cv('--a2'),cv('--gold'),cv('--back'),cv('--legs'),cv('--sh'),cv('--arms'),cv('--abs')];
  for(let i=0;i<40;i++){const p=document.createElement('i');p.style.left=(5+Math.random()*90)+'%';p.style.background=c[i%8];
   p.style.setProperty('--d',(1+Math.random()*1.1)+'s');p.style.setProperty('--dx',(Math.random()*200-100)+'px');p.style.setProperty('--rt',(Math.random()*900-450)+'deg');
   p.style.animationDelay=(Math.random()*.25)+'s';r.appendChild(p);setTimeout(()=>p.remove(),2600)}}
-function sheet(h){const r=$('#sr');motionSheetStop();r.className='on';r.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);motionSheetOpen(r);vib('sel')}
-function closeSheet(){const r=$('#sr');motionSheetStop();r.className='';r.innerHTML='';bb(false);if(U.avDirty){U.avDirty=0;render(true);}}
+function sheet(h){const r=$('#sr');r.className='on';r.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);vib('sel')}
+function closeSheet(){const r=$('#sr');r.className='';r.innerHTML='';bb(false);if(U.avDirty){U.avDirty=0;render(true);}}
 function ask(t,d,ok,fn,dgr){sheet('<h2>'+I(dgr?'warn':'info')+esc(t)+'</h2><div class="desc">'+d+'</div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn '+(dgr?'dgr':'')+'" id="ok">'+esc(ok)+'</button></div>');
  $('#ok').onclick=()=>{closeSheet();fn()}}
 
@@ -1418,19 +1396,15 @@ function avSync(){const P=computeXP(),T=P.total,gl={};P.groups.forEach(g=>{gl[g.
 /* ---- РЕНДЕР ---- */
 const TABS=[['home','Сегодня','home'],['diary','Дневник','book'],['stats','Прогресс','chart'],['prof','Профиль','user'],['lib','База','lib'],['set','Ещё','gear']];
 const R={home:rHome,diary:rDiary,stats:rStats,prof:rProf,lib:rLib,set:rSet};
-let motionTab;
-function render(keep){const y=scrollY,v=$('#view'),enter=motionTab!==U.tab&&!motionReduced();
- const totals=motionTab==='stats'&&U.tab==='stats'&&!motionReduced()?motionTotals(v):null;
- v.innerHTML='<div class="panel'+(enter?'':' quiet')+'">'+R[U.tab]()+'</div>';motionTab=U.tab;
- if(enter)$$('#view .panel>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,4)));
+function render(keep){const y=scrollY,v=$('#view');v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
+ $$('#view .panel>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,10)));
  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===U.tab));
- motionIndicator();
- if(totals)motionCount(v,totals);
  scrollTo(0,keep?y:0);
  if(U.anch){const e=document.getElementById(U.anch);if(e)e.scrollIntoView({block:'nearest'});U.anch=null}
  try{checkLevels(false)}catch(e){}
  try{avKick()}catch(e){}}
-function tab(t){if(t===U.tab)return;vib('sel');U.tab=t;U.ssm=false;U.sss=[];render()}
+function tab(t){if(t===U.tab)return;vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
+ setTimeout(()=>{U.tab=t;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
 const rr=()=>render(true);
 function ring(p,sz,c){const r=(sz-8)/2,l=2*Math.PI*r;
  return'<svg width="'+sz+'" height="'+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="var(--l2)" stroke-width="5" fill="none"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="'+c+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="'+l+'" stroke-dashoffset="'+l*(1-p/100)+'" style="transition:stroke-dashoffset .6s var(--e)"/></svg>'}
@@ -2338,23 +2312,16 @@ document.addEventListener('pointermove',e=>{if(!D)return;
   let s=0;
   if(D.i<D.t&&j>D.i&&j<=D.t)s=-D.h;
   else if(D.i>D.t&&j<D.i&&j>=D.t)s=D.h;
-  c.style.transition=motionReduced()?'none':'transform .18s var(--e)';
+  c.style.transition='transform .18s var(--e)';
   c.style.transform=s?'translateY('+s+'px)':''}});
 function dragEnd(){if(!D)return;const d=D;D=null;
- const cards=$$('#view .ex[id^="ex-"]'),before=new Map();
- if(d.m&&!motionReduced())cards.forEach(c=>before.set(c,c.getBoundingClientRect().top+scrollY));
  d.c.classList.remove('dg');
- cards.forEach(c=>{c.style.transform='';c.style.transition=''});
- const settle=()=>cards.forEach(c=>motionCard(c,before.get(c)));
- if(!d.m||d.t===d.i){settle();return}
- const a=S.days[U.date];if(!a||!a[d.i]){settle();return}
- if(a[d.t]&&a[d.t].ss){settle();toast('warn','warn','Внутрь суперсета переносить нельзя — сначала разъедини');return}
- const old=new Map(cards.map(c=>[+c.id.slice(3),c]));
+ $$('#view .ex').forEach(c=>{c.style.transform='';c.style.transition=''});
+ if(!d.m||d.t===d.i)return;
+ const a=S.days[U.date];if(!a||!a[d.i])return;
+ if(a[d.t]&&a[d.t].ss){toast('warn','warn','Внутрь суперсета переносить нельзя — сначала разъедини');return}
  const m=a.splice(d.i,1)[0];a.splice(d.t,0,m);
- U.anch='ex-'+d.t;plan();rr();vib('sel');
- if(before.size)$$('#view .ex[id^="ex-"]').forEach(c=>{const i=+c.id.slice(3),from=i===d.t?d.i:
-  d.i<d.t&&i>=d.i&&i<d.t?i+1:d.t<d.i&&i>d.t&&i<=d.i?i-1:i;
-  motionCard(c,before.get(old.get(from)))})}
+ U.anch='ex-'+d.t;plan();rr();vib('sel')}
 document.addEventListener('pointerup',dragEnd);
 document.addEventListener('pointercancel',dragEnd);
 
@@ -2446,62 +2413,7 @@ function midnight(){const t=today();
  if(t!==lastDay){lastDay=t;if(U.auto)U.date=t;U.wd=null;U.we=false;purge();render(true)}}
 function setBoot(t){const e=$('#bs');if(e)e.textContent=t}
 function paintTabs(){const bar=$('#tabbar');if(!bar)return;
- bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===U.tab?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('');motionIndicator()}
-function motionReduced(){return document.documentElement.classList.contains('noanim')||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
-function motionPlay(el,frames,ms,ease){if(!el||motionReduced()||!el.animate)return null;
- try{return el.animate(frames,{duration:ms,easing:ease||'cubic-bezier(.22,1,.36,1)',fill:'both'})}catch(e){return null}}
-function motionCard(el,top){if(top==null||!el.isConnected)return;
- const dy=cl(top-el.getBoundingClientRect().top-scrollY,-140,140);if(Math.abs(dy)<1)return;
- const a=motionPlay(el,[{transform:'translateY('+dy+'px)'},{transform:'none'}],240);if(a)a.onfinish=()=>a.cancel()}
-function motionIndicator(){const bar=$('#tabbar'),b=bar&&bar.querySelector('button.on');if(!b)return;
- let i=bar.querySelector('.mo-ind');if(!i){i=document.createElement('i');i.className='mo-ind';i.setAttribute('aria-hidden','true');bar.appendChild(i)}
- i.setAttribute('data-k',b.dataset.t);i.style.transform='translateX('+(b.offsetLeft+((b.offsetWidth||20)-20)/2)+'px)'}
-window.addEventListener('resize',motionIndicator);
-function motionTotals(v){const m=new Map();v.querySelectorAll('.kpi2c').forEach(c=>{
- const k=c.querySelector('.k'),n=c.querySelector('.v');if(k&&n&&!n.children.length)m.set(k.textContent,n.textContent)});return m}
-function motionCount(v,prev){v.querySelectorAll('.kpi2c').forEach(c=>{
- const k=c.querySelector('.k'),n=c.querySelector('.v');if(!k||!n||n.children.length)return;
- const from=prev.get(k.textContent),to=n.textContent,pattern=/^(-?\d+)([.,]\d+)?(\s*(?:кг|т))?$/;
- const a=pattern.exec(from||''),b=pattern.exec(to);if(!a||!b||a[3]!==b[3]||from===to)return;
- const value=m=>Number(m[1]+(m[2]||'').replace(',','.')),x=value(a),y=value(b),start=wbNow();
- n.textContent=from;
- function step(now){if(!n.isConnected)return;const p=Math.min(1,Math.max(0,(now-start)/220));
-  if(p===1||motionReduced()){n.textContent=to;return}
-  const str=(y+(x-y)*Math.pow(1-p,3)).toFixed(b[2]?b[2].length-1:0);
-  n.textContent=(b[2]&&b[2][0]===','?str.replace('.',','):str)+(b[3]||'');wbRaf(step)}
- wbRaf(step)})}
-
-let motionSheet;
-function motionSheetStop(){if(motionSheet)wbCaf(motionSheet.raf);motionSheet=null}
-function motionSheetDraw(s){const y=Math.max(0,s.y);s.el.style.transform=y?'translateY('+y+'px)':'';
- s.scrim.style.opacity=String(Math.max(0,1-y/s.h))}
-function motionSheetSpring(s,to,done){wbCaf(s.raf);const start=wbNow();let last=start;
- function land(){s.raf=null;s.y=to;s.v=0;motionSheetDraw(s);if(done)done()}
- function step(now){if(motionSheet!==s)return;
-  const dt=Math.min(.05,Math.max(0,(now-last)/1000)),n=Math.max(1,Math.ceil(dt/.004));last=now;
-  for(let i=0;i<n;i++){s.v+=(-290*(s.y-to)-32*s.v)*dt/n;s.y+=s.v*dt/n}
-  if(motionReduced()||now-start>950||(Math.abs(s.y-to)<.5&&Math.abs(s.v)<12)){land();return}
-  motionSheetDraw(s);s.raf=wbRaf(step)}
- if(motionReduced())land();else s.raf=wbRaf(step)}
-function motionSheetOpen(root){const el=root.querySelector('.sheet'),scrim=root.querySelector('.scrim');
- if(!el||!scrim)return;el.classList.add('mo-sheet');scrim.classList.add('mo-scrim');
- const s=motionSheet={el:el,scrim:scrim,h:el.offsetHeight||420,y:motionReduced()?0:32,v:0,raf:null,pid:null};
- motionSheetDraw(s);if(s.y)motionSheetSpring(s,0)}
-document.addEventListener('pointerdown',e=>{const s=motionSheet,g=e.target.closest&&e.target.closest('#sr .grab');
- if(!s||!g||s.pid!=null||e.button!==0||!Number.isFinite(e.clientY))return;
- wbCaf(s.raf);s.raf=null;s.v=0;s.pid=e.pointerId;s.base=Math.max(0,s.y);s.first=s.last=e.clientY;s.at=wbNow();
- try{g.setPointerCapture(e.pointerId)}catch(err){}},{passive:true});
-document.addEventListener('pointermove',e=>{const s=motionSheet;if(!s||s.pid==null||s.pid!==e.pointerId||!Number.isFinite(e.clientY))return;
- const now=wbNow(),dt=now-s.at,y=Math.max(0,s.base+e.clientY-s.first);
- if(dt>0){s.v=cl((e.clientY-s.last)*1000/dt,-2400,2400);s.last=e.clientY;s.at=now}
- s.y=y;motionSheetDraw(s)},{passive:true});
-function motionSheetRelease(e){const s=motionSheet;if(!s||s.pid==null||s.pid!==e.pointerId)return;
- s.pid=null;if(wbNow()-s.at>90||e.type!=='pointerup')s.v=0;
- const go=e.type==='pointerup'&&(s.y>Math.min(140,s.h*.3)||(s.y>16&&s.v>900));
- motionSheetSpring(s,go?s.h:0,go?closeSheet:null)}
-document.addEventListener('pointerup',motionSheetRelease,{passive:true});
-document.addEventListener('pointercancel',motionSheetRelease,{passive:true});
-document.addEventListener('lostpointercapture',motionSheetRelease,{passive:true});
+ bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===U.tab?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('')}
 async function boot(){
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
  tgi();theme(false);paintTabs();
