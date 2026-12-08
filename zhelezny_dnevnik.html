@@ -2429,7 +2429,17 @@ document.addEventListener('visibilitychange',()=>{
  if(dirty&&!busy){clearTimeout(sT);save()}});
 addEventListener('pagehide',flush);
 addEventListener('beforeunload',flush);
-addEventListener('error',e=>{try{toast('err','warn','Ошибка: '+String(e.message||'').slice(0,80),5000)}catch(x){}});
+var errT=0,errMsg='';
+addEventListener('error',e=>{try{
+ if(e&&e.target&&e.target!==window)return;
+ var msg=String((e&&e.message)||''),fn=String((e&&e.filename)||'');
+ if(msg==='Script error.'||msg==='Script error')return;
+ if(!fn&&!(e&&e.lineno))return;
+ if(fn.indexOf('telegram.org')>=0)return;
+ var now=Date.now();if(errMsg===msg&&now-errT<4000)return;errT=now;errMsg=msg;
+ toast('err','warn','Ошибка: '+msg.slice(0,80),5000)}catch(x){}});
+addEventListener('unhandledrejection',e=>{try{var r=e&&e.reason,m=String((r&&r.message)||r||'');
+ if(m==='Script error.'||m.indexOf('telegram')>=0)e.preventDefault()}catch(x){}});
 
 /* ===== ЗАПУСК ===== */
 let lastDay=today();
