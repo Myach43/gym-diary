@@ -583,6 +583,22 @@ html[data-ui=v9] .sheet{will-change:transform}
 @media(hover:hover){html[data-ui=v9] .chip:hover{background:var(--l2)}
 html[data-ui=v9] .btn.sec:hover,html[data-ui=v9] .btn.ghost:hover{background:var(--l2)}}
 html[data-ui=v9] .scrim{transition:opacity .24s var(--e)}
+/* REV17: тап-зоны, фокус, переполнение, высота шторки, reduced, скроллбар */
+html[data-ui=v9] .ib{width:44px;height:44px}
+html[data-ui=v9] .ck{width:44px;height:44px}
+html[data-ui=v9] .q{min-height:44px;position:relative}
+html[data-ui=v9] .chip{min-height:40px;position:relative}
+html[data-ui=v9] .chip.mini{min-height:36px}
+html[data-ui=v9] .q::after,html[data-ui=v9] .chip.mini::after{content:"";position:absolute;inset:-3px}
+html[data-ui=v9] :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+html[data-ui=v9] .li .nm,html[data-ui=v9] .ex .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .li .tg,html[data-ui=v9] .ex .mt{flex-wrap:wrap}
+html[data-ui=v9] .sheet{max-height:86vh;max-height:86dvh;overflow-y:auto}
+html[data-ui=v9] *::-webkit-scrollbar{width:6px;height:6px}
+html[data-ui=v9] *::-webkit-scrollbar-track{background:transparent}
+html[data-ui=v9] *::-webkit-scrollbar-thumb{background:var(--l2);border-radius:3px}
+html[data-ui=v9] *::-webkit-scrollbar-thumb:hover{background:var(--t3)}
+@media(prefers-reduced-motion:reduce){html[data-ui=v9] *{transition-duration:0s;animation-duration:0s}}
 </style>
 <body>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
