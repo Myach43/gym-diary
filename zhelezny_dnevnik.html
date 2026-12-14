@@ -200,6 +200,9 @@ body.ton #tr{bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 84px)}
 .sw{position:relative;width:47px;height:27px;border-radius:999px;background:var(--s2);border:1px solid var(--l2);transition:.25s;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--t3);transition:.25s var(--sp)}
 .sw.on{background:var(--ac);border-color:var(--ac)}.sw.on::after{left:23px;background:var(--ai)}
+.sw{touch-action:none;-webkit-user-select:none;user-select:none}
+.sw.drg::after{opacity:0}
+.sw i{position:absolute;border-radius:50%;pointer-events:none;z-index:1}
 .so{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--ln)}.so:first-child{border-top:none}
 .so .o2{flex:1}.so b{font-size:14px;display:block}.so span{font-size:12px;color:var(--t3)}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa5b5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
@@ -2663,6 +2666,101 @@ async function boot(){
  setInterval(midnight,30000);
  setInterval(()=>{if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}},20000)}
 window.addEventListener('resize',function(){try{anatFit()}catch(e){}});
+/* SWITCH DRAG UI-2: тумблеры тянутся пальцем, короткий тап остаётся кликом. */
+var SWD=(function(){
+ var cur=null;
+ function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+ function measure(el){
+  var cs=getComputedStyle(el),af=getComputedStyle(el,'::after'),r=el.getBoundingClientRect();
+  var bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0;
+  var inner;
+  if(r.width>0)inner=r.width-bl-br;
+  else if(el.clientWidth>0)inner=el.clientWidth;
+  else inner=(parseFloat(cs.width)||0)-bl-br;
+  var aw=parseFloat(af.width)||parseFloat(af.height)||16;
+  var ah=parseFloat(af.height)||aw;
+  var inset=parseFloat(af.top)||0;
+  var curLeft=parseFloat(af.left)||inset;
+  var offLeft=inset;
+  var onLeft=Math.max(offLeft,inner-aw-inset);
+  var bg=af.backgroundColor||af.background||'';
+  if(bg==='rgba(0, 0, 0, 0)'||bg==='transparent')bg=af.background||bg;
+  return {wasOn:el.classList.contains('on'),aw:aw,ah:ah,top:inset,cur:curLeft,offLeft:offLeft,onLeft:onLeft,bg:bg};
+ }
+ function cleanup(d){
+  if(!d)return;
+  if(d.timer){clearTimeout(d.timer);d.timer=null;}
+  if(d.dup&&d.dup.parentNode)d.dup.parentNode.removeChild(d.dup);
+  if(d.el)d.el.classList.remove('drg');
+  if(cur===d)cur=null;
+ }
+ function finish(d,act,changed){
+  if(!d)return;
+  var el=d.el;
+  cleanup(d);
+  if(changed&&act&&typeof A==='object'&&A&&typeof A[act]==='function')A[act](el);
+ }
+ function settle(d,targetLeft,changed){
+  var act=d.act;
+  if(d.reduce){finish(d,act,changed);return;}
+  try{d.dup.getBoundingClientRect();}catch(x){}
+  d.dup.style.transition='left .2s var(--sp)';
+  d.dup.style.left=targetLeft+'px';
+  d.timer=setTimeout(function(){finish(d,act,changed)},230);
+ }
+ function down(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  if(cur)return;
+  var el=e.target&&e.target.closest?e.target.closest('.sw'):null;
+  if(!el||el.disabled)return;
+  var g=measure(el);
+  var dup=document.createElement('i');
+  dup.setAttribute('aria-hidden','true');
+  dup.style.position='absolute';
+  dup.style.top=g.top+'px';
+  dup.style.left=g.cur+'px';
+  dup.style.width=g.aw+'px';
+  dup.style.height=g.ah+'px';
+  dup.style.borderRadius='50%';
+  dup.style.background=g.bg;
+  dup.style.transition='none';
+  dup.style.pointerEvents='none';
+  dup.style.zIndex='1';
+  el.appendChild(dup);
+  el.classList.add('drg');
+  try{if(el.setPointerCapture)el.setPointerCapture(e.pointerId)}catch(x){}
+  var x=(typeof e.clientX==='number')?e.clientX:0;
+  cur={el:el,dup:dup,id:e.pointerId,startX:x,lastX:x,startLeft:g.cur,left:g.cur,offLeft:g.offLeft,onLeft:g.onLeft,aw:g.aw,mid:(g.offLeft+g.onLeft+g.aw)/2,wasOn:g.wasOn,moved:false,act:el.dataset?el.dataset.act:'',reduce:moReduce(),timer:null};
+ }
+ function move(e){
+  var d=cur;
+  if(!d||e.pointerId!==d.id)return;
+  var x=(typeof e.clientX==='number')?e.clientX:d.lastX;
+  d.lastX=x;
+  var dx=x-d.startX;
+  if(Math.abs(dx)>4)d.moved=true;
+  d.left=clamp(d.startLeft+dx,d.offLeft,d.onLeft);
+  d.dup.style.left=d.left+'px';
+  if(d.moved&&e.cancelable){try{e.preventDefault()}catch(x){}}
+ }
+ function up(e){
+  var d=cur;
+  if(!d||e.pointerId!==d.id)return;
+  try{if(d.el.releasePointerCapture&&d.el.hasPointerCapture&&d.el.hasPointerCapture(d.id))d.el.releasePointerCapture(d.id)}catch(x){}
+  if(!d.moved){cleanup(d);return;}
+  var eat=function(ev){try{ev.stopPropagation()}catch(x){}try{ev.preventDefault()}catch(x){}try{d.el.removeEventListener('click',eat,true)}catch(x){}};
+  try{d.el.addEventListener('click',eat,true);setTimeout(function(){try{d.el.removeEventListener('click',eat,true)}catch(x){}},500)}catch(x){}
+  var sideOn=(d.left+d.aw/2)>d.mid;
+  var changed=(sideOn!==d.wasOn);
+  var target=sideOn?d.onLeft:d.offLeft;
+  settle(d,target,changed);
+ }
+ document.addEventListener('pointerdown',down,{passive:true});
+ document.addEventListener('pointermove',move,{passive:false});
+ document.addEventListener('pointerup',up);
+ document.addEventListener('pointercancel',up);
+ return {};
+})();
 boot();
 </script>
 </body>
