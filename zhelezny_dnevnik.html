@@ -1554,11 +1554,12 @@ function checkLevels(silent){const P=computeXP();let seen;try{seen=JSON.parse(lg
 function avSync(){const P=computeXP(),T=P.total,gl={};P.groups.forEach(g=>{gl[g.g]=g.lvl});U.avTier=T.tier||0;U.avGl=gl;}
 
 /* ---- РЕНДЕР ---- */
-const TABS=[['home','Сегодня','home'],['diary','Дневник','book'],['stats','Прогресс','chart'],['trainer','Тренер','users'],['prof','Профиль','user'],['lib','База','lib'],['set','Ещё','gear']];
+const TABS=[['home','Тренировка','home'],['stats','Прогресс','chart'],['trainer','Тренер','users'],['prof','Профиль','user']];
 const R={home:rHome,diary:rDiary,stats:rStats,trainer:rTrainer,prof:rProf,lib:rLib,set:rSet};
+const TABP={diary:'home',lib:'prof',set:'prof'};function tabPar(t){return TABP[t]||t}
 function render(keep){const y=scrollY,v=$('#view');v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
  $$('#view .panel>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,10)));
- $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===U.tab));
+ $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===tabPar(U.tab)));
  scrollTo(0,keep?y:0);
  if(U.anch){const e=document.getElementById(U.anch);if(e)e.scrollIntoView({block:'nearest'});U.anch=null}
  try{checkLevels(false)}catch(e){}
@@ -1890,11 +1891,11 @@ function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S
  return h}
 
 function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
- let h='<div class="dnav"><button class="ib" data-act="prevd">'+I('left')+'</button><div class="dt">'+(d===today()?'Сегодня':ff(d))+'<small>'+(d===today()?ff(d):d)+'</small></div><button class="ib" data-act="nextd" '+(d>=today()?'disabled style="opacity:.3"':'')+'>'+I('chev')+'</button><button class="ib" data-act="td">'+I('cal')+'</button></div>';
+ let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="home" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">Тренировка</div><div class="sp"></div></div>'+'<div class="dnav"><button class="ib" data-act="prevd">'+I('left')+'</button><div class="dt">'+(d===today()?'Сегодня':ff(d))+'<small>'+(d===today()?ff(d):d)+'</small></div><button class="ib" data-act="nextd" '+(d>=today()?'disabled style="opacity:.3"':'')+'>'+I('chev')+'</button><button class="ib" data-act="td">'+I('cal')+'</button></div>';
  if(fin)h+='<div class="row" style="margin-bottom:9px"><span class="fin">'+'<i class="icw ic-14">'+I('check')+'</i>'+'Тренировка завершена</span><div class="sp"></div><button class="btn ghost sm" data-act="reopen">Открыть снова</button></div>';
  h+='<div class="mk '+(mk&&mk.i?'st':'')+'">'+I(mk&&mk.i?'star':'note')+'<div class="sp">'+(mk&&mk.t?esc(mk.t):'<span class="tiny">Заметка к этому дню…</span>')+'</div><button class="ib" data-act="mk">'+I('edit')+'</button></div>';
  if(U.ssm)h+='<div class="card glow pad-1113"><div class="row">'+'<i class="icw ic-ac">'+I('link')+'</i>'+'<b class="fs-13">Выбери упражнения</b><div class="sp"></div><button class="btn sm" data-act="ssmake" '+(U.sss.length<2?'disabled':'')+'>Объединить ('+U.sss.length+')</button><button class="ib" data-act="ssx">'+I('x')+'</button></div></div>';
- if(!ex.length)h+='<div class="card"><div class="empty">'+I('db')+'<p>В этот день пусто. Добавь первое упражнение ниже — или начни день программы на вкладке «Сегодня».</p></div></div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
+ if(!ex.length)h+='<div class="card"><div class="empty">'+I('db')+'<p>В этот день пусто. Добавь первое упражнение ниже — или начни день программы на вкладке «Тренировка».</p></div></div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
  else{const bs=bests();let i=0;
   while(i<ex.length){const g=ex[i].ss;
    if(g){let j=i;while(j<ex.length&&ex[j].ss===g)j++;
@@ -2079,6 +2080,7 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
   +'<div class="lv-left"><span data-cnt="1">'+(T.max?'Максимальный уровень':T.into+' / '+T.need+' XP')+'</span><span>'+(T.max?'∞':'осталось '+(T.need-T.into)+' XP')+'</span></div></div>'
   +'<div class="ptiles lv-strip"><div><b>'+P.stats.days+'</b><span>трен.</span></div><div><b>'+P.stats.sets+'</b><span>подходов</span></div><div><b style="color:var(--gold)">'+P.stats.recs+'</b><span>рекордов</span></div><div><b>'+P.totalXP+'</b><span>всего XP</span></div></div>'
   +'</div>';
+ h+='<div class="card"><h3>'+I('grid')+'Разделы</h3><div class="ol"><button data-act="tab" data-t="lib">'+I('lib')+'<span>База упражнений<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Каталог и свои упражнения</span></span></button><button data-act="tab" data-t="set">'+I('gear')+'<span>Настройки и вид<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Темы, таймер, облако и данные</span></span></button></div></div>';
  h+='<div class="lv-ctl"><div style="flex:1 1 100%">'+segHtml('lvs',VIEW.sort,[['lvl','По уровню'],['xp','По XP'],['name','А-Я'],['weak','Слабые']])+'</div><div style="flex:1 1 100%">'+segHtml('lvh',VIEW.hist,[['all','Все'],['total','Тело'],['group','Группы']])+'</div><div class="row" style="gap:7px;margin-top:2px"><button class="lv-mini" data-act="avc" title="Кастомизация аватара">'+I('user')+'</button><button class="lv-mini" data-act="lvexp" title="Экспорт прогресса">'+I('down')+'</button><button class="lv-mini" data-act="lvrecalc" title="Пересчитать XP">'+I('reload')+'</button></div></div>';
  h+='<div class="card"><h3>'+I('user')+'Пол</h3><div class="sub" style="margin-bottom:8px">Нужен для анатомии и аватара. На XP и уровни не влияет.</div>'+segHtml('sex',S.cfg.sex||'',[['m','Мужской'],['f','Женский'],['','Не указано']])+'</div>';
  if(P.noGroup.length)h+='<div class="wbn">'+I('warn')+'<div><b>'+P.noGroup.length+' '+pl(P.noGroup.length,'упражнение','упражнения','упражнений')+' без группы мышц.</b><br>За них начислен только общий XP — групповой не начислен.<div style="margin-top:7px"><button class="btn sec sm" data-act="nogroup">Открыть «Без группы» в Базе</button></div></div></div>';
@@ -2138,7 +2140,7 @@ function pbExtra(name){
   if(p&&!e)h+='<button class="btn big" data-act="pbadd" data-n="'+esc(name)+'">Добавить в мою базу</button>';
   return h;
 }
-function rLib(){const v=libView();const cat=v==='all'?pbCatalogHtml():'';let h=seg3Html()+rLibInner(cat);if(cat)h+=cat;return h;}
+function rLib(){const v=libView();const cat=v==='all'?pbCatalogHtml():'';let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="prof" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">База упражнений</div><div class="sp"></div></div>'+seg3Html()+rLibInner(cat);if(cat)h+=cat;return h;}
 function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
  let h='<div class="card" style="overflow:visible"><div class="row"><input id="lq" placeholder="Поиск: название, группа, мышца…" value="'+esc(U.lq)+'"><button class="btn sm" data-act="ladd">'+'<i class="icw ic-15">'+I('plus')+'</i>'+'Новое</button></div><div class="row" style="margin-top:8px"><span class="tiny sp">'+SRC.length+' '+pl(SRC.length,'упражнение','упражнения','упражнений')+' · '+(libView()==='base'?'нажми, чтобы посмотреть технику':'нажми, чтобы изменить')+'</span></div><div style="margin-top:8px">'+segHtml('lsc',S.cfg.ls,[['g','Группа'],['n','А-Я'],['u','Частые']])+'</div><div class="chips" style="margin-top:8px"><button class="chip mini '+(!S.cfg.lf?'on':'')+'" data-act="lf" data-g="">Все</button>'+[...(libView()==='mine'?groups():libGroups()),'Без группы'].map(g=>'<button class="chip mini '+(S.cfg.lf===g?'on':'')+'" data-act="lf" data-g="'+esc(g)+'"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</button>').join('')+'</div></div>';
  const bg={};for(const e of SRC){const g=e.g||'Без группы';if(S.cfg.lf&&g!==S.cfg.lf)continue;
@@ -2152,7 +2154,7 @@ function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
   for(const e of bg[g])h+='<button class="li" data-act="'+(e._src==='pb'?'pbopen':'ledit')+'" data-n="'+esc(e.n)+'"><div><div class="nm">'+esc(e.n)+(e._in?' · в моих':'')+'</div><div class="tg">'+(e.t?sk('🎯','target')+' '+esc(e.t):'')+(e.s?' · + '+esc(e.s):'')+(e.rest?' · '+sk('⏱','timer')+' '+fmtDur(e.rest):'')+(S.cfg.ls==='u'?' · '+(u[norm(e.n)]||0)+' трен.':'')+'</div></div>'+'<i class="icw ic-15">'+I('chev')+'</i>'+'</button>';
   h+='</div></div>'}
  return h}
-function rSet(){let h='<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
+function rSet(){let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="prof" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">Настройки</div><div class="sp"></div></div>'+'<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
  if(S.cfg.th==='cu')h+='<div class="row" style="margin-top:11px"><div class="sp"><div class="tiny" style="margin-bottom:4px">Акцент</div><input type="color" id="ca" value="'+esc(S.cfg.a)+'"></div><div class="sp"><div class="tiny" style="margin-bottom:4px">Второй цвет</div><input type="color" id="ci" value="'+esc(S.cfg.i)+'"></div></div>';
  h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div><div class="so"><div class="o2"><b>Стеклянные панели</b><span>плавающая навигация, блик по кромке</span></div><button class="sw '+(S.cfg.glass?'on':'')+'" data-act="tglass"></button></div></div>';
  h+='<div class="card"><h3>'+I('timer')+'Таймер отдыха</h3><div class="so"><div class="o2"><b>Автозапуск после подхода</b><span>в суперсете — после последнего упражнения</span></div><button class="sw '+(S.cfg.at?'on':'')+'" data-act="tat"></button></div><div class="so"><div class="o2"><b>Звук интерфейса</b><span>тихие тона на действия</span></div><button class="sw '+(M.sound?'on':'')+'" data-act="mosnd"></button></div><label>Отдых по умолчанию</label><select id="rd">'+[45,60,90,120,150,180,240,300,420].map(v=>'<option value="'+v+'"'+(S.cfg.rest===v?' selected':'')+'>'+fmtDur(v)+'</option>').join('')+'</select><label>Быстрое меню таймера</label><div class="chips">'+S.cfg.tb.map(v=>'<span class="chip mini">'+(v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'с')+' <span class="x" data-act="tbdel" data-v="'+v+'">'+sk('✕','x')+'</span></span>').join('')+'</div><div class="row" style="margin-top:8px"><input id="tbnew" class="mono" inputmode="numeric" placeholder="секунды, напр. 240" style="flex:1"><button class="btn sec sm" data-act="tbadd">Добавить</button></div><div class="chips" style="margin-top:7px">'+[30,60,90,120,180,300,420,600].filter(v=>!S.cfg.tb.includes(v)).map(v=>'<button class="chip mini" data-act="tbq" data-v="'+v+'">+ '+fmtDur(v)+'</button>').join('')+'</div></div>';
@@ -2582,7 +2584,7 @@ ssmake:()=>{if(U.sss.length<2)return;
  U.ssm=false;U.sss=[];plan();rr();vib('ok');toast('ok','link','Суперсет из '+chosen.length+' собран')},
 ssclr:e=>{for(const x of S.days[U.date])if(x.ss===e.dataset.g)delete x.ss;plan();rr();toast('ok','link','Суперсет разъединён')},
 fin:()=>{const d=U.date,rc=S.rh.filter(r=>r.d===d);
- sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi2">'+kpiCell('упражнений',(S.days[d]||[]).length,'')+kpiCell('подходов',nsets(d),'')+kpiCell('тоннаж',ton(tonn(d)),'')+kpiCell('рекордов',rc.length+' '+sk('🏆','trophy'),'','c-gold')+'</div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Сегодня».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+I('check')+'Завершить'+'</button></div>')},
+ sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi2">'+kpiCell('упражнений',(S.days[d]||[]).length,'')+kpiCell('подходов',nsets(d),'')+kpiCell('тоннаж',ton(tonn(d)),'')+kpiCell('рекордов',rc.length+' '+sk('🏆','trophy'),'','c-gold')+'</div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Тренировка».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+I('check')+'Завершить'+'</button></div>')},
 finok:()=>{S.fin[U.date]=1;closeSheet();plan();confetti();vib('ok');rr();toast('ok','cup','Тренировка завершена. Красавчик!')},
 reopen:()=>{delete S.fin[U.date];plan();rr()},
 pick:e=>pick(e.dataset.c,e.dataset.n),
@@ -2878,7 +2880,7 @@ function midnight(){const t=today();
  if(t!==lastDay){lastDay=t;if(U.auto)U.date=t;U.wd=null;U.we=false;purge();render(true)}}
 function setBoot(t){const e=$('#bs');if(e)e.textContent=t}
 function paintTabs(){const bar=$('#tabbar');if(!bar)return;
- bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===U.tab?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('')}
+ bar.innerHTML=TABS.map(x=>'<button data-act="tab" data-t="'+x[0]+'"'+(x[0]===tabPar(U.tab)?' class="on"':'')+'>'+I(x[2])+x[1]+'</button>').join('')}
 /* MOTION v12: единый слой движения + лаборатория. */
 var MOT={enter:true,nums:{},sheet:null,busy:false};
 var FLIP=[];
@@ -3198,7 +3200,7 @@ var TBD=(function(){
   var idx=-1,i;
   for(i=0;i<btns.length;i++){if(btns[i].classList.contains('on')){idx=i;break}}
   if(idx<0){
-   var ut=(typeof U!=='undefined'&&U)?U.tab:'';
+   var ut=(typeof U!=='undefined'&&U)?tabPar(U.tab):'';
    for(i=0;i<btns.length;i++){if(btns[i].getAttribute('data-t')===ut){idx=i;break}}
   }
   if(idx<0)idx=0;
