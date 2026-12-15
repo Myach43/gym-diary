@@ -1614,7 +1614,7 @@ function tgName(){try{const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;retu
 const API_BASE='https://zhelezny-api.zhelezny-dnevnik.workers.dev';
 const API=(function(){
  var NET='Нет связи с сервером. Проверьте интернет и попробуйте ещё раз';
- var NO_TG='Откройте дневник через Telegram-бота @Zhelezny43bot';
+ var NO_TG='Откройте дневник через Telegram-бота @gym_diary_43_bot';
  function fb(code,st){
   if(code==='auth')return 'Вход не подтверждён Telegram';
   if(code==='rate'||code==='too_many')return 'Слишком много запросов. Попробуйте позже';
@@ -1744,7 +1744,7 @@ function trErrHtml(e){
  var code=e&&e.code?String(e.code):'';
  var reason=e&&e.reason?String(e.reason):'';
  var title='Тренер',msg='';
- if(code==='no_tg'){title='Тренерский режим работает в Telegram';msg='Откройте дневник через @Zhelezny43bot'}
+ if(code==='no_tg'){title='Тренерский режим работает в Telegram';msg='Откройте дневник через @gym_diary_43_bot'}
  else if(code==='auth')msg=reason==='expired'?'Вход устарел. Закройте дневник полностью и откройте заново из бота':'Вход не подтверждён. Закройте и откройте дневник из бота';
  else if(code==='net')msg='Нет связи с сервером';
  else msg=(e&&e.message)?String(e.message):'Не удалось загрузить данные';
@@ -1899,7 +1899,7 @@ function trLink(btn){
  API.post('/api/invites',{}).then(function(r){
   if(btn)btn.disabled=false;
   if(r&&r.url)trLinkSheet(r.url);
-  else if(r&&r.code)trLinkSheet('https://t.me/Zhelezny43bot?startapp=inv_'+String(r.code));
+  else if(r&&r.code)trLinkSheet('https://t.me/gym_diary_43_bot?startapp=inv_'+String(r.code));
   else toast('err','warn','Сервер не вернул ссылку');
  },function(e){
   if(btn)btn.disabled=false;
@@ -3129,12 +3129,14 @@ var errT=0,errMsg='';
 addEventListener('error',e=>{try{
  if(e&&e.target&&e.target!==window)return;
  var msg=String((e&&e.message)||''),fn=String((e&&e.filename)||'');
+ if(msg.indexOf('ResizeObserver loop')>=0)return;
  if(msg==='Script error.'||msg==='Script error')return;
  if(!fn&&!(e&&e.lineno))return;
  if(fn.indexOf('telegram.org')>=0)return;
  var now=Date.now();if(errMsg===msg&&now-errT<4000)return;errT=now;errMsg=msg;
  toast('err','warn','Ошибка: '+msg.slice(0,80),5000)}catch(x){}});
 addEventListener('unhandledrejection',e=>{try{var r=e&&e.reason,m=String((r&&r.message)||r||'');
+ if(m.indexOf('ResizeObserver loop')>=0){if(e&&e.preventDefault)e.preventDefault();return}
  if(m==='Script error.'||m.indexOf('telegram')>=0)e.preventDefault()}catch(x){}});
 
 /* ===== ЗАПУСК ===== */
