@@ -616,6 +616,16 @@ html[data-ui=v9] .tr-meta b{color:var(--tx)}
 html[data-ui=v9] .tr-msg{line-height:1.45}
 html[data-ui=v9] .tr-empty{text-align:center;padding:8px 4px;color:var(--t3)}
 html[data-ui=v9] .tr-empty p{font-size:13.5px;font-weight:700;color:var(--t2);margin-bottom:4px}
+/* UI-5: приглашения тренера */
+html[data-ui=v9] .tr-row{display:flex;align-items:center;gap:8px}
+html[data-ui=v9] .tr-in{flex:1 1 0;min-width:0;width:auto;padding:9px 11px;font-size:14px;border-radius:11px}
+html[data-ui=v9] .tr-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 0}
+html[data-ui=v9] .card h3+.tr-line{padding-top:0}
+html[data-ui=v9] .tr-line+.tr-line{border-top:1px solid var(--ln)}
+html[data-ui=v9] .tr-who{flex:1 1 120px;min-width:0}
+html[data-ui=v9] .tr-btns{display:flex;gap:7px;flex-wrap:wrap}
+html[data-ui=v9] .tr-wait{color:var(--warn);font-size:11.5px;font-weight:700;margin-top:2px}
+html[data-ui=v9] .tr-url{width:100%;min-width:0;font-family:var(--fm);font-size:12px;padding:9px 10px;border-radius:11px}
 /* UI-GLASS: плавающая капсула вкладок */
 html[data-ui=v9][data-glass="1"] #app{padding-bottom:calc(env(safe-area-inset-bottom) + 174px)}
 html[data-ui=v9][data-glass="1"] #tabbar{bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;max-width:400px;height:62px;padding:0;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:999px;background:color-mix(in srgb,var(--su) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 12px 32px color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.55)),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06)}
@@ -825,7 +835,7 @@ function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.cod
 
 /* ---- СОСТОЯНИЕ ---- */
 let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,glass:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
-let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null}};
+let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null},trSeenInv:'',trStartCode:''};
 let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
 const groups=()=>[...new Set(S.lib.map(e=>e.g).filter(Boolean))].sort((a,b)=>{const x=GO.indexOf(a),y=GO.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'ru')});
@@ -1436,7 +1446,7 @@ function tgName(){try{const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;retu
 const API_BASE='https://zhelezny-api.zhelezny-dnevnik.workers.dev';
 const API=(function(){
  var NET='Нет связи с сервером. Проверьте интернет и попробуйте ещё раз';
- var NO_TG='Откройте дневник через Telegram-бота @gym_diary_43_bot';
+ var NO_TG='Откройте дневник через Telegram-бота @Zhelezny43bot';
  function fb(code,st){
   if(code==='auth')return 'Вход не подтверждён Telegram';
   if(code==='rate'||code==='too_many')return 'Слишком много запросов. Попробуйте позже';
@@ -1564,7 +1574,7 @@ function trLoadingHtml(){return '<div class="card"><h3>'+I('users')+'Трене�
 function trErrHtml(e){
  var code=e&&e.code?String(e.code):'';
  var title='Тренер',msg='';
- if(code==='no_tg'){title='Тренерский режим работает в Telegram';msg='Откройте дневник через @gym_diary_43_bot'}
+ if(code==='no_tg'){title='Тренерский режим работает в Telegram';msg='Откройте дневник через @Zhelezny43bot'}
  else if(code==='auth')msg='Вход не подтверждён. Закройте и откройте дневник из бота';
  else if(code==='net')msg='Нет связи с сервером';
  else msg=(e&&e.message)?String(e.message):'Не удалось загрузить данные';
@@ -1619,12 +1629,183 @@ function trCoachHtml(me){
  }
  return h+'</div>';
 }
+function trNameOf(o,fb){
+ if(!o)return fb;
+ var al=o.alias?String(o.alias):'';
+ var u=o.user||{};
+ var fnm=(o.first_name?String(o.first_name):(u.first_name?String(u.first_name):''));
+ var un=(o.username?String(o.username):(u.username?String(u.username):''));
+ return al||fnm||(un?'@'+un:fb);
+}
+function trUserOf(o){
+ var u=(o&&o.user)||{};
+ var un=o&&o.username?String(o.username):(u.username?String(u.username):'');
+ return un?('@'+un):'';
+}
+function trInviteHtml(){
+ return '<div class="card"><h3>'+I('users')+'Пригласить подопечного</h3>'
+  +'<div class="tr-row"><input id="tr-uname" class="tr-in" type="text" placeholder="@username" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn sm" data-act="tr-invite">'+I('plus')+'Пригласить</button></div>'
+  +'<button class="btn sec sm" data-act="tr-link" style="margin-top:9px">'+I('link')+'Создать ссылку-приглашение</button>'
+  +'<div class="tiny" style="margin-top:7px">По @username приглашение придёт в Telegram. Ссылку можно отправить любым способом.</div>'
+  +'</div>';
+}
+function trPendOutHtml(me){
+ var arr=(me&&me.links&&Array.isArray(me.links.asTrainer))?me.links.asTrainer:[],i,rows='';
+ for(i=0;i<arr.length;i++){
+  var l=arr[i];if(!l||l.status!=='pending')continue;
+  var nm=trNameOf(l,'Подопечный'),un=trUserOf(l);
+  rows+='<div class="tr-line"><div class="tr-who"><div class="tr-name">'+esc(nm)+'</div>'
+   +(un&&nm!==un?'<div class="tr-user">'+esc(un)+'</div>':'')
+   +'<div class="tr-wait">ждёт ответа</div></div>'
+   +'<div class="tr-btns"><button class="btn sec sm" data-act="tr-cancel" data-id="'+esc(l.id)+'">Отменить</button></div></div>';
+ }
+ if(!rows)return '';
+ return '<div class="card"><h3>'+I('timer')+'Ожидают ответа</h3>'+rows+'</div>';
+}
+function trPendInHtml(me){
+ var arr=(me&&me.links&&Array.isArray(me.links.asClient))?me.links.asClient:[],i,rows='';
+ for(i=0;i<arr.length;i++){
+  var l=arr[i];if(!l||l.status!=='pending')continue;
+  var nm=trNameOf(l,'Тренер'),un=trUserOf(l);
+  rows+='<div class="tr-line"><div class="tr-who"><div class="tr-name">'+esc(nm)+'</div>'
+   +(un&&nm!==un?'<div class="tr-user">'+esc(un)+'</div>':'')
+   +'<div class="tr-wait">приглашает вас</div></div>'
+   +'<div class="tr-btns"><button class="btn sm" data-act="tr-acc" data-id="'+esc(l.id)+'">Принять</button>'
+   +'<button class="btn sec sm" data-act="tr-dec" data-id="'+esc(l.id)+'">Отклонить</button></div></div>';
+ }
+ if(!rows)return '';
+ return '<div class="card"><h3>'+I('users')+'Приглашения вам</h3>'+rows+'</div>';
+}
+function trLinkSheet(url){
+ var u=String(url||'');
+ sheet('<h2>'+I('link')+'Ссылка-приглашение</h2><div class="desc">Отправьте ссылку подопечному: он откроет дневник в Telegram и сможет принять приглашение.</div><input id="tr-url" class="tr-url" type="text" readonly value="'+esc(u)+'"><div class="acts"><button class="btn sec" data-act="close">Готово</button><button class="btn sec" data-act="tr-share">Отправить</button><button class="btn" data-act="tr-copy">Скопировать</button></div>');
+}
+function trUrlVal(){var i=$('#tr-url');return i?String(i.value||''):''}
+function trCopyUrl(){
+ var url=trUrlVal(),inp=$('#tr-url');
+ if(!url){toast('warn','copy','Ссылка недоступна');return}
+ function fb(){
+  if(!inp){toast('warn','copy','Ссылка недоступна');return}
+  var done=false;
+  try{inp.focus();inp.select();done=!!(document.execCommand&&document.execCommand('copy'))}catch(e){done=false}
+  toast(done?'ok':'warn','copy',done?'Ссылка скопирована':'Выделено — скопируйте вручную');
+ }
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('ok','copy','Ссылка скопирована')},fb);return}}catch(e){}
+ fb();
+}
+function trShareUrl(){
+ var url=trUrlVal();
+ if(!url){toast('warn','warn','Ссылка недоступна');return}
+ var link='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('Приглашение в Железный дневник');
+ var sent=false;
+ try{if(TG&&TG.openTelegramLink){TG.openTelegramLink(link);sent=true}}catch(e){sent=false}
+ if(!sent)trCopyUrl();
+}
+function trInvite(btn){
+ var inp=$('#tr-uname'),v=inp?String(inp.value||'').trim():'';
+ if(!v){toast('warn','warn','Введите @username');return}
+ if(btn)btn.disabled=true;
+ API.post('/api/invites',{username:v}).then(function(r){
+  if(btn)btn.disabled=false;
+  var mode=r&&r.mode?String(r.mode):'';
+  if(mode==='link'){if(r&&r.url)trLinkSheet(r.url);else toast('err','warn','Сервер не вернул ссылку');return}
+  if(mode==='sent'){
+   toast('ok','users',r&&r.repeated?'Приглашение уже отправлено — ждём ответа':'Приглашение отправлено');
+   if(inp)inp.value='';
+   trReload();return;
+  }
+  if(r&&r.url){trLinkSheet(r.url);return}
+  toast('ok','users','Приглашение отправлено');
+  if(inp)inp.value='';
+  trReload();
+ },function(e){
+  if(btn)btn.disabled=false;
+  if(e&&e.code==='exists'){toast('err','warn','Этот человек уже у вас в подопечных');return}
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось пригласить');
+ });
+}
+function trLink(btn){
+ if(btn)btn.disabled=true;
+ API.post('/api/invites',{}).then(function(r){
+  if(btn)btn.disabled=false;
+  if(r&&r.url)trLinkSheet(r.url);
+  else if(r&&r.code)trLinkSheet('https://t.me/Zhelezny43bot?startapp=inv_'+String(r.code));
+  else toast('err','warn','Сервер не вернул ссылку');
+ },function(e){
+  if(btn)btn.disabled=false;
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось создать ссылку');
+ });
+}
+function trSetStatus(id,st,okMsg){
+ if(id==null||id===''){toast('err','warn','Неизвестная связь');return}
+ API.patch('/api/links/'+encodeURIComponent(String(id)),{status:st}).then(function(){
+  toast('ok',st==='active'?'check':'users',okMsg);
+  trReload();
+ },function(e){
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось обновить');
+ });
+}
+function trCancel(el){trSetStatus(el&&el.dataset?el.dataset.id:'','declined','Приглашение отменено')}
+function trAcc(el){trSetStatus(el&&el.dataset?el.dataset.id:'','active','Приглашение принято')}
+function trDec(el){trSetStatus(el&&el.dataset?el.dataset.id:'','declined','Приглашение отклонено')}
+function trStartCode(){
+ var s='';
+ try{s=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)?String(TG.initDataUnsafe.start_param):''}catch(e){s=''}
+ var m=/^inv_([A-Za-z0-9]{1,32})$/.exec(s);
+ return m?m[1]:'';
+}
+function trStartInvite(){
+ var code=trStartCode();
+ if(!code||U.trSeenInv===code)return Promise.resolve(false);
+ U.trSeenInv=code;
+ return API.get('/api/invites/'+encodeURIComponent(code)).then(function(r){
+  if(!r||r.valid!==true){toast('warn','warn','Приглашение уже недействительно');return false}
+  var tr=r.trainer||{};
+  var nm=tr.first_name?String(tr.first_name):(tr.username?'@'+tr.username:'Тренер');
+  var un=tr.username?'@'+String(tr.username):'';
+  U.trStartCode=code;
+  sheet('<h2>'+I('users')+'Приглашение от '+esc(nm)+'</h2><div class="desc">'+esc(nm)+' приглашает вас в тренерский режим. Вы сможете видеть записи тренера и делиться своими.</div>'+(un&&un!==nm?'<div class="tiny">'+esc(un)+'</div>':'')+'<div class="acts"><button class="btn sec" data-act="close">Позже</button><button class="btn sec" data-act="tr-start-dec">Отклонить</button><button class="btn" data-act="tr-start-acc">Принять</button></div>');
+  return true;
+ },function(e){
+  var c=e&&e.code?String(e.code):'';
+  if(c==='bad_code'||c==='used'||c==='self'||c==='not_found'){toast('warn','warn','Приглашение уже недействительно');return false}
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось проверить приглашение');
+  return false;
+ });
+}
+function trStartAcc(){
+ var code=U.trStartCode||'';
+ if(!code){closeSheet();return}
+ API.post('/api/links/accept',{code:code}).then(function(){
+  toast('ok','check','Приглашение принято');
+  U.trStartCode='';
+  closeSheet();
+  var t=trState();t.st='idle';t.err=null;
+  if(U.tab==='trainer')render();
+ },function(e){
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось принять приглашение');
+ });
+}
+function trStartDec(){
+ var code=U.trStartCode||'';
+ if(!code){closeSheet();return}
+ API.post('/api/links/decline',{code:code}).then(function(){
+  toast('ok','users','Приглашение отклонено');
+  U.trStartCode='';
+  closeSheet();
+ },function(e){
+  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось отклонить приглашение');
+ });
+}
 function rTrainer(){
  var t=trState();
  if(t.st==='idle'){t.st='loading';t.err=null;trLoad()}
  if(t.st!=='ok')return t.st==='err'?trErrHtml(t.err):trLoadingHtml();
  var me=t.me||{},data=t.data||{};
  var h='<div class="tr-top"><div class="tr-title">Тренер</div><div class="sp"></div><button class="ib" data-act="tr-refresh" title="Обновить" aria-label="Обновить">'+I('reload')+'</button></div>';
+ h+=trInviteHtml();
+ h+=trPendInHtml(me);
+ h+=trPendOutHtml(me);
  h+='<div class="card"><h3>'+I('users')+'Мои подопечные</h3>';
  var cl=Array.isArray(data.clients)?data.clients:[],i;
  if(!data.total||!cl.length)h+='<div class="tr-empty"><p>Пока нет подопечных</p><div class="tiny">Здесь появятся те, кого вы пригласите</div></div>';
@@ -1642,6 +1823,20 @@ function trLoad(){
  },function(e){
   t.err=e||{code:'net',message:'Нет связи с сервером'};t.st='err';
   if(U.tab==='trainer')render();
+ });
+}
+function trReload(){
+ var t=trState();
+ return Promise.all([API.get('/api/me'),API.get('/api/clients/summary')]).then(function(r){
+  t.me=r[0]||null;t.data=r[1]||null;t.err=null;t.st='ok';
+  if(U.tab==='trainer')render();
+ },function(e){
+  if(t.st!=='ok'){
+   t.err=e||{code:'net',message:'Нет связи с сервером'};t.st='err';
+   if(U.tab==='trainer')render();
+   return;
+  }
+  toast('err','warn',(e&&e.message)?String(e.message):'Нет связи с сервером');
  });
 }
 function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S.days[t]&&S.days[t].length&&!S.fin[t];
@@ -2251,6 +2446,15 @@ function exportProgress(){const P=computeXP();
 const A={
 tab:e=>tab(e.dataset.t),cycle:cycle,close:closeSheet,
 'tr-refresh':()=>{var t=trState();t.st='idle';t.err=null;render()},
+'tr-invite':el=>trInvite(el),
+'tr-link':el=>trLink(el),
+'tr-copy':()=>trCopyUrl(),
+'tr-share':()=>trShareUrl(),
+'tr-cancel':el=>trCancel(el),
+'tr-acc':el=>trAcc(el),
+'tr-dec':el=>trDec(el),
+'tr-start-acc':()=>trStartAcc(),
+'tr-start-dec':()=>trStartDec(),
 goprof:()=>goto('prof'),name:nameSheet,celx:()=>{const d=$('#lv-cel');if(d)d.remove()},
 lvseed:()=>{VIEW.seed=(VIEW.seed+1)%4;saveView();vib('sel');rr()},
 lvhall:()=>{VIEW.hall=!VIEW.hall;rr()},
@@ -2808,6 +3012,7 @@ async function boot(){
  const pg=purge(true);
  if(src!=='cloud'||pg)dirty=true;
  theme(false);render();timerRestore();cbBind();
+ setTimeout(function(){try{trStartInvite()}catch(e){}},0);
  const b=$('#boot');if(b){b.classList.add('off');setTimeout(()=>{if(b.parentNode)b.remove()},520)}
  const nd=Object.keys(S.days).length,ne=S.lib.length;
  if(src==='cloud'){setCS('ok');lastJ=JSON.stringify(pack());toast('ok','cloud','Данные из облака на месте')}
