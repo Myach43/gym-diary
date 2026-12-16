@@ -561,6 +561,42 @@ html[data-ui=v9] .chart text{font-family:var(--fm);font-size:11px;fill:var(--t3)
 html[data-ui=v9] .chart line{stroke:var(--ln)}
 html[data-ui=v9] .cvl{width:1px;border-left:1px solid var(--l2);background:none}
 html[data-ui=v9] .ctip{border-radius:8px;background:var(--su);border:1px solid var(--ln);box-shadow:0 1px 2px rgba(0,0,0,.05);font-family:var(--fm)}
+/* графики и сегменты: вход только transform/opacity/stroke-dashoffset */
+html[data-ui=v9] .chart .dot{transform-box:fill-box;transform-origin:center}
+html[data-ui=v9] .seg{position:relative}
+html[data-ui=v9] .segbtn{position:relative}
+html[data-ui=v9] .seg3{position:relative}
+html[data-ui=v9] .seg3 .chip{position:relative}
+html[data-ui=v9] .segind{position:absolute;left:0;top:0;width:100px;height:34px;border-radius:9px;background:var(--s2);border:1px solid var(--l2);pointer-events:none;opacity:0;transform-origin:0 0;transition:transform .26s var(--e),opacity .16s var(--e)}
+html[data-ui=v9] .seg .segbtn.on{background:transparent;border-color:transparent;color:var(--tx);box-shadow:none}
+html[data-ui=v9] .seg3 .segind{background:var(--ac);border-color:var(--ac)}
+html[data-ui=v9] .seg3 .chip.on{background:transparent;border-color:transparent;color:var(--ai);box-shadow:none}
+html[data-ui=v9] .voltk i{transform-origin:left center}
+html[data-ui=v9] .dnw{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+html[data-ui=v9] .dnwrap{position:relative;flex:none;width:92px;height:92px}
+html[data-ui=v9] .donut{display:block}
+html[data-ui=v9] .dnc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+html[data-ui=v9] .dnc b{font-family:var(--fm);font-size:18px;font-weight:800;line-height:1}
+html[data-ui=v9] .dnc span{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.03em;margin-top:2px}
+html[data-ui=v9] .dnl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+html[data-ui=v9] .dnr{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+html[data-ui=v9] .dnr i{width:8px;height:8px;border-radius:50%;flex:none}
+html[data-ui=v9] .dnr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t2)}
+html[data-ui=v9] .dnr b{flex:none;font-weight:700;color:var(--tx)}
+@keyframes lnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes arIn{from{opacity:0}}
+@keyframes dotPop{from{opacity:0;transform:scale(0)}}
+@keyframes dnDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes cbIn{from{opacity:0;transform:translateY(4px)}}
+@keyframes hpIn{from{opacity:0;transform:scale(.6)}}
+html:not(.noanim) .chart .ln{stroke-dasharray:1 2;animation:lnDraw .36s var(--e) both}
+html:not(.noanim) .chart .ar{animation:arIn .32s var(--e) .04s backwards}
+html:not(.noanim) .chart .dot{animation:dotPop .22s var(--e) backwards;animation-delay:calc(var(--i,0)*18ms)}
+html:not(.noanim) .donut .dseg{animation:dnDraw .36s var(--e) both;animation-delay:calc(var(--i,0)*26ms)}
+html:not(.noanim) .heat i.ha{animation:hpIn .22s var(--e) backwards;animation-delay:calc(var(--i,0)*24ms)}
+html:not(.noanim) .panel.quiet .chartbox{animation:cbIn .18s var(--e) backwards}
+html:not(.noanim) .panel.quiet .chart .ln{animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){html[data-ui=v9] .chart .ln,html[data-ui=v9] .chart .ar,html[data-ui=v9] .chart .dot,html[data-ui=v9] .donut .dseg,html[data-ui=v9] .heat i.ha,html[data-ui=v9] .panel.quiet .chartbox{animation:none}}
 html[data-ui=v9] .avit,html[data-ui=v9] .avcrown{display:none}
 html[data-ui=v9] .avglow,html[data-ui=v9] .avhalo{display:none}
 html[data-ui=v9] .lv-hero::before,html[data-ui=v9] .lv-hero::after{display:none}
@@ -1137,7 +1173,7 @@ function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.cod
 /* ---- СОСТОЯНИЕ ---- */
 let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,glass:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
 let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null},trSeenInv:'',trStartCode:''};
-let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null;
+let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null,wiping=false,wipeBusy=false;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
 const groups=()=>[...new Set(S.lib.map(e=>e.g).filter(Boolean))].sort((a,b)=>{const x=GO.indexOf(a),y=GO.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'ru')});
 function best(n,ex){const q=norm(n);let w0=0,d0=null,r0=0;for(const d in S.days)S.days[d].forEach((e,i)=>{if(norm(e.n)!==q)return;e.s.forEach((s,j)=>{if(ex&&ex.d===d&&ex.i===i&&ex.j===j)return;if(s[1]>=1&&s[0]>w0){w0=s[0];d0=d;r0=s[1]}})});return{w:w0,d:d0,r:r0}}
@@ -1239,6 +1275,7 @@ function setCS(s){U.cs=s;const d=$('#cd'),t=$('#ct');if(d)d.className='dot'+(s==
  if(t)t.textContent=s==='ok'?'сохранено':s==='saving'?'пишу…':s==='err'?'сбой':s==='off'?'телефон':'облако'}
 function plan(ms){dirty=true;mirror();if(!CS){setCS('off');return}if(safe){setCS('err');return}setCS('saving');clearTimeout(sT);sT=setTimeout(()=>save(),ms==null?900:ms)}
 async function save(force){
+ if(wiping)return;
  if(!CS){setCS('off');dirty=false;return}
  if(safe&&!force){setCS('err');return}
  if(!dirty&&!force)return;
@@ -1331,10 +1368,121 @@ function confetti(){if(!S.cfg.anim)return;const r=$('#cf'),c=[cv('--ac'),cv('--a
  for(let i=0;i<40;i++){const p=document.createElement('i');p.style.left=(5+Math.random()*90)+'%';p.style.background=c[i%8];
   p.style.setProperty('--d',(1+Math.random()*1.1)+'s');p.style.setProperty('--dx',(Math.random()*200-100)+'px');p.style.setProperty('--rt',(Math.random()*900-450)+'deg');
   p.style.animationDelay=(Math.random()*.25)+'s';r.appendChild(p);setTimeout(()=>p.remove(),2600)}}
-function sheet(h){const r=$('#sr');r.className='on';r.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);vib('sel')}
+function sheet(h){const r=$('#sr');r.className='on';r.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);vib('sel');try{segSync()}catch(e){}}
 function closeSheet(){const r=$('#sr');r.className='';r.innerHTML='';bb(false);if(U.avDirty){U.avDirty=0;render(true);}}
 function ask(t,d,ok,fn,dgr){sheet('<h2>'+I(dgr?'warn':'info')+esc(t)+'</h2><div class="desc">'+d+'</div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn '+(dgr?'dgr':'')+'" id="ok">'+esc(ok)+'</button></div>');
  $('#ok').onclick=()=>{closeSheet();fn()}}
+
+/* ---- ОЧИСТКА АККАУНТА ---- */
+function wipeSrvPending(){try{return lg(NS+'_wipe_pending')==='1'}catch(e){return false}}
+function wipeSrvTry(){
+ if(!wipeSrvPending())return Promise.resolve(true);
+ return API.del('/api/account').then(function(){try{lr(NS+'_wipe_pending')}catch(e){}return true},function(){return false});
+}
+async function cloudWipe(){
+ if(!CS)return 0;
+ let m=null;
+ try{const r=await cGet(NS+'_meta');if(r){try{m=JSON.parse(r)}catch(e){m=null}}}catch(e){}
+ const cnt=[0,0],keys=[],addK=k=>{if(keys.indexOf(k)<0)keys.push(k)};
+ if(m){
+  if(m.ns)for(const gg of[m.gen||0,1-(m.gen||0)]){const n=(m.ns||[])[gg]||0;if(!n)continue;cnt[gg]=n;for(let i=0;i<n;i++)addK(K(gg,i))}
+  if(m.parts){const bg=m.gen||0;for(const st in m.parts){cnt[bg]=Math.max(cnt[bg],m.parts[st]);for(let i=0;i<m.parts[st];i++)addK(NS+'_'+bg+'_'+st+'_'+i)}
+   const pp=m.prevParts||null,pg=1-bg;if(pp)for(const st in pp){cnt[pg]=Math.max(cnt[pg],pp[st]);for(let i=0;i<pp[st];i++)addK(NS+'_'+pg+'_'+st+'_'+i)}}
+  if(m.old&&m.old.parts){const og=m.old.gen||0,op=m.old.parts;for(const st in op){cnt[og]=Math.max(cnt[og],op[st]);for(let i=0;i<op[st];i++)addK(NS+'_'+og+'_'+st+'_'+i)}
+   const oq=m.old.prevParts||null,ogq=1-og;if(oq)for(const st in oq){cnt[ogq]=Math.max(cnt[ogq],oq[st]);for(let i=0;i<oq[st];i++)addK(NS+'_'+ogq+'_'+st+'_'+i)}}
+ }
+ const g=m?1-(m.gen||0):0;
+ const parts=chunkify(JSON.stringify(pack())),n=parts.length;
+ for(let i=0;i<n;i++){await cSet(K(g,i),parts[i]);await wait(60)}
+ const ns=[0,0];ns[g]=n;
+ const nm={v:8,gen:g,ns,ts:Date.now()};
+ await cSet(NS+'_meta',JSON.stringify(nm));
+ for(let i=n;i<Math.max(cnt[g],0);i++){try{await cDel(K(g,i));await wait(45)}catch(e){}}
+ for(let i=0;i<keys.length;i++){const k=keys[i];if(k.indexOf(NS+'_'+g+'_')===0)continue;try{await cDel(k);await wait(45)}catch(e){}}
+ lastMetaTs=nm.ts;
+ return nm.ts;
+}
+function wipeAsk(){
+ sheet('<h2>'+I('trash')+'Очистить аккаунт?</h2><div class="desc">Удалятся <b>все тренировки, веса, рекорды, архив и свои упражнения</b> — и на телефоне, и в облаке. Настройки, тема, имя и аватар останутся.<br>Онлайн-журнал, записи и связи с клиентами на сервере тоже удалятся.<br>Копия JSON содержит дневник (тренировки, веса, рекорды, упражнения); онлайн-журнал тренера и связи с клиентами в неё не входят.</div>'
+  +'<div class="acts"><button class="btn sec" data-act="wipexp">'+I('down')+'Экспортировать JSON</button><button class="btn sec" data-act="wipecopy">'+I('copy')+'Копировать</button></div>'
+  +'<div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn dgr" data-act="wipego">Продолжить</button></div>');
+}
+function wipeAsk2(){
+ sheet('<h2>'+I('warn')+'Точно очистить?</h2><div class="desc"><b>Это необратимо.</b> Тренировки, веса, рекорды, архив и свои упражнения будут удалены навсегда — и на телефоне, и в облаке.</div>'
+  +'<div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn dgr" data-act="wipeok">Очистить навсегда</button></div>');
+}
+/* Резервная копия: локальный дневник + серверная часть (онлайн-журнал, связи), если онлайн */
+function buildBackup(){
+ var local=JSON.stringify(pack());
+ return API.get('/api/account/export').then(function(r){
+  var d=(r&&r.data)?r.data:null;
+  if(!d)throw new Error('пустой ответ сервера');
+  var o=pack();o.server=d;
+  if(r&&r.truncated)o.server_truncated=true;
+  return {j:JSON.stringify(o),srv:true,truncated:!!(r&&r.truncated)};
+ },function(e){
+  return {j:local,srv:false,err:(e&&e.message)?String(e.message):'нет связи'};
+ });
+}
+function srvImpSheet(){
+ sheet('<h2>'+I('up')+'Импорт онлайн-журнала</h2><div class="desc" id="isrv">Отправляю онлайн-журнал, связи и приглашения на сервер…</div><div class="tiny" id="isrverr" role="alert" style="min-height:14px;color:var(--bad)"></div><div class="acts"><button class="btn sec" data-act="close">Закрыть</button></div>');
+}
+function srvImpDone(msg,isErr){
+ var el=document.getElementById('isrv');if(el){el.textContent=msg;if(isErr)el.style.color='var(--bad)'}
+ var er=document.getElementById('isrverr');if(er){er.textContent=isErr?msg:'';er.style.color=isErr?'var(--bad)':'var(--ok)'}
+ if(isErr)toast('err','warn','Онлайн-журнал не принят');
+}
+function wipeCopy(){
+ const j=JSON.stringify(pack());
+ try{if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(j).then(function(){toast('ok','copy','Копия в буфере обмена')},function(){toast('warn','copy','Не вышло скопировать — нажми ещё раз')})}}catch(e){}
+ toast('warn','copy','Буфер обмена недоступен');
+ return Promise.resolve();
+}
+function wipeExport(){
+ buildBackup().then(function(r){
+  var j=r.j,suf=r.srv?(r.truncated?' (онлайн-часть обрезана сервером)':' (дневник и онлайн-журнал)'):' (только дневник — сервер недоступен)';
+  try{const b=new Blob([j],{type:'application/json'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(b);a.download='gym-backup-'+today()+'.json';document.body.appendChild(a);a.click();
+   setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800);toast('ok','down','Копия скачана'+suf);return}
+  catch(e){}
+  try{if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(j).then(function(){toast('ok','copy','Скачивание недоступно — копия в буфере обмена'+suf)},function(){toast('warn','copy','Скачивание недоступно — нажми «Копировать»')});return}}catch(e){}
+  toast('warn','copy','Скачивание недоступно — нажми «Копировать»');
+ });
+}
+async function wipeDo(){
+ if(wipeBusy)return;wipeBusy=true;wiping=true;
+ try{
+  closeSheet();
+  clearTimeout(sT);
+  for(let w=0;w<80&&busy;w++)await wait(100);
+  queue=false;dirty=false;
+  const cfg=S.cfg?{...S.cfg}:{};
+  try{const keepBare={gx6_name:1,gx6_avatar_cfg:1,gx6_ui_ranges:1,gx6_ui_libview:1,gx6_lv_sort:1,gx6_lv_hist:1,gx6_lv_seed:1,gx6_lv_bar:1,gx6_lv_seen:1,gx6_glass_slow:1};
+   const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k)continue;
+    const scoped=(LNS&&k.indexOf(LNS)===0)||k.indexOf(NS+'_')===0;if(!scoped)continue;
+    const bare=(LNS&&k.indexOf(LNS)===0)?k.slice(LNS.length):k;if(keepBare[bare])continue;del.push(k)}
+   for(let i=0;i<del.length;i++){try{localStorage.removeItem(del[i])}catch(e){}}}catch(e){}
+  S=blank();S.cfg=cfg;normalize();
+  U.sss=[];U.ssm=false;U.lo={};U.date=today();U.auto=1;U.pe=false;U.legacy=0;
+  try{XPC.sig='';computeXP(true)}catch(e){}
+  let cloudErr=null;
+  if(CS){try{await cloudWipe()}catch(e){cloudErr=String(e.message||e);lastE=cloudErr}}
+  let srvOk=true;
+  try{await API.del('/api/account').then(function(){},function(){srvOk=false})}catch(e){srvOk=false}
+  if(srvOk){try{lr(NS+'_wipe_pending')}catch(e){}}
+  else{try{ls(NS+'_wipe_pending','1')}catch(e){}}
+  try{U.tr={st:'idle',me:null,data:null,err:null,jr:null,id:null}}catch(e){}
+  mirrorNow();ls(NS+'_unsaved','0');
+  lastJ=JSON.stringify(pack());
+  render(true);
+  if(cloudErr){dirty=true;setCS('err');toast('warn','warn','Телефон очищен, облако не ответило ('+eh(cloudErr)+'). Повтори очистку, когда связь вернётся.',7000)}
+  else{setCS(CS?'ok':'off');U.last=Date.now();toast('ok','trash',srvOk?(CS?'Аккаунт очищен — телефон, облако и сервер':'Аккаунт очищен — телефон и сервер'):'Аккаунт очищен на телефоне; онлайн-журнал удалим при следующем входе')}
+  vib('ok');
+ }catch(e){lastE=String(e.message||e)}
+ finally{wiping=false;wipeBusy=false}
+}
 
 /* ---- ПОДСКАЗКИ ---- */
 const acw=(c,p,id)=>'<div class="acw"><input id="'+(id||'ac-'+c)+'" data-ac="'+c+'" placeholder="'+esc(p)+'" autocomplete="off"><div class="ac" id="ab-'+c+'" hidden></div></div>';
@@ -1861,6 +2009,9 @@ function render(keep){const y=scrollY,v=$('#view');v.innerHTML='<div class="pane
  scrollTo(0,keep?y:0);
  if(U.anch){const e=document.getElementById(U.anch);if(e)e.scrollIntoView({block:'nearest'});U.anch=null}
  try{checkLevels(false)}catch(e){}
+ try{segSync()}catch(e){}
+ try{chartAnim()}catch(e){}
+ try{jrAfterRender()}catch(e){}
  try{avKick()}catch(e){}}
 function tab(t){if(t===U.tab)return;vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
  setTimeout(()=>{U.tab=t;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
@@ -2259,6 +2410,7 @@ function trLoad(){
   var me=r[0]||null;
   t.me=me;t.data=r[1]||null;t.id=me&&me.id!=null?me.id:null;t.jr=(r[2]&&Array.isArray(r[2].workouts))?r[2].workouts:[];
   t.err=null;t.st='ok';
+  try{wipeSrvTry()}catch(e){}
   if(U.tab==='trainer')render();
  },function(e){
   t.err=e||{code:'net',message:'Нет связи с сервером'};t.st='err';
@@ -2271,6 +2423,7 @@ function trReload(){
   var me=r[0]||null;
   t.me=me;t.data=r[1]||null;t.id=me&&me.id!=null?me.id:null;t.jr=(r[2]&&Array.isArray(r[2].workouts))?r[2].workouts:[];
   t.err=null;t.st='ok';
+  try{wipeSrvTry()}catch(e){}
   if(U.tab==='trainer')render();
  },function(e){
   if(t.st!=='ok'){
@@ -2357,12 +2510,14 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  for(const d of ds)for(const e of S.days[d]){const g=(lib(e.n)||{}).g||'Без группы';for(const s of e.s){sets++;tn+=s[0]*s[1];gs[g]=(gs[g]||0)+1}}
  for(const d in S.days)for(const e of S.days[d]){if(!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';if(!gl[g]||d>gl[g])gl[g]=d}
  const recs=S.rh.filter(r=>r.d>=c);
- let h='<div class="chips" style="margin-bottom:11px">'+PER.map(p=>'<button class="chip '+(S.cfg.sp===p[0]?'on':'')+'" data-act="per" data-p="'+p[0]+'">'+p[2]+'</button>').join('')+'</div>';
+ let h='<div class="seg rseg" style="margin-bottom:11px">'+PER.map(p=>'<button class="segbtn'+(S.cfg.sp===p[0]?' on':'')+'" data-act="per" data-p="'+p[0]+'">'+p[2]+'</button>').join('')+'</div>';
  h+='<div class="card"><h3>'+I('chart')+'Итоги · '+PER.find(p=>p[0]===S.cfg.sp)[2].toLowerCase()+'</h3><div class="kpi2">'+kpiCell('тренировок',ds.length,kpiD('d'))+kpiCell('подходов',sets,kpiD('s'))+kpiCell('тоннаж',ton(tn),kpiD('t'))+kpiCell('рекордов',recs.length+' '+sk('🏆','trophy'),kpiD('r'),'c-gold')+'</div></div>';
  const sd=rangeDays('sets'),gsL={};let localSets=0;
  for(const d in sd){const arr=sd[d]||[];for(const e of arr){if(!e.s||!e.s.length)continue;const g=(lib(e.n)||{}).g||'Без группы';localSets+=e.s.length;gsL[g]=(gsL[g]||0)+e.s.length}}
  const G=groups(),all=[...G,'Без группы'].filter(g=>gsL[g]||S.lib.some(e=>(e.g||'Без группы')===g)),mx=Math.max(1,...Object.values(gsL));
  h+='<div class="card"><h3>'+I('db')+'Мышцы · подходы</h3>'+rangeChips('sets');
+ const dp=all.map(g=>({n:g,v:gsL[g]||0,c:gcol(g==='Без группы'?'':g)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),dtot=dp.reduce((a,b)=>a+b.v,0);
+ if(dtot>0)h+='<div class="dnw"><div class="dnwrap">'+donutSvg(dp,dtot,92)+'<div class="dnc"><b>'+dtot+'</b><span>подх.</span></div></div><div class="dnl">'+dp.slice(0,6).map(p=>'<div class="dnr"><i style="background:'+p.c+'"></i><span class="sp">'+esc(p.n)+'</span><b class="mono">'+Math.round(p.v/dtot*100)+'%</b></div>').join('')+'</div></div>';
  for(const g of all){const n=gsL[g]||0,co=gcol(g==='Без группы'?'':g);
   h+='<div class="br"><span class="bl"><span class="gd" style="background:'+co+'"></span>'+esc(g)+'</span><div class="tk"><div class="fi" style="width:'+Math.round(n/mx*100)+'%;background:'+co+'"></div></div><span class="bv">'+n+'</span></div>'}
  const wr=[],spanD=(function(){const k=(U.ranges&&U.ranges.sets)||'30d';return k==='all'?9999:({'7d':7,'30d':30,'3m':91,'6m':182,'1y':365})[k]||30})();
@@ -2392,8 +2547,8 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  if(recs.length){h+='<div class="dv"></div><div class="tiny" style="margin-bottom:5px">Новые рекорды за период:</div>';
   const rows=recs.slice(-20).reverse().map(r=>'<div class="lr"><span>'+sk('🏆','trophy')+'</span><span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг × '+r.r+'</span><span class="tiny">'+fd(r.d)+'</span></div>');h+=foldList('recnew',rows)}
  h+='</div><div class="card"><h3>'+I('scale')+'Вес тела<span class="sp"></span><button class="btn sec sm" data-act="bwadd">'+'<i class="icw ic-14">'+I('plus')+'</i>'+'Запись</button></h3>';
- const bp=Object.keys(S.bw).filter(d=>d>=c).sort().map(d=>({x:d,y:S.bw[d]}));
- h+=bp.length?line(bp,'кг',cv('--a2')):'<div class="tiny">Нет записей за период.</div>';
+ const bp=Object.keys(S.bw).filter(d=>d>=c).sort().map(d=>({x:d,y:S.bw[d],d:d,w:S.bw[d]}));
+ h+=bp.length?chartWrap('bwline',line(bp,'кг',cv('--a2')),bp):'<div class="tiny">Нет записей за период.</div>';
  const bwRows=Object.keys(S.bw).sort().reverse().map(d=>'<div class="lr"><span class="tiny">'+ff(d)+'</span><div class="sp"></div><span class="mono">'+kg(S.bw[d])+' кг</span><button class="ib" data-act="bwdel" data-d="'+d+'">'+I('trash')+'</button></div>');
  if(bwRows.length)h+=foldList('bw',bwRows);
  h+='</div><div class="card"><h3>'+I('flame')+'Календарь · 26 недель</h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b> · за месяц: '+mcount()+' трен.</div></div>';
@@ -2403,9 +2558,19 @@ function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min
  const X=i=>p.length===1?W/2:P+i*(W-2*P)/(p.length-1),Y=v=>H-22-(v-mn)*(H-46)/((mx-mn)||1);
  let d='';p.forEach((x,i)=>{d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.y).toFixed(1)+' '});
  const a=d+'L'+X(p.length-1).toFixed(1)+' '+(H-22)+' L'+X(0).toFixed(1)+' '+(H-22)+' Z',id='g'+uid();let dots='';
- p.forEach((x,i)=>{dots+='<circle data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(cdt(x))+': '+kg(x.y)+'</title></circle>'});
+ p.forEach((x,i)=>{dots+='<circle class="dot" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(cdt(x))+': '+kg(x.y)+'</title></circle>'});
  const l=p[p.length-1];
- return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".3"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path d="'+a+'" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
+ return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".3"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path class="ar" d="'+a+'" fill="url(#'+id+')"/><path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
+
+/* Кольцевая диаграмма распределения по группам мышц */
+function donutSvg(parts,total,sz){
+ sz=sz||92;const r=(sz-16)/2,cx=sz/2,cy=sz/2;let acc=0,segs='';
+ for(let i=0;i<parts.length;i++){const p=parts[i];if(!(p.v>0)||!(total>0))continue;
+  const frac=Math.min(1,p.v/total),L=Math.max(0.8,frac*100),rot=acc*360-90;
+  segs+='<circle class="dseg" data-i="'+i+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="11" stroke-dasharray="'+L.toFixed(2)+' 200" pathLength="100" transform="rotate('+rot.toFixed(1)+' '+cx+' '+cy+')"/>';
+  acc+=frac}
+ return '<svg class="donut" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц">'+segs+'</svg>';
+}
 
 /* ===== CHART CURSOR ===== */
 var MOL=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -2490,6 +2655,58 @@ function rangeDays(kind){
   for(dt in S.days){if(new Date(dt+'T12:00:00').getTime()>=lim)out[dt]=S.days[dt];}
   return out;
 }
+/* Скользящий индикатор сегментов (.seg / .seg3): геометрия через transform, без width/left-анимаций */
+var SEG_POS={};
+function segMove(ind,prev,target,moving){
+ if(prev&&moving&&(prev.x!==target.x||prev.w!==target.w)){
+  ind.style.transition='none';
+  ind.style.transform='translate3d('+prev.x+'px,'+prev.y+'px,0) scaleX('+(prev.w/100).toFixed(3)+')';
+  try{void ind.offsetWidth}catch(e){}
+  setTimeout(function(){try{ind.style.transition='';ind.style.transform='translate3d('+target.x+'px,'+target.y+'px,0) scaleX('+(target.w/100).toFixed(3)+')'}catch(e){}},16);
+ }else{
+  ind.style.transform='translate3d('+target.x+'px,'+target.y+'px,0) scaleX('+(target.w/100).toFixed(3)+')';
+ }
+}
+function segSync(){
+ try{
+  var segs=document.querySelectorAll('#view .seg, #view .seg3, #sr .seg');
+  var moving=!document.documentElement.classList.contains('noanim');
+  for(var i=0;i<segs.length;i++){
+   var s=segs[i],btn=s.querySelector('.segbtn.on, .chip.on');
+   if(!btn)continue;
+   var ind=s.querySelector('.segind');
+   if(!ind){ind=document.createElement('i');ind.className='segind';s.insertBefore(ind,s.firstChild)}
+   var w=btn.offsetWidth,h=btn.offsetHeight;
+   if(!w||!h){ind.style.opacity='0';continue}
+   var key=(s.className||'')+'|'+(btn.getAttribute('data-act')||'')+'|'+(btn.getAttribute('data-kind')||'');
+   var tgt={x:btn.offsetLeft,y:btn.offsetTop,w:w};
+   ind.style.height=h+'px';ind.style.opacity='1';
+   var prev=SEG_POS[key];SEG_POS[key]=tgt;
+   segMove(ind,prev,tgt,moving);
+  }
+ }catch(e){}
+}
+/* Анимации столбиков/мини-полос/heatmap: только WAAPI, не CSS (полоски мышц в CSS статичны) */
+function chartAnim(){
+ try{
+  if(document.documentElement.classList.contains('noanim'))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(typeof M==='undefined'||!M.effects)return;
+  var bars=document.querySelectorAll('#view .br .fi'),i;
+  for(i=0;i<bars.length;i++)(function(el,k){if(!el.animate)return;
+   try{el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:300,delay:Math.min(k,9)*24,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}})(bars[i],i);
+  var vb=document.querySelectorAll('#view .voltk i');
+  for(i=0;i<vb.length;i++)(function(el,k){if(!el.animate)return;
+   try{el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:280,delay:Math.min(k,8)*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}})(vb[i],i);
+  var dt=document.querySelectorAll('#view .chart .dot');
+  for(i=0;i<dt.length;i++){try{dt[i].style.setProperty('--i',String(Math.min(i,8)))}catch(e){}}
+  var dg=document.querySelectorAll('#view .donut .dseg');
+  for(i=0;i<dg.length;i++){try{dg[i].style.setProperty('--i',String(Math.min(i,9)))}catch(e){}}
+  var hc=document.querySelectorAll('#view .heat i[data-d]');
+  var from=Math.max(0,hc.length-8);
+  for(i=from;i<hc.length;i++){hc[i].classList.add('ha');try{hc[i].style.setProperty('--i',String(i-from))}catch(e){}}
+ }catch(e){}
+}
 function rangeChips(kind){
   var cur=(U.ranges&&U.ranges[kind])||'30d',h='<div class="seg rseg">',i;
   for(i=0;i<RANGES.length;i++){
@@ -2509,8 +2726,17 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
   +'<div class="lv-left"><span data-cnt="1">'+(T.max?'Максимальный уровень':T.into+' / '+T.need+' XP')+'</span><span>'+(T.max?'∞':'осталось '+(T.need-T.into)+' XP')+'</span></div></div>'
   +'<div class="ptiles lv-strip"><div><b>'+P.stats.days+'</b><span>трен.</span></div><div><b>'+P.stats.sets+'</b><span>подходов</span></div><div><b style="color:var(--gold)">'+P.stats.recs+'</b><span>рекордов</span></div><div><b>'+P.totalXP+'</b><span>всего XP</span></div></div>'
   +'</div>';
+ const _mt=+lg(NS+'_mirror_ts')||0,_cnt=Object.keys(S.days).filter(d=>S.days[d]&&S.days[d].length).length,_kb=(JSON.stringify(pack()).length/1024).toFixed(1);
+ h+='<div class="card"><h3>'+I('cloud')+'Данные и резервная копия</h3>'
+  +'<div class="ptiles lv-strip" style="grid-template-columns:repeat(3,1fr);margin:2px 0 10px"><div><b>'+_cnt+'</b><span>тренировок</span></div><div><b>'+S.lib.length+'</b><span>упражнений</span></div><div><b>'+_kb+'</b><span>КБ копия</span></div></div>'
+  +'<div class="lr" style="border-top:none;padding:2px 2px 10px"><span class="sp tiny">Копия на телефоне</span><span class="tiny">'+( _mt?new Date(_mt).toLocaleString('ru').slice(0,17):'ещё не создавалась')+'</span></div>'
+  +'<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="exp" style="flex:1;min-width:132px"><i class="icw ic-15">'+I('down')+'</i>Экспорт JSON</button>'
+  +'<button class="btn sec sm" data-act="imp" style="flex:1;min-width:132px"><i class="icw ic-15">'+I('up')+'</i>Импорт JSON</button></div>'
+  +'<button class="btn dgr sm wide" data-act="wipe" style="margin-top:8px;border-color:color-mix(in srgb,var(--bad) 36%,var(--ln));background:color-mix(in srgb,var(--bad) 9%,var(--s2));color:var(--bad)"><i class="icw ic-15">'+I('trash')+'</i>Очистить аккаунт</button>'
+  +'<div class="tiny" style="margin-top:8px">Экспорт — резервная копия в JSON. Очистка снимает тренировки, веса, рекорды, архив и свои упражнения — и в облаке тоже; тема и настройки остаются.</div>'
+  +'</div>';
  h+='<div class="card"><h3>'+I('grid')+'Разделы</h3><div class="ol"><button data-act="tab" data-t="lib">'+I('lib')+'<span>База упражнений<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Каталог и свои упражнения</span></span></button><button data-act="tab" data-t="set">'+I('gear')+'<span>Настройки и вид<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Темы, таймер, облако и данные</span></span></button></div></div>';
- h+='<div class="lv-ctl"><div style="flex:1 1 100%">'+segHtml('lvs',VIEW.sort,[['lvl','По уровню'],['xp','По XP'],['name','А-Я'],['weak','Слабые']])+'</div><div style="flex:1 1 100%">'+segHtml('lvh',VIEW.hist,[['all','Все'],['total','Тело'],['group','Группы']])+'</div><div class="row" style="gap:7px;margin-top:2px"><button class="lv-mini" data-act="avc" title="Кастомизация аватара">'+I('user')+'</button><button class="lv-mini" data-act="lvexp" title="Экспорт прогресса">'+I('down')+'</button><button class="lv-mini" data-act="lvrecalc" title="Пересчитать XP">'+I('reload')+'</button></div></div>';
+ h+='<div class="lv-ctl"><div style="flex:1 1 100%">'+segHtml('lvs',VIEW.sort,[['lvl','По уровню'],['xp','По XP'],['name','А-Я'],['weak','Слабые']])+'</div><div style="flex:1 1 100%">'+segHtml('lvh',VIEW.hist,[['all','Все'],['total','Тело'],['group','Группы']])+'</div><div class="row" style="gap:7px;margin-top:2px"><button class="lv-mini" data-act="avc" title="Кастомизация аватара">'+I('user')+'</button><button class="lv-mini" data-act="lvexp" title="Сводка прогресса (JSON, не бэкап)" aria-label="Сводка прогресса">'+I('down')+'</button><button class="lv-mini" data-act="lvrecalc" title="Пересчитать XP">'+I('reload')+'</button></div></div>';
  h+='<div class="card"><h3>'+I('user')+'Пол</h3><div class="sub" style="margin-bottom:8px">Нужен для анатомии и аватара. На XP и уровни не влияет.</div>'+segHtml('sex',S.cfg.sex||'',[['m','Мужской'],['f','Женский'],['','Не указано']])+'</div>';
  if(P.noGroup.length)h+='<div class="wbn">'+I('warn')+'<div><b>'+P.noGroup.length+' '+pl(P.noGroup.length,'упражнение','упражнения','упражнений')+' без группы мышц.</b><br>За них начислен только общий XP — групповой не начислен.<div style="margin-top:7px"><button class="btn sec sm" data-act="nogroup">Открыть «Без группы» в Базе</button></div></div></div>';
  h+='<div class="lv-duo">';
@@ -2751,6 +2977,7 @@ function anatSegMark(){
   for(i=0;i<b.length;i++){
     if(b[i].getAttribute('data-v')===U.anat.view)b[i].classList.add('on');
     else b[i].classList.remove('on');}
+ try{segSync()}catch(e){}
 }
 function anatGrpRefresh(){
   var w=document.getElementById('anatgrpwrap');
@@ -2892,7 +3119,7 @@ function exportProgress(){const P=computeXP();
  const j=JSON.stringify(data,null,1);
  try{const b=new Blob([j],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='gym-progress-'+today()+'.json';document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('ok','down','Прогресс скачан',2600)}
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('ok','down','Сводка прогресса скачана (не бэкап)',2600)}
  catch(e){sheet('<h2>Прогресс</h2><label>Скопируй вручную</label><textarea class="code" readonly>'+esc(j)+'</textarea><div class="acts"><button class="btn" data-act="close">Закрыть</button></div>')}}
 
 const A={
@@ -3069,27 +3296,56 @@ arc:()=>{const ks=Object.keys(S.arc).sort().reverse();
    if(a.w.c)s+=(s?' · ':'')+'«'+a.w.c+'»'}
   if(a.m&&a.m.t)s+=(s?' · ':'')+'заметка: «'+a.m.t+'»';
   return'<div class="lr"><span class="tiny" style="flex:none">'+fd(d)+'</span><span class="sp sub fs-12">'+esc(s||'—')+'</span></div>'}).join(''):'<div class="tiny">Архив пока пуст.</div>'))},
-exp:()=>{const j=JSON.stringify(pack());
- sheet('<h2>'+I('down')+'Экспорт резервной копии</h2><div class="desc">'+Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(j.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.</div><div class="acts" style="margin-top:0"><button class="btn" id="ed">'+I('down')+'JSON</button><button class="btn sec" id="ev">CSV</button><button class="btn sec" id="ec">'+I('copy')+'Копировать</button></div><label>Или скопируй вручную</label><textarea class="code" id="et" readonly>'+esc(j)+'</textarea>');
+wipe:wipeAsk,wipexp:wipeExport,wipecopy:wipeCopy,wipego:wipeAsk2,wipeok:wipeDo,
+exp:()=>{
  const dl=(txt,name,type)=>{try{const b=new Blob([txt],{type}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('ok','down','Файл скачивается')}
   catch(e){toast('warn','warn','Скачивание заблокировано — скопируй текст')}};
- $('#ed').onclick=()=>dl(j,'gym-backup-'+today()+'.json','application/json');
+ let cur=JSON.stringify(pack());
+ const desc=function(){return Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(cur.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.'};
+ sheet('<h2>'+I('down')+'Экспорт резервной копии</h2><div class="desc" id="ed-desc">'+desc()+'</div><div class="tiny" id="eds-srv" style="margin-bottom:9px">Проверяю онлайн-журнал…</div><div class="acts" style="margin-top:0"><button class="btn" id="ed">'+I('down')+'Скачать JSON</button><button class="btn sec" id="ev">'+I('chart')+'CSV</button><button class="btn sec" id="ec">'+I('copy')+'Копировать</button></div><label>Текст копии</label><textarea class="code" id="et" readonly>'+esc(cur)+'</textarea>');
+ $('#ed').onclick=()=>dl(cur,'gym-backup-'+today()+'.json','application/json');
  $('#ev').onclick=()=>{let c='date;exercise;group;set;weight_kg;reps\n';
   for(const d of Object.keys(S.days).sort())S.days[d].forEach(e=>{const g=(lib(e.n)||{}).g||'';
    e.s.forEach((s,i)=>{c+=[d,'"'+e.n.replace(/"/g,'""')+'"','"'+g+'"',i+1,s[0],s[1]].join(';')+'\n'})});
   dl('\ufeff'+c,'gym-'+today()+'.csv','text/csv;charset=utf-8')};
- $('#ec').onclick=async()=>{try{await navigator.clipboard.writeText(j);toast('ok','copy','Скопировано в буфер')}catch(e){$('#et').select();toast('warn','copy','Выделено — скопируй вручную')}};
- $('#et').onclick=e=>e.target.select()},
-imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов.</div><input type="file" id="if" accept=".json,.txt,application/json" class="pad-9"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
+ $('#ec').onclick=async()=>{try{await navigator.clipboard.writeText(cur);toast('ok','copy','Скопировано в буфер')}catch(e){$('#et').select();toast('warn','copy','Выделено — скопируй вручную')}};
+ $('#et').onclick=e=>e.target.select();
+ buildBackup().then(function(r){
+  cur=r.j;
+  var et=$('#et');if(et){et.value=cur}
+  var de=$('#ed-desc');if(de){de.innerHTML=Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(cur.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.'}
+  var ss=$('#eds-srv');
+  if(ss)ss.innerHTML=r.srv?('Онлайн-часть включена: онлайн-журнал и связи с клиентами'+(r.truncated?' (сервер обрезал слишком большие данные)':'')):('Онлайн-журнал недоступен ('+esc(r.err||'нет связи')+') — в копии только данные этого устройства.');
+ });
+},
+imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов. Если в копии есть онлайн-часть (поле server), она тоже будет отправлена на сервер.</div><input type="file" id="if" accept=".json,.txt,application/json" class="pad-9"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="tiny" id="ierr" role="alert" style="color:var(--bad);min-height:14px;margin-top:4px"></div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
+ const ierr=m=>{const e=$('#ierr');if(e)e.textContent=m};
+ $('#it').oninput=()=>ierr('');
  $('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{$('#it').value=String(r.result||'')};r.onerror=()=>toast('err','warn','Файл не читается');r.readAsText(f)};
+  r.onload=()=>{ierr('');$('#it').value=String(r.result||'')};r.onerror=()=>{ierr('Файл не читается');toast('err','warn','Файл не читается')};r.readAsText(f)};
  $('#io').onclick=()=>{let d;
-  try{d=JSON.parse($('#it').value)}catch(e){toast('err','warn','Не читается как JSON — проверь, что скопировал целиком');return}
-  if(!d||typeof d!=='object'||(!d.days&&!d.lib)){toast('err','warn','Не похоже на копию дневника');return}
+  try{d=JSON.parse($('#it').value)}catch(e){ierr('Не читается как JSON — проверь, что скопировал целиком');toast('err','warn','Не читается как JSON — проверь, что скопировал целиком');return}
+  if(!d||typeof d!=='object'||(!d.days&&!d.lib&&!d.server)){ierr('Не похоже на копию дневника: нет полей days, lib или server');toast('err','warn','Не похоже на копию дневника');return}
   closeSheet();
-  ask('Импортировать?','В копии: <b>'+Object.keys(d.days||{}).length+'</b> тренировок, <b>'+(d.lib||[]).length+'</b> упражнений. Текущие записи сохранятся, недостающие добавятся.','Импортировать',()=>{mirror();applyImp(d);toast('ok','up','Импорт завершён')})}},
+  ask('Импортировать?','В копии: <b>'+Object.keys(d.days||{}).length+'</b> тренировок, <b>'+(d.lib||[]).length+'</b> упражнений'+(d.server?' и онлайн-журнал (связи, приглашения)':'')+'. Текущие записи сохранятся, недостающие добавятся.','Импортировать',()=>{
+   mirror();applyImp(d);
+   if(d.server){
+    srvImpSheet();
+    API.post('/api/account/import',{data:d.server}).then(function(r){
+     var c=(r&&r.counts)?r.counts:{},parts=[];
+     for(const k of ['workouts','sets','weights','weights_history','programs','links','invites'])if(c[k]!=null)parts.push(k+': '+c[k]);
+     if(c.skipped)parts.push('пропущено: '+c.skipped);
+     srvImpDone('Локальная часть импортирована. Онлайн-журнал принят'+(parts.length?' ('+parts.join(', ')+')':'')+'.',false);
+     toast('ok','up','Импорт завершён');
+     try{trReload()}catch(e){}
+    },function(e){
+     var msg=(e&&e.message)?String(e.message):'Нет связи с сервером';
+     srvImpDone('Локальная часть импортирована, но онлайн-журнал не принят: '+msg+'. Данные на телефоне сохранены.',true);
+    });
+   }else toast('ok','up','Импорт завершён');
+  })}},
 mrest:()=>{const d=mirrorRead();
  if(!d){toast('err','warn','Копия на телефоне не найдена');return}
  ask('Восстановить копию телефона?','Копия от <b>'+new Date(+lg(NS+'_mirror_ts')||0).toLocaleString('ru')+'</b>: '+Object.keys(d.days||{}).length+' тренировок. Заменит текущие данные; облачное поколение ключей останется запасным.','Восстановить',()=>{applyImp(d);toast('ok','cloud','Копия восстановлена')},true)},
@@ -3323,7 +3579,7 @@ function paintTabs(){const bar=$('#tabbar');if(!bar)return;
 var MOT={enter:true,nums:{},sheet:null,busy:false};
 var FLIP=[];
 function flipCapture(){FLIP=[];if(!M.effects||moReduce())return;var els=document.querySelectorAll('#view [data-flip]');for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();FLIP.push({k:els[i].getAttribute('data-flip'),t:r.top})}}
-function flipPlay(){if(!FLIP.length||!M.effects||moReduce())return;var map={};for(var i=0;i<FLIP.length;i++)map[FLIP[i].k]=FLIP[i];var els=document.querySelectorAll('#view [data-flip]');
+function flipPlay(){if(!FLIP.length||!M.effects||moReduce()||document.documentElement.classList.contains('noanim'))return;var map={};for(var i=0;i<FLIP.length;i++)map[FLIP[i].k]=FLIP[i];var els=document.querySelectorAll('#view [data-flip]');
  for(var j=0;j<els.length;j++){var f=map[els[j].getAttribute('data-flip')];if(!f)continue;var r=els[j].getBoundingClientRect(),dy=f.t-r.top;if(Math.abs(dy)<1)continue;
   if(els[j].animate){try{els[j].animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:MD(360),easing:'cubic-bezier(.22,1,.36,1)'})}catch(e){}}}
  FLIP=[]}
@@ -3339,7 +3595,7 @@ function moInd(){try{var bar=document.getElementById('tabbar');if(!bar)return;
 function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
  moInd();
  var v=document.getElementById('view');
- if(v&&MOT.enter&&!moReduce()&&M.effects){
+ if(v&&MOT.enter&&!moReduce()&&M.effects&&!document.documentElement.classList.contains('noanim')){
   var cards=v.querySelectorAll('.panel > .card, .panel > .chips, .panel > .dnav, .panel > .seg3');
   for(var c=0;c<cards.length&&c<6;c++){(function(el,i){if(el.animate){try{el.animate([{opacity:0,transform:'translateY('+M.rise+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:MD(M.enter),delay:i*MD(M.stagger),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}}})(cards[c],c)}
  }
@@ -3368,9 +3624,9 @@ function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
   var to=nums.map(function(n){return parseFloat(n.s.replace(',','.'))});
   var prev=CNT.get(nd);var from=enter?to.map(function(){return 0}):(prev||to);
   CNT.set(nd,to);
-  if(moReduce()||!M.effects){continue}
+  if(moReduce()||!M.effects||document.documentElement.classList.contains('noanim')){continue}
   if(from.join()===to.join())continue;
-  cntTo(nd,nums,from,to,MD(enter?700:420))}
+  cntTo(nd,nums,from,to,MD(enter?380:280))}
  MOT.enter=false;
  MOT.busy=false}catch(e){MOT.busy=false}}
 function moSheetBind(){try{var el=document.querySelector('#sr .sheet');if(!el){MOT.sheet=null;return}
@@ -3466,7 +3722,7 @@ async function boot(){
  if(!st){const b=blank();b.cfg={...S.cfg};
   if(mir)merge(b,mir);
   merge(b,localScan());
-  if(!b.lib.length&&!Object.keys(b.days).length)merge(b,startBase());
+  if(!b.lib.length&&!Object.keys(b.days).length&&!mir)merge(b,startBase());
   st=b;if(src!=='ver')src=CS?'fail':'local';if(!CS)safe=false}
  if(st&&+st.v&&+st.v<8)st=migrate(st,+st.v);
  S={...S,...st,cfg:{...S.cfg,...(st.cfg||{})}};
