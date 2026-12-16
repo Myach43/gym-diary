@@ -649,7 +649,7 @@ html[data-ui=v9] .hs-start .hs-row .btn{flex:1;min-width:128px;min-height:44px;f
 html[data-ui=v9][data-glass="1"] #app{padding-bottom:calc(env(safe-area-inset-bottom) + 174px)}
 html[data-ui=v9][data-glass="1"] #tabbar{bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;max-width:400px;height:62px;padding:0;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:999px;background:color-mix(in srgb,var(--su) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 12px 32px color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.55)),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06)}
 html[data-ui=v9][data-glass="1"] #tabbar button{height:100%;min-height:48px;padding:0 2px;z-index:1;font-size:10px;white-space:nowrap}
-html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{top:5px;height:52px;border-radius:999px;background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 26%,transparent);z-index:0}
+html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{top:5px;height:52px;border-radius:999px;z-index:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 30%,transparent) 0%,color-mix(in srgb,var(--ac) 20%,transparent) 44%,color-mix(in srgb,var(--ac) 17%,transparent) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 7px 10px -9px rgba(255,255,255,.14),inset 0 -9px 14px -10px rgba(0,0,0,.34),inset 9px 0 14px -12px rgba(0,0,0,.22),inset -9px 0 14px -12px rgba(0,0,0,.22),inset 0 0 0 1px color-mix(in srgb,var(--ac) 34%,transparent),0 6px 14px -8px color-mix(in srgb,var(--ac) 42%,transparent),0 1px 2px rgba(0,0,0,.18)}
 html[data-ui=v9][data-glass="1"] #tbar{bottom:calc(env(safe-area-inset-bottom) + 82px)}
 html[data-ui=v9][data-glass="1"] #tr{bottom:calc(env(safe-area-inset-bottom) + 87px)}
 html[data-ui=v9][data-glass="1"] body.ton #tr{bottom:calc(env(safe-area-inset-bottom) + 158px)}
@@ -657,18 +657,22 @@ html[data-ui=v9][data-glass="1"] body.ton #tr{bottom:calc(env(safe-area-inset-bo
 /* UI-GLASS 2: жидкое стекло — ободок, аберрация, рефракция */
 html[data-ui=v9][data-glass="1"] #tabbar{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 100%),color-mix(in srgb,var(--su) 68%,transparent);border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);box-shadow:0 16px 38px -10px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 1px 10px rgba(130,200,255,.12),inset -1px -1px 10px rgba(255,190,140,.10)}
 html[data-ui=v9][data-glass="1"] #tabbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 62%,rgba(255,255,255,.22) 88%,rgba(255,255,255,.55) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.9}
-html[data-ui=v9][data-glass="1"] #tabbar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:0;background:linear-gradient(105deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.20) 46%,rgba(255,255,255,.06) 53%,rgba(255,255,255,0) 64%);background-size:220% 100%;background-repeat:no-repeat;mix-blend-mode:screen;animation:lgDrift 7s ease-in-out infinite alternate}
-@keyframes lgDrift{from{background-position:0% 0}to{background-position:100% 0}}
+/* блик капсулы: статичный градиент, едет только transform — работа целиком на композиторе */
+html[data-ui=v9][data-glass="1"] #tabbar{overflow:hidden}
+html[data-ui=v9][data-glass="1"] #tabbar::after{content:"";position:absolute;top:0;bottom:0;left:-20%;right:-20%;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 22%,rgba(255,255,255,0) 46%),linear-gradient(105deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.11) 50%,rgba(255,255,255,0) 74%);will-change:transform;animation:lgDrift 9s ease-in-out infinite alternate}
+@keyframes lgDrift{from{transform:translate3d(-14%,0,0)}to{transform:translate3d(14%,0,0)}}
 html[data-ui=v9][data-glass="1"].noanim #tabbar::after{animation:none}
 @media(prefers-reduced-motion:reduce){html[data-ui=v9][data-glass="1"] #tabbar::after{animation:none}}
-html[data-ui=v9][data-glass="1"][data-glasstier="2"] #tabbar{-webkit-backdrop-filter:url(#lgref) blur(3px) saturate(165%);backdrop-filter:url(#lgref) blur(3px) saturate(165%)}
-html[data-ui=v9][data-glass="1"] .sheet{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 60%),color-mix(in srgb,var(--su) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 -18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
-html[data-ui=v9][data-glass="1"][data-glasstier="2"] .sheet{-webkit-backdrop-filter:url(#lgref) blur(4px) saturate(160%);backdrop-filter:url(#lgref) blur(4px) saturate(160%)}
-html[data-ui=v9][data-glass="1"] .toast{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 55%),color-mix(in srgb,var(--s2) 80%,transparent);border-color:color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+html[data-ui=v9][data-glass="1"][data-glasstier="2"] #tabbar{-webkit-backdrop-filter:url(#lgref) blur(3px);backdrop-filter:url(#lgref) blur(3px)}
+html[data-ui=v9][data-glass="1"] .sheet{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 60%),color-mix(in srgb,var(--su) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 -18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html[data-ui=v9][data-glass="1"][data-glasstier="2"] .sheet{-webkit-backdrop-filter:url(#lgref) blur(4px);backdrop-filter:url(#lgref) blur(4px)}
+html[data-ui=v9][data-glass="1"] .toast{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 55%),color-mix(in srgb,var(--s2) 80%,transparent);border-color:color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 html[data-ui=v9][data-glass="1"] .card{background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 34%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -18px rgba(0,0,0,.45)}
 /* UI-8: линзовая рефракция liquid glass (адаптация xenitV1/liquid-glass-skill, MIT) */
 html[data-ui=v9][data-glass="1"] #tabbar.is-refract{background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 56%,rgba(255,255,255,.04) 100%),color-mix(in srgb,var(--su) 54%,transparent);border-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 18px 42px -12px rgba(0,0,0,.52),0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(255,255,255,.10),inset 1px 1px 14px rgba(130,200,255,.18),inset -1px -1px 14px rgba(255,190,140,.15)}
-html[data-ui=v9][data-glass="1"] #tabbar.is-refract::after{background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 18%,rgba(255,255,255,0) 42%),linear-gradient(105deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.22) 46%,rgba(255,255,255,.06) 53%,rgba(255,255,255,0) 64%);background-size:100% 100%,220% 100%}
+html[data-ui=v9][data-glass="1"] #tabbar.is-refract::after{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 18%,rgba(255,255,255,0) 44%),linear-gradient(105deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 74%)}
+/* на светлом стекле белый блик читается серым пятном — гасим его сильнее */
+html[data-ui=v9][data-glass="1"][data-th=pp] #tabbar::after,html[data-ui=v9][data-glass="1"][data-th=sky] #tabbar::after{background:linear-gradient(180deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,0) 40%),linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 70%)}
 html[data-ui=v9][data-glass="1"] .sheet.is-refract{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 64%),color-mix(in srgb,var(--su) 62%,transparent);border-top-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 -18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.65),inset 1px 1px 14px rgba(130,200,255,.14),inset -1px -1px 14px rgba(255,190,140,.11)}
 html[data-ui=v9][data-glass="1"] .toast.is-refract{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 58%),color-mix(in srgb,var(--s2) 66%,transparent);border-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 16px 38px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.62),inset 1px 1px 12px rgba(130,200,255,.15),inset -1px -1px 12px rgba(255,190,140,.12)}
 html[data-ui=v9][data-glass="1"] .toast.is-refract::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.14) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.2) 88%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.8}
@@ -795,7 +799,8 @@ const kg=v=>String(Math.round(v*100)/100).replace('.',',');
 const ton=v=>v>=1000?(Math.round(v/100)/10)+' т':Math.round(v)+' кг';
 const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d>1&&d<5?b:d===1?a:c};
 const wait=m=>new Promise(r=>setTimeout(r,m)),rng=n=>Array.from({length:n},(_,i)=>i);
-const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let LUID='',LNS='';
+const lg=k=>{try{return localStorage.getItem(LNS+k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(LNS+k,v)}catch(e){}},lr=k=>{try{localStorage.removeItem(LNS+k)}catch(e){}};
 const dk=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pd=k=>{const p=String(k).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
 const today=()=>dk(),shift=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)},ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
@@ -857,7 +862,10 @@ function startBase(){return OWNER?seed():seedPublic()}
 /* ---- TELEGRAM ---- */
 const TG=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;let CS=null,oldTG=false;
 if(TG&&TG.CloudStorage){try{if(TG.isVersionAtLeast&&!TG.isVersionAtLeast('6.9'))oldTG=true;else CS=TG.CloudStorage}catch(e){CS=TG.CloudStorage}}
-function tgi(){if(!TG)return;try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}}
+function accId(){try{const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;return u&&u.id!=null?String(u.id):''}catch(e){return ''}}
+function accInit(){try{LUID=accId();LNS=LUID?'u'+LUID+'_':''}catch(e){LUID='';LNS=''}}
+accInit();
+function tgi(){accInit();if(!TG)return;try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}}
 function tgc(){if(!TG)return;try{const b=cv('--bg');TG.setHeaderColor&&TG.setHeaderColor(b);TG.setBackgroundColor&&TG.setBackgroundColor(b)}catch(e){}}
 function lgChr(){try{
  var ua=String(navigator.userAgent||'');
@@ -878,7 +886,9 @@ try{document.documentElement.setAttribute('data-glasstier',String(lgTier()))}cat
    feImage + feDisplacementMap as a backdrop-filter. */
 var LGRefract=(function(){
  var NS='http://www.w3.org/2000/svg',PFX='lg-rf-',seq=0,defs=null,ro=null,mo=null,moh=null,deb=0,started=false;
+ var TIER_KEY='gx6_glass_slow';
  var states=[],seenMap=typeof WeakMap==='function'?new WeakMap():null;
+ var mapCache={},lastSig='',guardDone=false;
  function num(v,d){v=parseFloat(v);return isFinite(v)?v:d}
  function jsdom(){return /jsdom/i.test(String(navigator.userAgent||''))}
  function supported(){try{
@@ -903,6 +913,30 @@ var LGRefract=(function(){
   else if(qx>qy){d=qx-r;nx=sx;ny=0}
   else{d=qy-r;nx=0;ny=sy}
   return {d:d,nx:nx,ny:ny}}
+ /* Размытие карты: раньше это делал feGaussianBlur на каждый кадр, теперь —
+   один раз на canvas при сборке карты. Края зажимаем (edge clamp), альфу не трогаем. */
+ function blurRG(d,mw,mh,r){
+  if(!(r>0))return;
+  var n=2*r+1,tmp=new Float32Array(mw*mh*2),row=new Float32Array(mw*2),x=0,y=0,i=0,ix=0,ox=0,s0=0,s1=0;
+  for(y=0;y<mh;y++)for(x=0;x<mw;x++){i=(y*mw+x)*2;tmp[i]=d[(y*mw+x)*4];tmp[i+1]=d[(y*mw+x)*4+1]}
+  for(y=0;y<mh;y++){
+   for(x=0;x<mw;x++){i=(y*mw+x)*2;row[x*2]=tmp[i];row[x*2+1]=tmp[i+1]}
+   s0=0;s1=0;
+   for(x=-r;x<=r;x++){ix=x<0?0:(x>=mw?mw-1:x);s0+=row[ix*2];s1+=row[ix*2+1]}
+   for(x=0;x<mw;x++){
+    tmp[(y*mw+x)*2]=s0/n;tmp[(y*mw+x)*2+1]=s1/n;
+    ix=x+r+1;if(ix>=mw)ix=mw-1;ox=x-r;if(ox<0)ox=0;
+    s0+=row[ix*2]-row[ox*2];s1+=row[ix*2+1]-row[ox*2+1]}
+  }
+  for(x=0;x<mw;x++){
+   s0=0;s1=0;
+   for(y=-r;y<=r;y++){ix=y<0?0:(y>=mh?mh-1:y);s0+=tmp[(ix*mw+x)*2];s1+=tmp[(ix*mw+x)*2+1]}
+   for(y=0;y<mh;y++){
+    d[(y*mw+x)*4]=Math.round(s0/n);d[(y*mw+x)*4+1]=Math.round(s1/n);
+    ix=y+r+1;if(ix>=mh)ix=mh-1;ox=y-r;if(ox<0)ox=0;
+    s0+=tmp[(ix*mw+x)*2]-tmp[(ox*mw+x)*2];s1+=tmp[(ix*mw+x)*2+1]-tmp[(ox*mw+x)*2+1]}
+  }
+ }
  function buildMap(w,h,radius,bezel){
   try{
    var c=document.createElement('canvas');if(!c||typeof c.getContext!=='function')return null;
@@ -915,6 +949,8 @@ var LGRefract=(function(){
     var x=px+0.5-hw,y=py+0.5-hh,f=field(x,y,hw,hh,rr),inside=-f.d,vx=0,vy=0;
     if(inside<bz&&inside>-1){var t=1-Math.max(0,inside)/bz,m=t*t*(3-2*t);m=Math.pow(m,1.6);vx=-f.nx*m;vy=-f.ny*m}
     var i=(py*mw+px)*4;data[i]=Math.round(128+Math.max(-1,Math.min(1,vx))*127);data[i+1]=Math.round(128+Math.max(-1,Math.min(1,vy))*127);data[i+2]=128;data[i+3]=255}
+   var sd=Math.max(0.8,bez*0.22)*k,br=Math.max(1,Math.round(sd));
+   blurRG(data,mw,mh,br);blurRG(data,mw,mh,br);
    ctx.putImageData(img,0,0);return c.toDataURL('image/png');
   }catch(e){return null}}
  function node(f,tag,at){var n=document.createElementNS(NS,tag);for(var k in at)if(Object.prototype.hasOwnProperty.call(at,k))n.setAttribute(k,String(at[k]));f.appendChild(n);return n}
@@ -943,14 +979,16 @@ var LGRefract=(function(){
    var old=seenMap?seenMap.get(el):null;
    if(old&&old.key===key)return;
    if(old)remove(el);
-   var map=buildMap(w,h,rad,bez);if(!map)return;
+   var mkey=[w,h,Math.round(rad),Math.round(bez)].join('|'),map=mapCache[mkey];
+   if(!map){map=buildMap(w,h,rad,bez);if(!map)return;
+    if(Object.keys(mapCache).length>24)mapCache={};
+    mapCache[mkey]=map}
    var id=PFX+(++seq),flt=document.createElementNS(NS,'filter');
    flt.setAttribute('id',id);flt.setAttribute('x','0');flt.setAttribute('y','0');flt.setAttribute('width',String(w));flt.setAttribute('height',String(h));flt.setAttribute('filterUnits','userSpaceOnUse');flt.setAttribute('color-interpolation-filters','sRGB');
-   node(flt,'feImage',{href:map,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'raw'});
-   node(flt,'feGaussianBlur',{in:'raw',stdDeviation:Math.max(0.8,bez*0.22).toFixed(1),result:'map'});
+   node(flt,'feImage',{href:map,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'map'});
    node(flt,'feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:scale,xChannelSelector:'R',yChannelSelector:'G'});
    ensureDefs().appendChild(flt);
-   var val='url(#'+id+') blur('+blur+'px) saturate(170%)';
+   var val='url(#'+id+') blur('+blur+'px)';
    el.style.setProperty('backdrop-filter',val);el.style.setProperty('-webkit-backdrop-filter',val);
    el.classList.add('is-refract');
    var st={el:el,id:id,key:key};states.push(st);if(seenMap)seenMap.set(el,st);
@@ -966,23 +1004,65 @@ var LGRefract=(function(){
  function removeAll(){for(var i=states.length-1;i>=0;i--)remove(states[i].el);clean()}
  function refresh(){
   try{
-   if(!supported()){removeAll();return}
-   var els=document.querySelectorAll('#tabbar,.sheet,.toast,[data-refract]'),list=[],i;
+   if(!supported()){removeAll();lastSig='';return}
+   var els=document.querySelectorAll('#tabbar,.sheet,.toast,[data-refract]'),list=[],sig=[],i,rr;
    for(i=0;i<els.length;i++)if(list.indexOf(els[i])<0)list.push(els[i]);
+   for(i=0;i<list.length;i++){
+    if(seenMap&&!seenMap.get(list[i])){sig=null;break}
+    rr=list[i].getBoundingClientRect();sig.push(Math.round(rr.width)+'x'+Math.round(rr.height))}
+   if(sig){var sg=sig.join(',');if(sg===lastSig&&states.length===list.length)return;lastSig=sg}
    for(i=0;i<list.length;i++)apply(list[i]);
    for(i=states.length-1;i>=0;i--){var st=states[i];if(!st.el.parentNode||list.indexOf(st.el)<0)remove(st.el)}
    clean();
+   if(!guardDone){guardDone=true;guard()}
   }catch(e){}
  }
  function debounce(){if(deb)return;deb=setTimeout(function(){deb=0;refresh()},140)}
+ /* Наблюдаем только контейнеры, где реально живут цели: весь body с subtree
+   дёргал пересборку на каждый рендер списков. */
+ function watch(){
+  try{
+   if(typeof MutationObserver!=='function')return;
+   if(mo)mo.disconnect();mo=new MutationObserver(debounce);
+   var sel=['#tabbar','#view','#sr','#tr','#tbar'],i=0,el=null;
+   for(i=0;i<sel.length;i++){el=document.querySelector(sel[i]);if(el)mo.observe(el,{childList:true,subtree:true})}
+  }catch(e){}
+ }
+ /* Предохранитель от просадки: первые ~2.4 с после включения стекла меряем
+   длительность кадров (rAF), первые 8 кадров отбрасываем как разгон.
+   Если медиана > 25 мс (медленнее ~40 fps) — устройство не тянет SVG-рефракцию:
+   переключаемся на tier 1 (обычный blur без SVG) и запоминаем это ключом
+   gx6_glass_slow через lg/ls, чтобы в следующий раз сразу стартовать с tier 1.
+   Стекло при этом не выключается. */
+ function guard(){
+  try{
+   if(!window.requestAnimationFrame)return;
+   var n=0,t0=0,tStart=0,frames=[];
+   function judge(){
+    if(frames.length<8)return;
+    var a=frames.slice().sort(function(x,y){return x-y}),med=a[Math.floor(a.length/2)];
+    if(med>25){try{ls(TIER_KEY,'1')}catch(e){}try{document.documentElement.setAttribute('data-glasstier','1')}catch(e){}removeAll()}
+   }
+   function tick(ts){
+    if(!tStart){tStart=ts;t0=ts}
+    var d=ts-t0;t0=ts;n++;
+    if(n>8&&d>0&&d<400)frames.push(d);
+    if(ts-tStart<2400){window.requestAnimationFrame(tick);return}
+    judge()
+   }
+   window.requestAnimationFrame(tick);
+  }catch(e){}
+ }
  function start(){
   if(started)return;started=true;
-  try{if(typeof MutationObserver==='function'&&document.body){mo=new MutationObserver(debounce);mo.observe(document.body,{childList:true,subtree:true})}}catch(e){}
+  try{if(lg(TIER_KEY)==='1'&&document.documentElement.getAttribute('data-glasstier')!=='1')document.documentElement.setAttribute('data-glasstier','1')}catch(e){}
+  watch();
   try{if(typeof MutationObserver==='function'&&document.documentElement){moh=new MutationObserver(debounce);moh.observe(document.documentElement,{attributes:true,attributeFilter:['data-glass','data-th','data-glasstier']})}}catch(e){}
   try{if(typeof ResizeObserver==='function'){ro=new ResizeObserver(function(es){for(var i=0;i<es.length;i++)apply(es[i].target)})}}catch(e){}
   try{window.addEventListener('resize',debounce);window.addEventListener('orientationchange',debounce)}catch(e){}
   try{var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)');if(mq&&mq.addEventListener)mq.addEventListener('change',debounce)}catch(e){}
   refresh();setTimeout(refresh,180);setTimeout(refresh,900);
+  setTimeout(watch,900);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
  setTimeout(function(){try{start()}catch(e){}},60);
@@ -1073,9 +1153,27 @@ async function legacyScan(){const keys=await cc('getKeys',[],14000,2),old=keys.f
     else if(v0&&typeof v0==='object'&&('sl'in v0||'dc'in v0))merge(f,{wb:o});continue}
    if('th'in o||'tb'in o)merge(f,{cfg:o})}}
  return f}
-function localScan(){const f=blank();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(NS))continue;
+function bareKey(k){if(!k)return null;if(LNS){if(k.indexOf(LNS)!==0)return null;return k.slice(LNS.length)}return /^u\d+_/.test(k)?null:k}
+function localScan(){const f=blank();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),b=bareKey(k);if(!b||b.indexOf(NS)===0)continue;
  const v=localStorage.getItem(k);if(!v||v.length<20)continue;let o;try{o=JSON.parse(v)}catch(e){continue}if(isSnap(o))merge(f,o)}}catch(e){}return f}
 function mirrorRead(){try{const o=JSON.parse(lg(NS+'_mirror')||'null');if(o&&o.days)return o}catch(e){}return null}
+function legacyMirrorRead(){try{const o=JSON.parse(localStorage.getItem(NS+'_mirror')||'null');if(o&&o.days)return o}catch(e){}return null}
+function legacyOwner(){try{return String(localStorage.getItem(NS+'_local_uid')||'')}catch(e){return ''}}
+/* UI-10: глобальные ключи прежней версии достаются только первому аккаунту,
+   у которого в облаке уже есть состояние и ещё нет своего зеркала. */
+function legacyAdopt(){
+ if(!LNS||!LUID)return false;
+ try{
+  if(legacyOwner())return false;
+  if(lg(NS+'_mirror'))return false;
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k)continue;if(k.indexOf(NS+'_')!==0)continue;if(k===NS+'_local_uid')continue;keys.push(k)}
+  if(!keys.length)return false;
+  for(let i=0;i<keys.length;i++){const v=localStorage.getItem(keys[i]);if(v!=null)localStorage.setItem(LNS+keys[i],v)}
+  localStorage.setItem(NS+'_local_uid',LUID);
+  return true;
+ }catch(e){return false}
+}
 
 /* ---- ЗАПИСЬ ---- */
 const pack=()=>{const o={v:8};for(const s of SEC)o[s]=S[s];return o};
@@ -1365,14 +1463,14 @@ var AV_FORM_P=['','theme1','theme2','#a8dfd0','#e3b458','#e0453a','#2f6fe0','#23
 function avLoad(){
   if(U.av)return U.av;
   var d={skin:0,hc:0,form:0};
-  try{var j=JSON.parse(localStorage.getItem('gx6_avatar_cfg')||'null');
+  try{var j=JSON.parse(lg('gx6_avatar_cfg')||'null');
     if(j&&typeof j==='object'){
       if(j.skin>=0&&j.skin<AV_SKIN_P.length)d.skin=j.skin|0;
       if(j.hc>=0&&j.hc<AV_HAIR_P.length)d.hc=j.hc|0;
       if(j.form>=0&&j.form<AV_FORM_P.length)d.form=j.form|0;}}catch(e){}
   U.av=d;return d;
 }
-function avSave(){try{localStorage.setItem('gx6_avatar_cfg',JSON.stringify(U.av));}catch(e){}AV_CACHE={};U.avDirty=1;}
+function avSave(){try{ls('gx6_avatar_cfg',JSON.stringify(U.av));}catch(e){}AV_CACHE={};U.avDirty=1;}
 function avPrevRefresh(){var p=$('#avprev');if(p)p.innerHTML=avPhoto(S.cfg.sex==='f'?'f':'m',U.av,176,U.avTier||0);}
 function avHx(c){
   if(!c)return null;
@@ -1846,9 +1944,10 @@ function trPendInHtml(me){
  if(!rows)return '';
  return '<div class="card"><h3>'+I('users')+'Приглашения вам</h3>'+rows+'</div>';
 }
+function invUrl(code){return 'https://t.me/gym_diary_43_bot?start=inv_'+encodeURIComponent(String(code||''))}
 function trLinkSheet(url){
  var u=String(url||'');
- sheet('<h2>'+I('link')+'Ссылка-приглашение</h2><div class="desc">Отправьте ссылку подопечному: он откроет дневник в Telegram и сможет принять приглашение.</div><input id="tr-url" class="tr-url" type="text" readonly value="'+esc(u)+'"><div class="acts"><button class="btn sec" data-act="close">Готово</button><button class="btn sec" data-act="tr-share">Отправить</button><button class="btn" data-act="tr-copy">Скопировать</button></div>');
+ sheet('<h2>'+I('link')+'Ссылка-приглашение</h2><div class="desc">Отправьте ссылку подопечному: он откроет дневник в Telegram и сможет принять приглашение.</div><input id="tr-url" class="tr-url" type="text" readonly value="'+esc(u)+'"><div class="acts"><button class="btn" data-act="tr-share">Отправить в Telegram</button><button class="btn sec" data-act="tr-copy">Скопировать</button><button class="btn sec" data-act="close">Готово</button></div>');
 }
 function trUrlVal(){var i=$('#tr-url');return i?String(i.value||''):''}
 function trCopyUrl(){
@@ -1877,8 +1976,14 @@ function trInvite(btn){
  if(btn)btn.disabled=true;
  API.post('/api/invites',{username:v}).then(function(r){
   if(btn)btn.disabled=false;
-  var mode=r&&r.mode?String(r.mode):'';
-  if(mode==='link'){if(r&&r.url)trLinkSheet(r.url);else toast('err','warn','Сервер не вернул ссылку');return}
+  var mode=r&&r.mode?String(r.mode):'',rsn=r&&r.reason?String(r.reason):'';
+  if(mode==='link'){
+   if(rsn==='not_found')toast('warn','warn','Такого @username нет в дневнике — отправьте человеку ссылку, он откроет бота и подключится');
+   else if(rsn==='dm_failed')toast('warn','warn','Нашли, но Telegram не дал отправить ЛС (человек не нажимал Start у бота) — отправьте ссылку');
+   if(r&&r.url)trLinkSheet(r.url);
+   else if(r&&r.code)trLinkSheet(invUrl(r.code));
+   else toast('err','warn','Сервер не вернул ссылку');
+   return}
   if(mode==='sent'){
    toast('ok','users',r&&r.repeated?'Приглашение уже отправлено — ждём ответа':'Приглашение отправлено');
    if(inp)inp.value='';
@@ -1899,7 +2004,7 @@ function trLink(btn){
  API.post('/api/invites',{}).then(function(r){
   if(btn)btn.disabled=false;
   if(r&&r.url)trLinkSheet(r.url);
-  else if(r&&r.code)trLinkSheet('https://t.me/gym_diary_43_bot?startapp=inv_'+String(r.code));
+  else if(r&&r.code)trLinkSheet(invUrl(r.code));
   else toast('err','warn','Сервер не вернул ссылку');
  },function(e){
   if(btn)btn.disabled=false;
@@ -2022,6 +2127,7 @@ function jrOpenSheet(id){
  if(String(w.status||'')!=='missed')h+='<button class="btn sec sm" data-act="jr-stat" data-id="'+esc(String(w.id))+'" data-v="missed">Не пришёл</button>';
  h+='<button class="btn sec sm" data-act="jr-edit" data-id="'+esc(String(w.id))+'">Изменить</button>';
  if(String(w.status||'')!=='cancelled')h+='<button class="btn dgr sm" data-act="jr-del" data-id="'+esc(String(w.id))+'">Отменить запись</button>';
+ h+='<button class="btn dgr sm" data-act="jr-purge" data-id="'+esc(String(w.id))+'">Удалить</button>';
  h+='<button class="btn sec sm" data-act="close">Закрыть</button></div>';
  sheet(h);
 }
@@ -2061,6 +2167,19 @@ function jrDel(id){
  API.del('/api/workouts/'+encodeURIComponent(String(id))).then(function(){
   closeSheet();toast('warn','trash','Запись отменена');jrRefresh();
  },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось отменить запись')});
+}
+function jrPurge(id){
+ if(id==null)return;
+ ask('Удалить запись?','Запись исчезнет из журнала навсегда — вернуть её не получится. Отменить запись можно отдельной кнопкой.','Удалить',function(){
+  API.del('/api/workouts/'+encodeURIComponent(String(id))+'?hard=1').then(function(){
+   closeSheet();toast('warn','trash','Запись удалена');
+   var t=trState(),out=[],i;
+   for(i=0;i<t.jr.length;i++)if(String(t.jr[i]&&t.jr[i].id)!==String(id))out.push(t.jr[i]);
+   t.jr=out;
+   if(U.tab==='trainer')render();
+   trReload();
+  },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось удалить запись')});
+ },true);
 }
 function rTrainer(){
  var t=trState();
@@ -2303,14 +2422,14 @@ function foldList(key,items){
 var RANGES=[['7d','7д'],['30d','30д'],['3m','3м'],['6m','6м'],['1y','1г'],['all','всё']];
 function rangesLoad(){
   var d={sets:'30d',chart:'30d'};
-  try{var raw=localStorage.getItem('gx6_ui_ranges');
+  try{var raw=lg('gx6_ui_ranges');
     if(raw){var j=JSON.parse(raw),ok={},i;
       for(i=0;i<RANGES.length;i++)ok[RANGES[i][0]]=1;
       if(ok[j.sets])d.sets=j.sets;if(ok[j.chart])d.chart=j.chart;}
   }catch(e){}
   return d;
 }
-function rangesSave(){try{localStorage.setItem('gx6_ui_ranges',JSON.stringify(U.ranges));}catch(e){}}
+function rangesSave(){try{ls('gx6_ui_ranges',JSON.stringify(U.ranges));}catch(e){}}
 function rangeDays(kind){
   var k=(U.ranges&&U.ranges[kind])||'30d',out={},dt,ms={'7d':7,'30d':30,'3m':91,'6m':182,'1y':365};
   if(k==='all')return S.days;
@@ -2367,7 +2486,7 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
  h+='</div><div class="card"><div class="tiny">Уровни считаются из твоего дневника. Ничего дополнительно не сохраняется — удалишь тренировку, XP честно пересчитается. Мягкий предел — 50 LVL.</div></div>';
  return h}
 
-function libView(){try{return localStorage.getItem('gx6_ui_libview')||'all';}catch(err){return 'all';}}
+function libView(){try{return lg('gx6_ui_libview')||'all';}catch(err){return 'all';}}
 function pbFind(n){for(let i=0;i<PB.length;i++)if(PB[i].n===n)return PB[i];return null;}
 function pbInstrHtml(n){const p=pbFind(n);return p?'<div class="pbinstr"><b>Техника:</b> '+esc(p.i)+'</div>':'';}
 function libGroups(){const s=new Set(groups());for(const x of PB)s.add(x.g||'');return [...s];}
@@ -2741,6 +2860,7 @@ tab:e=>tab(e.dataset.t),cycle:cycle,close:closeSheet,
 'jr-stat':el=>jrStat(el.dataset.id,el.dataset.v),
 'jr-edit':el=>jrEditSheet(el.dataset.id),
 'jr-del':el=>jrDel(el.dataset.id),
+'jr-purge':el=>jrPurge(el.dataset.id),
 goprof:()=>goto('prof'),name:nameSheet,celx:()=>{const d=$('#lv-cel');if(d)d.remove()},
 lvseed:()=>{VIEW.seed=(VIEW.seed+1)%4;saveView();vib('sel');rr()},
 lvhall:()=>{VIEW.hall=!VIEW.hall;rr()},
@@ -2860,7 +2980,7 @@ new:e=>{const n=e.dataset.n.trim();if(!n)return;const c=e.dataset.c,x=S.lib.find
 grp:e=>{const g=e.dataset.g;U.lo[g]=U.lo[g]===false;rr()},
 lf:e=>{S.cfg.lf=e.dataset.g;plan(300);rr()},
 ladd:()=>libSheet(null),ledit:e=>libSheet(e.dataset.n),
-libv:e=>{try{localStorage.setItem('gx6_ui_libview',e.dataset.n);}catch(err){}render(true);},
+libv:e=>{try{ls('gx6_ui_libview',e.dataset.n);}catch(err){}render(true);},
 pbopen:e=>{libSheet(e.dataset.n);},
 pbadd:e=>{const p=pbFind(e.dataset.n);if(!p)return;
  if((S.lib||[]).some(x=>norm(x.n)===norm(p.n))){toast('warn','warn','Уже есть: «'+p.n+'»');return;}
@@ -2976,7 +3096,7 @@ function timerPlus(s){if(!T.end)return;T.end+=s*1000;T.tot+=s;
  ls(NS+'_timer',JSON.stringify({end:T.end,tot:T.tot,n:T.n}));tbar();vib('sel')}
 function timerStop(skip){T.end=0;T.tot=0;T.n='';T.ended=0;
  if(T.iv){clearInterval(T.iv);T.iv=null}
- try{localStorage.removeItem(NS+'_timer')}catch(e){}
+ try{lr(NS+'_timer')}catch(e){}
  document.body.classList.remove('ton');
  const b=$('#tbar');if(b){b.className='';b.innerHTML=''}
  if(skip)vib('sel')}
@@ -2985,7 +3105,7 @@ function timerTick(){if(!T.end)return;
  if(l<=0){if(T.ended)return;
   T.ended=1;if(T.iv){clearInterval(T.iv);T.iv=null}
   tbar(true);vib('end');AU.chime();toast('ok','timer','Отдых закончен — следующий подход!',2600);
-  try{localStorage.removeItem(NS+'_timer')}catch(e){}
+  try{lr(NS+'_timer')}catch(e){}
   setTimeout(function(){if(T.ended)timerStop()},2200);return}
  tbar()}
 function tbar(end){const b=$('#tbar');if(!b)return;
@@ -3262,9 +3382,10 @@ function pressUp(e){var el=PRESS_EL||(e.target&&e.target.closest?e.target.closes
 document.addEventListener('pointerup',pressUp,{passive:true});
 document.addEventListener('pointercancel',pressUp,{passive:true});
 async function boot(){
+ tgi();
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
- tgi();theme(false);paintTabs();
- const mir=mirrorRead();
+ theme(false);paintTabs();
+ let mir=mirrorRead();
  let st=null,src='';
  if(CS){
   try{
@@ -3273,6 +3394,7 @@ async function boot(){
     const vv=Math.max(+((r.state&&r.state.v)||0),+((r.meta&&r.meta.v)||0));
     if(r.state&&vv>8){verNew=vv;safe=true;src='ver'}
     else if(r.state){st=r.state;src='cloud';lastMetaTs=(r.meta&&r.meta.ts)||0;
+     if(!mir&&legacyAdopt()){mir=mirrorRead();U.ranges=rangesLoad()}
      const mts=+lg(NS+'_mirror_ts')||0,uns=lg(NS+'_unsaved')==='1';
      if(mir&&(uns||mts>lastMetaTs+2000)){const u=blank();u.cfg={...S.cfg};merge(u,st);merge(u,mir);st=u;dirty=true;src='cloudplus'}}
     else if(r.fail){safe=true;src='fail'}
