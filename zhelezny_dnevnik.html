@@ -34,7 +34,7 @@ input::placeholder,textarea::placeholder{color:var(--t3)}textarea{resize:vertica
 .mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
 #app{position:relative;z-index:2;max-width:640px;margin:0 auto;min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 100px)}
 @media(min-width:780px){#app{border-inline:1px solid var(--ln);box-shadow:0 0 90px rgba(0,0,0,.4)}}
-#head{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 9px) 13px 9px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+#head{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 9px) 13px 9px;display:flex;align-items:center;gap:8px;background:var(--bg);border-bottom:1px solid var(--ln)}
 .logo{font-family:var(--fd);font-weight:900;font-size:13.5px;letter-spacing:.03em;display:flex;align-items:center;gap:7px}
 .logo .ic{width:20px;height:20px;color:var(--ac)}.logo em{font-style:normal;color:var(--ac)}
 .pill{display:flex;align-items:center;gap:6px;height:33px;padding:0 10px;border-radius:11px;background:var(--su);border:1px solid var(--ln);font-size:10.5px;font-weight:800;color:var(--t2);transition:transform .15s var(--sp)}
@@ -86,7 +86,7 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--tx);border:3px solid var(--su);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--tx);border:3px solid var(--su)}
-#tabbar{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:640px;z-index:45;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--ln)}
+#tabbar{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:640px;z-index:45;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--bg);border-top:1px solid var(--ln);height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--t3);font-size:9px;font-weight:800;position:relative;transition:color .25s;min-width:0}
 #tabbar button .ic{width:20px;height:20px;transition:transform .25s var(--sp)}
 #tabbar button.on{color:var(--ac)}#tabbar button.on .ic{transform:translateY(-2px) scale(1.1)}
@@ -166,7 +166,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #tbar .tl{font-size:10px;color:var(--t3);font-weight:700;max-width:98px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tbar.low .tt{color:var(--a2);animation:bl .5s infinite}
 #sr{position:fixed;inset:0;z-index:80;display:none}#sr.on{display:block}
-.scrim{position:absolute;inset:0;background:var(--sc);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:fi .25s ease}@keyframes fi{from{opacity:0}}
+.scrim{position:absolute;inset:0;background:var(--sc);animation:fi .25s ease}@keyframes fi{from{opacity:0}}
 .sheet{position:absolute;bottom:0;left:0;right:0;margin:0 auto;max-width:640px;max-height:87dvh;background:var(--su);border:1px solid var(--l2);border-bottom:none;border-radius:22px 22px 0 0;padding:9px 17px calc(17px + env(safe-area-inset-bottom));overflow-y:auto;animation:su .33s var(--sp)}
 @keyframes su{from{transform:translateY(60%);opacity:.4}}
 .sheet .grab{width:42px;height:4px;border-radius:4px;background:var(--l2);margin:2px auto 13px}
@@ -519,7 +519,7 @@ html[data-ui=v9] .logo{font-weight:600}
 html[data-ui=v9] .card h3,html[data-ui=v9] .dnav .dt,html[data-ui=v9] .pdd .ix,html[data-ui=v9] .sheet h2,html[data-ui=v9] .lv-name,html[data-ui=v9] .lv-cel .bg2,html[data-ui=v9] .ctip b,html[data-ui=v9] .avrow .h,html[data-ui=v9] .pempty .big{font-family:var(--fb)}
 html[data-ui=v9] .w700{font-weight:500}
 /* ===== 6 layout ===== */
-html[data-ui=v9] #head{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);border-bottom:1px solid var(--ln)}
+html[data-ui=v9] #head{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;background:var(--bg);border-bottom:1px solid var(--ln)}
 html[data-ui=v9] #head .pill{height:28px;border-radius:8px;background:var(--su);border:1px solid var(--ln);color:var(--t2);box-shadow:none}
 html[data-ui=v9] #head .pill .dot{width:6px;height:6px}
 html[data-ui=v9] #head .logo{flex:0 0 auto;overflow:visible}
@@ -527,7 +527,7 @@ html[data-ui=v9] #head .logo .logotx{flex:0 0 auto;overflow:visible;text-overflo
 html[data-ui=v9] #head .sp{flex:1 1 auto;min-width:4px}
 html[data-ui=v9] #head .pill{width:28px;padding:0;justify-content:center}
 html[data-ui=v9] #head .pill .pilltx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
-html[data-ui=v9] #tabbar{height:56px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);border-top:1px solid var(--ln)}
+html[data-ui=v9] #tabbar{height:56px;background:var(--bg);border-top:1px solid var(--ln)}
 html[data-ui=v9] #tabbar button{font-size:10px;font-weight:500;color:var(--t3)}
 html[data-ui=v9] #tabbar button.on{color:var(--tx)}
 html[data-ui=v9] #tabbar button.on .ic{transform:none}
@@ -596,6 +596,9 @@ html:not(.noanim) .donut .dseg{animation:dnDraw .36s var(--e) both;animation-del
 html:not(.noanim) .heat i.ha{animation:hpIn .22s var(--e) backwards;animation-delay:calc(var(--i,0)*24ms)}
 html:not(.noanim) .panel.quiet .chartbox{animation:cbIn .18s var(--e) backwards}
 html:not(.noanim) .panel.quiet .chart .ln{animation-duration:.2s}
+html:not(.noanim) .chartbox.noin .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+html:not(.noanim) .chartbox.noin .ar,html:not(.noanim) .chartbox.noin .dot,html:not(.noanim) .donut.noin .dseg{animation:none}
+html:not(.noanim) .panel.quiet .chartbox.noin{animation:none}
 @media(prefers-reduced-motion:reduce){html[data-ui=v9] .chart .ln,html[data-ui=v9] .chart .ar,html[data-ui=v9] .chart .dot,html[data-ui=v9] .donut .dseg,html[data-ui=v9] .heat i.ha,html[data-ui=v9] .panel.quiet .chartbox{animation:none}}
 html[data-ui=v9] .avit,html[data-ui=v9] .avcrown{display:none}
 html[data-ui=v9] .avglow,html[data-ui=v9] .avhalo{display:none}
@@ -687,51 +690,98 @@ html[data-ui=v9] .hs-start .hs-row .btn{flex:1;min-width:128px;min-height:44px;f
 /* длинные списки: не рендерим карточки за пределами экрана */
 html[data-ui=v9] .ex:not(.sel):not(.dg){content-visibility:auto;contain-intrinsic-size:auto 132px}
 html[data-ui=v9] .jr-row{content-visibility:auto;contain-intrinsic-size:auto 58px}
-/* UI-GLASS: плавающая капсула вкладок */
-html[data-ui=v9][data-glass="1"] #app{padding-bottom:calc(env(safe-area-inset-bottom) + 174px)}
-html[data-ui=v9][data-glass="1"] #tabbar{bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;max-width:400px;height:62px;padding:0;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:999px;background:color-mix(in srgb,var(--su) 54%,transparent);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);box-shadow:0 12px 32px color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.55)),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06)}
-html[data-ui=v9][data-glass="1"] #tabbar button{height:100%;min-height:48px;padding:0 2px;z-index:2;font-size:10px;white-space:nowrap}
-html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{top:5px;height:52px;border-radius:999px;z-index:1;will-change:transform;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 16%,transparent) 0%,color-mix(in srgb,var(--ac) 11%,transparent) 46%,color-mix(in srgb,var(--ac) 14%,transparent) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 6px 9px -9px rgba(255,255,255,.12),inset 0 -8px 12px -10px rgba(0,0,0,.22),inset 0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent),0 4px 12px -6px color-mix(in srgb,var(--ac) 35%,transparent)}
-html[data-ui=v9][data-glass="1"] #tbar{bottom:calc(env(safe-area-inset-bottom) + 82px)}
-html[data-ui=v9][data-glass="1"] #tr{bottom:calc(env(safe-area-inset-bottom) + 87px)}
-html[data-ui=v9][data-glass="1"] body.ton #tr{bottom:calc(env(safe-area-inset-bottom) + 158px)}
-@media(max-width:340px){html[data-ui=v9][data-glass="1"] #tabbar button{font-size:9px;gap:2px}}
-/* UI-GLASS 2: жидкое стекло — ободок, аберрация, рефракция */
-html[data-ui=v9][data-glass="1"] #tabbar{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 100%),color-mix(in srgb,var(--su) 54%,transparent);border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);box-shadow:0 16px 38px -10px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 1px 10px rgba(130,200,255,.12),inset -1px -1px 10px rgba(255,190,140,.10)}
-html[data-ui=v9][data-glass="1"] #tabbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 62%,rgba(255,255,255,.22) 88%,rgba(255,255,255,.55) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.9}
-/* блик капсулы: статичный градиент, едет только transform — работа целиком на композиторе */
-html[data-ui=v9][data-glass="1"] #tabbar{overflow:hidden}
-html[data-ui=v9][data-glass="1"] #tabbar::after{content:"";position:absolute;top:0;bottom:0;left:-20%;right:-20%;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.06) 12%,rgba(255,255,255,0) 30%),linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 70%);animation:lgDrift 9s ease-in-out infinite alternate}
-@keyframes lgDrift{from{transform:translate3d(-14%,0,0)}to{transform:translate3d(14%,0,0)}}
-html[data-ui=v9][data-glass="1"].noanim #tabbar::after{animation:none}
-@media(prefers-reduced-motion:reduce){html[data-ui=v9][data-glass="1"] #tabbar::after{animation:none}}
-html[data-ui=v9][data-glass="1"][data-glasstier="2"] #tabbar{-webkit-backdrop-filter:url(#lgref) blur(1px) saturate(170%);backdrop-filter:url(#lgref) blur(1px) saturate(170%)}
-html[data-ui=v9][data-glass="1"] .sheet{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 60%),color-mix(in srgb,var(--su) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 -18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html[data-ui=v9][data-glass="1"][data-glasstier="2"] .sheet{-webkit-backdrop-filter:url(#lgref) blur(4px);backdrop-filter:url(#lgref) blur(4px)}
-html[data-ui=v9][data-glass="1"] .toast{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 55%),color-mix(in srgb,var(--s2) 80%,transparent);border-color:color-mix(in srgb,var(--tx) 14%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html[data-ui=v9][data-glass="1"] .card{background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 34%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -18px rgba(0,0,0,.45)}
-/* UI-8: линзовая рефракция liquid glass (адаптация xenitV1/liquid-glass-skill, MIT) */
-html[data-ui=v9][data-glass="1"] #tabbar.is-refract{background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 56%,rgba(255,255,255,.04) 100%),color-mix(in srgb,var(--su) 54%,transparent);border-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 18px 42px -12px rgba(0,0,0,.52),0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(255,255,255,.10),inset 1px 1px 14px rgba(130,200,255,.18),inset -1px -1px 14px rgba(255,190,140,.15)}
-html[data-ui=v9][data-glass="1"] #tabbar.is-refract::after{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 18%,rgba(255,255,255,0) 44%),linear-gradient(105deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 74%)}
-/* на светлом стекле белый блик читается серым пятном — гасим его сильнее */
-html[data-ui=v9][data-glass="1"][data-th=pp] #tabbar::after,html[data-ui=v9][data-glass="1"][data-th=sky] #tabbar::after{background:linear-gradient(180deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,0) 40%),linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 70%)}
-/* на светлом стекле акцентная заливка и белый блик дают грязное пятно — приглушаем */
-html[data-ui=v9][data-glass="1"][data-th=pp] #tabbar .mo-ind,html[data-ui=v9][data-glass="1"][data-th=sky] #tabbar .mo-ind{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,transparent) 0%,color-mix(in srgb,var(--ac) 9%,transparent) 46%,color-mix(in srgb,var(--ac) 11%,transparent) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 6px 9px -9px rgba(255,255,255,.08),inset 0 0 0 1px color-mix(in srgb,var(--ac) 38%,transparent),0 4px 12px -6px color-mix(in srgb,var(--ac) 30%,transparent)}
-/* на светлом 54 % читается пустым стеклом — там плотность нужна выше */
-html[data-ui=v9][data-glass="1"][data-th=pp] #tabbar,html[data-ui=v9][data-glass="1"][data-th=sky] #tabbar{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 100%),color-mix(in srgb,var(--su) 68%,transparent)}
-html[data-ui=v9][data-glass="1"][data-th=pp] #tabbar.is-refract,html[data-ui=v9][data-glass="1"][data-th=sky] #tabbar.is-refract{background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 56%,rgba(255,255,255,.04) 100%),color-mix(in srgb,var(--su) 70%,transparent)}
-html[data-ui=v9][data-glass="1"] .sheet.is-refract{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 64%),color-mix(in srgb,var(--su) 62%,transparent);border-top-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 -18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.65),inset 1px 1px 14px rgba(130,200,255,.14),inset -1px -1px 14px rgba(255,190,140,.11)}
-html[data-ui=v9][data-glass="1"] .toast.is-refract{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 58%),color-mix(in srgb,var(--s2) 66%,transparent);border-color:color-mix(in srgb,var(--tx) 18%,transparent);box-shadow:0 16px 38px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.62),inset 1px 1px 12px rgba(130,200,255,.15),inset -1px -1px 12px rgba(255,190,140,.12)}
-html[data-ui=v9][data-glass="1"] .toast.is-refract::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.14) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.2) 88%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.8}
-@media(prefers-reduced-transparency:reduce){html[data-ui=v9][data-glass="1"] #tabbar{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none}html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{background:color-mix(in srgb,var(--ac) 22%,var(--su));box-shadow:none}html[data-ui=v9][data-glass="1"] .sheet{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none}html[data-ui=v9][data-glass="1"] .toast{background:var(--s2);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-contrast:more){html[data-ui=v9][data-glass="1"] #tabbar{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--tx)}html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{background:color-mix(in srgb,var(--ac) 22%,var(--su));box-shadow:none}html[data-ui=v9][data-glass="1"] .sheet{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none}html[data-ui=v9][data-glass="1"] .toast{background:var(--s2);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html[data-ui=v9][data-glass="1"] #tabbar{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none}html[data-ui=v9][data-glass="1"] #tabbar .mo-ind{background:color-mix(in srgb,var(--ac) 22%,var(--su));box-shadow:none}html[data-ui=v9][data-glass="1"] .sheet{background:var(--su);-webkit-backdrop-filter:none;backdrop-filter:none}html[data-ui=v9][data-glass="1"] .toast{background:var(--s2);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Тренер: журнал записей (день/месяц/список, форма) */
+html[data-ui=v9] .jrd-w{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+html[data-ui=v9] .jdd{display:flex;gap:5px;flex:1;overflow-x:auto;padding:2px 0}
+html[data-ui=v9] .jd{flex:none;min-width:44px;min-height:52px;border-radius:12px;background:var(--s2);border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--t2);font-size:11px;font-weight:600}
+html[data-ui=v9] .jd b{font-family:var(--fm);font-size:15px;color:var(--tx)}
+html[data-ui=v9] .jd.we{color:var(--bad)}
+html[data-ui=v9] .jd.td{border-color:var(--ac)}
+html[data-ui=v9] .jd.on{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+html[data-ui=v9] .jd.on b{color:var(--ai)}
+html[data-ui=v9] .jr-cal{flex:none;width:44px;height:44px;border-radius:12px;background:var(--s2);border:1px solid var(--ln);display:inline-flex;align-items:center;justify-content:center}
+html[data-ui=v9] .jr-dh{font-size:13px;font-weight:700;color:var(--t2);margin:2px 2px 8px}
+html[data-ui=v9] .jr-empty-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+html[data-ui=v9] .jrs-scroll{max-height:440px;overflow-y:auto;border:1px solid var(--ln);border-radius:14px;background:var(--su);padding:0 6px 8px 0;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+html[data-ui=v9] .jrs{position:relative;padding-left:46px}
+html[data-ui=v9] .jrs-row{height:44px;border-top:1px solid color-mix(in srgb,var(--ln) 70%,transparent);position:relative;cursor:pointer}
+html[data-ui=v9] .jrs-row:nth-child(2n){border-top-style:dashed}
+html[data-ui=v9] .jrh{position:absolute;left:-44px;top:14px;font-family:var(--fm);font-size:10px;color:var(--t3);width:38px;text-align:right}
+html[data-ui=v9] .jbw{position:absolute;left:46px;right:6px;display:flex;gap:3px}
+html[data-ui=v9] .jb{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:1px;border:1px solid var(--ln);border-left-width:3px;border-radius:9px;padding:3px 6px;overflow:hidden;min-width:0;color:var(--tx);font-size:11.5px;line-height:1.2;box-shadow:none}
+html[data-ui=v9] .jb:active{transform:scale(.99)}
+html[data-ui=v9] .jb.cmp{flex-direction:row;align-items:center;gap:5px;padding:0 6px;min-height:0;overflow:hidden}
+html[data-ui=v9] .jb.cmp .jb-t{font-size:10.5px}
+html[data-ui=v9] .jb.cmp .jb-n{font-weight:700;flex:1;min-width:0}
+html[data-ui=v9] .jb-t{font-family:var(--fm);font-size:10.5px;font-weight:700;white-space:nowrap}
+html[data-ui=v9] .jb-n{font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .jb-s{font-size:11px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .jb-b{position:absolute;right:4px;top:3px;display:inline-flex;gap:3px;align-items:center}
+html[data-ui=v9] .jb.cmp .jb-b{position:static;margin-left:auto}
+html[data-ui=v9] .jb-ok .ic{width:13px;height:13px;color:var(--ok)}
+html[data-ui=v9] .jb-ms .ic{width:12px;height:12px;color:var(--bad)}
+html[data-ui=v9] .jb-ser .ic{width:12px;height:12px;color:var(--t2)}
+html[data-ui=v9] .jb.dim{opacity:.55}
+html[data-ui=v9] .jb-now{position:absolute;left:40px;right:4px;height:0;border-top:2px solid var(--bad);z-index:2;pointer-events:none}
+html[data-ui=v9] .jb-now span{position:absolute;left:-40px;top:-8px;font-family:var(--fm);font-size:10px;font-weight:700;color:var(--bad);background:var(--su);padding:0 2px}
+html[data-ui=v9] .jr-notime{margin-top:2px}
+html[data-ui=v9] .jrm-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}
+html[data-ui=v9] .jrm-hd b{font-size:14px;font-weight:700}
+html[data-ui=v9] .jrm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+html[data-ui=v9] .jrm-w{text-align:center;font-size:10.5px;color:var(--t3);font-weight:700;padding-bottom:2px}
+html[data-ui=v9] .jrm-d{position:relative;min-height:44px;border-radius:10px;background:var(--s2);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;color:var(--tx);font-family:var(--fm);font-size:13px}
+html[data-ui=v9] .jrm-d i{position:absolute;right:3px;top:3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--ac);color:var(--ai);font-style:normal;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-family:var(--fm)}
+html[data-ui=v9] .jrm-d.td{border-color:var(--ac)}
+html[data-ui=v9] .jrm-d.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+html[data-ui=v9] .jrl-h{font-size:12px;font-weight:700;color:var(--t3);margin:7px 2px 2px}
+html[data-ui=v9] .jr-wname{font-weight:700;font-size:13.5px}
+html[data-ui=v9] .jr-svc{display:block;font-size:12px;color:var(--t2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .jr-fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 150px);width:52px;height:52px;border-radius:50%;background:var(--ac);color:var(--ai);border:1px solid var(--ac);display:inline-flex;align-items:center;justify-content:center;z-index:44;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--ac) 55%,transparent)}
+html[data-ui=v9] .jr-fab .ic{width:22px;height:22px}
+html[data-ui=v9] .jr-hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+html[data-ui=v9] .jr-hd h2{margin:0;flex:1;min-width:0}
+html[data-ui=v9] .jr-x{flex:none;width:44px;height:44px;border-radius:12px;background:var(--s2);border:1px solid var(--ln);display:inline-flex;align-items:center;justify-content:center}
+html[data-ui=v9] .jrerr{color:var(--bad);font-size:12.5px;font-weight:600;margin:0 0 8px;line-height:1.35}
+html[data-ui=v9] .jrf-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:6px 10px;margin-bottom:6px;color:var(--tx);font-size:13.5px;font-weight:500}
+html[data-ui=v9] .jrf-row.static{background:var(--bg2)}
+html[data-ui=v9] .jrf-lbl{font-size:12px;color:var(--t2);flex:none}
+html[data-ui=v9] .jrf-val{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:13.5px}
+html[data-ui=v9] .jrf-in{flex:1;min-width:0;background:transparent;border:none;color:var(--tx);font-size:13.5px;text-align:right;padding:0}
+html[data-ui=v9] .jrf-lbl2{font-size:12px;color:var(--t2);margin:4px 2px 6px}
+html[data-ui=v9] .jrdur{flex-wrap:wrap}
+html[data-ui=v9] .jrcalc{font-size:12.5px;color:var(--t2);font-weight:600;margin:2px 2px 8px}
+html[data-ui=v9] .jrf-prev{font-size:12px;color:var(--t2);line-height:1.4;margin:2px 2px 9px}
+html[data-ui=v9] .jrcol{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+html[data-ui=v9] .jsv{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--s2);padding:0}
+html[data-ui=v9] .jsv.on{box-shadow:0 0 0 2px var(--su),0 0 0 4px var(--ac)}
+html[data-ui=v9] .jrf-vis{color:var(--t3);margin:-2px 2px 8px}
+html[data-ui=v9] .jrf-foot{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--su);border-top:1px solid var(--ln)}
+html[data-ui=v9] .jrf-foot .btn{flex:1}
+html[data-ui=v9] .jrpick{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:300px;overflow-y:auto}
+html[data-ui=v9] .jrp-opt{display:flex;flex-direction:column;align-items:flex-start;min-height:48px;text-align:left;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;color:var(--tx)}
+html[data-ui=v9] .jrp-opt.on{border-color:var(--ac)}
+html[data-ui=v9] .jrp-n{font-weight:700;font-size:13.5px}
+html[data-ui=v9] .jwh-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:220px;margin:2px 0 6px}
+html[data-ui=v9] .jwh-line{position:absolute;left:10px;right:10px;top:50%;height:44px;margin-top:-22px;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac);border-radius:8px;pointer-events:none;background:color-mix(in srgb,var(--ac) 8%,transparent)}
+html[data-ui=v9] .jwh{height:220px;width:74px;overflow-y:auto;scroll-snap-type:y mandatory;padding:88px 0;-webkit-overflow-scrolling:touch;scroll-behavior:auto;overscroll-behavior:contain}
+html[data-ui=v9] .jwi{display:flex;align-items:center;justify-content:center;width:100%;height:44px;flex:none;scroll-snap-align:center;background:transparent;border:0;color:var(--t3);font-family:var(--fm);font-size:18px;font-weight:600}
+html[data-ui=v9] .jwi.on{color:var(--tx);font-size:22px;font-weight:800}
+html[data-ui=v9] .jwh-c{font-family:var(--fm);font-size:22px;font-weight:800;color:var(--t2)}
+html[data-ui=v9] .jrrep-k{display:flex;width:100%;min-height:44px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--ln);color:var(--t2);font-size:13.5px;font-weight:600;padding:8px 2px}
+html[data-ui=v9] .jrrep-k.on{color:var(--ac);font-weight:800}
+html[data-ui=v9] .jrrep-n{display:flex;align-items:center;gap:10px;margin:8px 2px}
+html[data-ui=v9] .jrrep-n b{min-width:22px;text-align:center;font-family:var(--fm);font-size:15px}
+html[data-ui=v9] .jrprev{font-size:12px;color:var(--t2);line-height:1.4;margin:10px 2px 4px}
+html[data-ui=v9] .jrc-top{display:flex;flex-direction:column;gap:3px;border:1px solid var(--ln);border-left-width:3px;border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:12.5px}
+html[data-ui=v9] .jrc-top b{font-family:var(--fm);font-size:14px}
+html[data-ui=v9] .jrc-cl{font-weight:700;font-size:14px}
+html[data-ui=v9] .jrc-del{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
+
 </style>
 <body>
-<svg id="lgdefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:0;top:0;width:0;height:0;overflow:hidden"><filter id="lgref" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="1.6" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
 <div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
-<div id="tbar"></div><nav id="tabbar" data-refract="1" data-refract-bezel="16" data-refract-blur="1"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
+<div id="tbar"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
 <script>
 "use strict";
 /* ЖЕЛЕЗНЫЙ ДНЕВНИК v8 — цельный файл.
@@ -914,251 +964,8 @@ function accInit(){try{LUID=accId();LNS=LUID?'u'+LUID+'_':''}catch(e){LUID='';LN
 accInit();
 function tgi(){accInit();if(!TG)return;try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}}
 function tgc(){if(!TG)return;try{const b=cv('--bg');TG.setHeaderColor&&TG.setHeaderColor(b);TG.setBackgroundColor&&TG.setBackgroundColor(b)}catch(e){}}
-function lgChr(){try{
- var ua=String(navigator.userAgent||'');
- var b=navigator.userAgentData&&navigator.userAgentData.brands;
- if(b&&b.some&&b.some(function(x){return /Chromium/.test(String(x.brand||''))}))return true;
- if(/Chrome\/\d+/.test(ua)&&!/Firefox|FxiOS|EdgiOS|CriOS|OPR|SamsungBrowser/i.test(ua))return true;
- return /Chromium|Edg\/|OPR\/|SamsungBrowser/i.test(ua);
-}catch(e){return false}}
-function lgTier(){try{
- if(!window.CSS||!CSS.supports||!CSS.supports('backdrop-filter','url(#lgref) blur(2px)'))return 1;
- if(!lgChr())return 1;
- return 2;
-}catch(e){return 1}}
-try{document.documentElement.setAttribute('data-glasstier',String(lgTier()))}catch(e){}
 
-/* UI-8: liquid-glass lens refraction.
-   Adapted from xenitV1/liquid-glass-skill (MIT): SDF rounded-rect map,
-   feImage + feDisplacementMap as a backdrop-filter. */
-var LGRefract=(function(){
- var NS='http://www.w3.org/2000/svg',PFX='lg-rf-',seq=0,defs=null,ro=null,mo=null,moh=null,deb=0,started=false;
- var TIER_KEY='gx6_glass_slow';
- var states=[],seenMap=typeof WeakMap==='function'?new WeakMap():null;
- var mapCache={},lastSig='',guardDone=false;
- function num(v,d){v=parseFloat(v);return isFinite(v)?v:d}
- function jsdom(){return /jsdom/i.test(String(navigator.userAgent||''))}
- function supported(){try{
-  if(jsdom())return false;
-  var h=document.documentElement;if(!h)return false;
-  if(h.getAttribute('data-glasstier')!=='2'||h.getAttribute('data-glass')!=='1')return false;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches)return false;
-  if(!lgChr())return false;
-  if(!window.CSS||!CSS.supports||!CSS.supports('backdrop-filter','url(#lgref)'))return false;
-  var c=document.createElement('canvas');
-  if(!c||typeof c.getContext!=='function'||typeof c.toDataURL!=='function')return false;
-  return true;
- }catch(e){return false}}
- function ensureDefs(){
-  if(defs&&defs.parentNode)return defs;
-  defs=document.getElementById('lgdefs');
-  if(!defs){defs=document.createElementNS(NS,'svg');defs.setAttribute('id','lgdefs');defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');defs.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:hidden';document.body.appendChild(defs)}
-  return defs}
- function field(x,y,hw,hh,r){
-  var ax=x<0?-x:x,ay=y<0?-y:y,qx=ax-(hw-r),qy=ay-(hh-r),sx=x<0?-1:1,sy=y<0?-1:1,d,nx,ny;
-  if(qx>0&&qy>0){var len=Math.sqrt(qx*qx+qy*qy)||1;d=len-r;nx=(qx/len)*sx;ny=(qy/len)*sy}
-  else if(qx>qy){d=qx-r;nx=sx;ny=0}
-  else{d=qy-r;nx=0;ny=sy}
-  return {d:d,nx:nx,ny:ny}}
- /* Размытие карты: раньше это делал feGaussianBlur на каждый кадр, теперь —
-   один раз на canvas при сборке карты. Края зажимаем (edge clamp), альфу не трогаем. */
- function blurRG(d,mw,mh,r){
-  if(!(r>0))return;
-  var n=2*r+1,tmp=new Float32Array(mw*mh*2),row=new Float32Array(mw*2),x=0,y=0,i=0,ix=0,ox=0,s0=0,s1=0;
-  for(y=0;y<mh;y++)for(x=0;x<mw;x++){i=(y*mw+x)*2;tmp[i]=d[(y*mw+x)*4];tmp[i+1]=d[(y*mw+x)*4+1]}
-  for(y=0;y<mh;y++){
-   for(x=0;x<mw;x++){i=(y*mw+x)*2;row[x*2]=tmp[i];row[x*2+1]=tmp[i+1]}
-   s0=0;s1=0;
-   for(x=-r;x<=r;x++){ix=x<0?0:(x>=mw?mw-1:x);s0+=row[ix*2];s1+=row[ix*2+1]}
-   for(x=0;x<mw;x++){
-    tmp[(y*mw+x)*2]=s0/n;tmp[(y*mw+x)*2+1]=s1/n;
-    ix=x+r+1;if(ix>=mw)ix=mw-1;ox=x-r;if(ox<0)ox=0;
-    s0+=row[ix*2]-row[ox*2];s1+=row[ix*2+1]-row[ox*2+1]}
-  }
-  for(x=0;x<mw;x++){
-   s0=0;s1=0;
-   for(y=-r;y<=r;y++){ix=y<0?0:(y>=mh?mh-1:y);s0+=tmp[(ix*mw+x)*2];s1+=tmp[(ix*mw+x)*2+1]}
-   for(y=0;y<mh;y++){
-    d[(y*mw+x)*4]=Math.round(s0/n);d[(y*mw+x)*4+1]=Math.round(s1/n);
-    ix=y+r+1;if(ix>=mh)ix=mh-1;ox=y-r;if(ox<0)ox=0;
-    s0+=tmp[(ix*mw+x)*2]-tmp[(ox*mw+x)*2];s1+=tmp[(ix*mw+x)*2+1]-tmp[(ox*mw+x)*2+1]}
-  }
- }
- function buildMap(w,h,radius,bezel){
-  try{
-   var c=document.createElement('canvas');if(!c||typeof c.getContext!=='function')return null;
-   var ctx=c.getContext('2d');if(!ctx||typeof ctx.createImageData!=='function'||typeof ctx.putImageData!=='function')return null;
-   var k=Math.min(1,300/w),mw=Math.max(24,Math.round(w*k)),mh=Math.max(8,Math.round(h*k));
-   c.width=mw;c.height=mh;
-   var img=ctx.createImageData(mw,mh),data=img.data,hw=mw/2,hh=mh/2;
-   var rr=Math.max(0,Math.min(radius*k,Math.min(mw,mh)/2)),bz=Math.max(1,Math.min(bezel*k,Math.min(mw,mh)*0.32));
-   for(var py=0;py<mh;py++)for(var px=0;px<mw;px++){
-    var x=px+0.5-hw,y=py+0.5-hh,f=field(x,y,hw,hh,rr),inside=-f.d,vx=0,vy=0;
-    if(inside<bz&&inside>-1){var t=1-Math.max(0,inside)/bz,m=t*t*(3-2*t);m=Math.pow(m,1.6);vx=-f.nx*m;vy=-f.ny*m}
-    var i=(py*mw+px)*4;data[i]=Math.round(128+Math.max(-1,Math.min(1,vx))*127);data[i+1]=Math.round(128+Math.max(-1,Math.min(1,vy))*127);data[i+2]=128;data[i+3]=255}
-   var sd=Math.max(0.8,bez*0.22)*k,br=Math.max(1,Math.round(sd));
-   blurRG(data,mw,mh,br);blurRG(data,mw,mh,br);
-   ctx.putImageData(img,0,0);return c.toDataURL('image/png');
-  }catch(e){return null}}
- function node(f,tag,at){var n=document.createElementNS(NS,tag);for(var k in at)if(Object.prototype.hasOwnProperty.call(at,k))n.setAttribute(k,String(at[k]));f.appendChild(n);return n}
- function remove(el){
-  var st=seenMap?seenMap.get(el):null;
-  if(!st)return;
-  var f=document.getElementById(st.id);if(f&&f.parentNode)f.parentNode.removeChild(f);
-  try{el.style.removeProperty('backdrop-filter');el.style.removeProperty('-webkit-backdrop-filter')}catch(e){}
-  try{el.classList.remove('is-refract')}catch(e){}
-  if(seenMap)seenMap.delete(el);
-  var ix=states.indexOf(st);if(ix>=0)states.splice(ix,1);
-  if(ro){try{ro.unobserve(el)}catch(e){}}
- }
- function apply(el){
-  try{
-   if(!supported()){remove(el);return}
-   var r=el.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);
-   if(w<12||h<12)return;
-   var cs=getComputedStyle(el),rad=parseFloat(cs.borderTopLeftRadius)||0;rad=Math.min(rad,w/2,h/2);
-   var bez=num(el.getAttribute('data-refract-bezel'),Math.max(9,Math.min(20,rad*0.6)));
-   bez=Math.min(bez,Math.min(w,h)*0.32);
-   var strength=Math.max(0,Math.min(2,num(el.getAttribute('data-refract'),1)));
-   var blur=Math.max(0.4,Math.min(2,num(el.getAttribute('data-refract-blur'),1)));
-   var scale=Math.min(24,Math.round(bez*1.15*strength));
-   var key=[w,h,Math.round(rad),Math.round(bez),scale,blur].join('|');
-   var old=seenMap?seenMap.get(el):null;
-   if(old&&old.key===key)return;
-   if(old)remove(el);
-   var mkey=[w,h,Math.round(rad),Math.round(bez)].join('|'),map=mapCache[mkey];
-   if(!map){map=buildMap(w,h,rad,bez);if(!map)return;
-    if(Object.keys(mapCache).length>24)mapCache={};
-    mapCache[mkey]=map}
-   var id=PFX+(++seq),flt=document.createElementNS(NS,'filter');
-   flt.setAttribute('id',id);flt.setAttribute('x','0');flt.setAttribute('y','0');flt.setAttribute('width',String(w));flt.setAttribute('height',String(h));flt.setAttribute('filterUnits','userSpaceOnUse');flt.setAttribute('color-interpolation-filters','sRGB');
-   node(flt,'feImage',{href:map,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'map'});
-   node(flt,'feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:scale,xChannelSelector:'R',yChannelSelector:'G'});
-   ensureDefs().appendChild(flt);
-   var val='url(#'+id+') blur('+blur+'px) saturate(170%)';
-   el.style.setProperty('backdrop-filter',val);el.style.setProperty('-webkit-backdrop-filter',val);
-   el.classList.add('is-refract');
-   var st={el:el,id:id,key:key};states.push(st);if(seenMap)seenMap.set(el,st);
-   if(ro){try{ro.observe(el)}catch(e){}}
-  }catch(e){}
- }
- function clean(){
-  try{
-   if(!defs)return;var used={},i;for(i=0;i<states.length;i++)used[states[i].id]=1;
-   var fs=defs.querySelectorAll('filter');for(i=0;i<fs.length;i++){var id=fs[i].getAttribute('id')||'';if(id.indexOf(PFX)===0&&!used[id]&&fs[i].parentNode)fs[i].parentNode.removeChild(fs[i])}
-  }catch(e){}
- }
- function removeAll(){for(var i=states.length-1;i>=0;i--)remove(states[i].el);clean()}
- function refreshNow(){
-  try{
-   if(!supported()){removeAll();lastSig='';return}
-   var els=document.querySelectorAll('#tabbar,.sheet,.toast,[data-refract]'),list=[],sig=[],i,rr;
-   for(i=0;i<els.length;i++)if(list.indexOf(els[i])<0)list.push(els[i]);
-   for(i=0;i<list.length;i++){
-    if(seenMap&&!seenMap.get(list[i])){sig=null;break}
-    rr=list[i].getBoundingClientRect();sig.push(Math.round(rr.width)+'x'+Math.round(rr.height))}
-   if(sig){var sg=sig.join(',');if(sg===lastSig&&states.length===list.length)return;lastSig=sg}
-   for(i=0;i<list.length;i++)apply(list[i]);
-   for(i=states.length-1;i>=0;i--){var st=states[i];if(!st.el.parentNode||list.indexOf(st.el)<0)remove(st.el)}
-   clean();
-   if(!guardDone){guardDone=true;guard()}
-  }catch(e){}
- }
- /* Пересчёт геометрии — не чаще раза в кадр: MutationObserver и ResizeObserver
-   приходят пачками, а getBoundingClientRect по всем целям в пачке дорог. */
- var pendRaf=0;
- function refresh(){
-  if(pendRaf)return;
-  pendRaf=1;
-  function run(){pendRaf=0;refreshNow()}
-  try{
-   if(window.requestAnimationFrame)window.requestAnimationFrame(run);
-   else setTimeout(run,16)
-  }catch(e){pendRaf=0;refreshNow()}
- }
- function debounce(){if(deb)return;deb=setTimeout(function(){deb=0;refresh()},140)}
- /* Наблюдаем только контейнеры, где реально живут цели: весь body с subtree
-   дёргал пересборку на каждый рендер списков. */
- function watch(){
-  try{
-   if(typeof MutationObserver!=='function')return;
-   if(mo)mo.disconnect();mo=new MutationObserver(debounce);
-   var sel=['#tabbar','#view','#sr','#tr','#tbar'],i=0,el=null;
-   for(i=0;i<sel.length;i++){el=document.querySelector(sel[i]);if(el)mo.observe(el,{childList:true,subtree:true})}
-  }catch(e){}
- }
- /* Предохранитель от просадки. Раньше мерили первые 2.4 с после старта — ровно
-   тот момент, когда кадры медленные всегда (разбор HTML, шрифты, первый рендер),
-   поэтому почти каждое устройство навсегда уезжало в tier 1 («матовая плашка»).
-   Теперь: замер через 2.5 с после load, только пока документ видим, окно 1.2 с,
-   не меньше 20 кадров, и понижение только если медиана > 25 мс И минимум 70 %
-   кадров медленнее 20 мс. Запись {v,ts,w} живёт 24 ч и привязана к ширине окна. */
- function guard(){
-  try{
-   if(!window.requestAnimationFrame)return;
-   var fired=false;
-   function run(){
-    if(fired)return;fired=true;
-    try{if(document.visibilityState&&document.visibilityState!=='visible')return}catch(e){}
-    var tStart=0,t0=0,n=0,frames=[];
-    function judge(){
-     if(frames.length<20)return;
-     var a=frames.slice().sort(function(x,y){return x-y}),med=a[Math.floor(a.length/2)],slow=0,i=0;
-     for(i=0;i<a.length;i++)if(a[i]>20)slow++;
-     if(!(med>25&&slow/a.length>=0.7))return;
-     try{ls(TIER_KEY,JSON.stringify({v:1,ts:Date.now(),w:(window.innerWidth||0)}))}catch(e){}
-     try{document.documentElement.setAttribute('data-glasstier','1')}catch(e){}
-     removeAll()
-    }
-    function tick(ts){
-     if(!tStart){tStart=ts;t0=ts}
-     var d=ts-t0;t0=ts;n++;
-     if(n>4&&d>0&&d<400)frames.push(d);
-     if(ts-tStart<1200){window.requestAnimationFrame(tick);return}
-     judge()
-    }
-    window.requestAnimationFrame(tick)
-   }
-   if(document.readyState==='complete')setTimeout(run,2500);
-   else window.addEventListener('load',function(){setTimeout(run,2500)})
-  }catch(e){}
- }
- function start(){
-  if(started)return;started=true;
-  try{
-   var raw=lg(TIER_KEY),rec=null,fresh=false;
-   if(raw&&raw.charAt(0)==='{'){try{rec=JSON.parse(raw)}catch(e){rec=null}}
-   if(rec&&rec.v===1&&typeof rec.ts==='number'&&(Date.now()-rec.ts)<86400000){
-    if(!rec.w||Math.abs((window.innerWidth||0)-rec.w)<2)fresh=true
-   }
-   if(fresh){if(document.documentElement.getAttribute('data-glasstier')!=='1')document.documentElement.setAttribute('data-glasstier','1')}
-   else if(raw)lr(TIER_KEY)
-  }catch(e){}
-  watch();
-  /* смена темы меняет геометрию и цвета целей — прошлый вердикт «медленно» к ней
-     уже не относится, поэтому запись сбрасываем (текущий тир не трогаем) */
-  var lastTh=null;
-  function onAttr(){
-   try{
-    var th=document.documentElement.getAttribute('data-th')||'';
-    if(lastTh===null)lastTh=th;
-    else if(th!==lastTh){lastTh=th;lr(TIER_KEY)}
-   }catch(e){}
-   debounce()
-  }
-  try{if(typeof MutationObserver==='function'&&document.documentElement){moh=new MutationObserver(onAttr);moh.observe(document.documentElement,{attributes:true,attributeFilter:['data-glass','data-th','data-glasstier']})}}catch(e){}
-  try{if(typeof ResizeObserver==='function'){ro=new ResizeObserver(function(es){for(var i=0;i<es.length;i++)apply(es[i].target)})}}catch(e){}
-  try{window.addEventListener('resize',debounce);window.addEventListener('orientationchange',debounce)}catch(e){}
-  try{var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)');if(mq&&mq.addEventListener)mq.addEventListener('change',debounce)}catch(e){}
-  refresh();setTimeout(refresh,180);setTimeout(refresh,900);
-  setTimeout(watch,900);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
- setTimeout(function(){try{start()}catch(e){}},60);
- return {refresh:refresh,supported:supported,removeAll:removeAll};
-})();
-try{window.LGRefract=LGRefract}catch(e){}
-function bb(on){try{const b=TG&&TG.BackButton;if(!b)return;on?b.show():b.hide();TG[on?'onEvent':'offEvent']('backButtonClicked',closeSheet)}catch(e){}}
+function bb(on){try{const b=TG&&TG.BackButton;if(!b)return;on?b.show():b.hide();TG[on?'onEvent':'offEvent']('backButtonClicked',function(){closeSheet(1)})}catch(e){}}
 function vib(k){if(!S.cfg.vib)return;try{const H=TG&&TG.HapticFeedback;if(H){if(k==='ok')H.notificationOccurred('success');else if(k==='warn')H.notificationOccurred('warning');else if(k==='sel')H.selectionChanged();else H.impactOccurred(k||'light')}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(k==='ok'?[25,40,25]:k==='end'?[140,90,140]:12)}catch(e){}}
 function raw(m,a,ms){return new Promise((res,rej)=>{if(!CS)return rej(new Error('no-cloud'));let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},ms||12000);try{CS[m](...a,(e,v)=>{if(done)return;done=true;clearTimeout(t);e?rej(new Error(String(e))):res(v)})}catch(e){if(!done){done=true;clearTimeout(t);rej(e)}}})}
 async function cc(m,a,ms,tr){tr=tr||3;let last;for(let i=0;i<tr;i++){try{return await raw(m,a,ms)}catch(e){last=e;if(i<tr-1)await wait(/FLOOD|many|limit|retry/i.test(String(e.message||e))?1600*(i+1):650*(i+1))}}throw last}
@@ -1171,7 +978,7 @@ const K=(g,i)=>NS+'_'+g+'_'+i;
 function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.codePointAt(0),n=p<128?1:p<2048?2:p<65536?3:4;if(c&&(c.length+ch.length>1800||b+n>3500)){out.push(c);c='';b=0}c+=ch;b+=n}out.push(c||' ');return out}
 
 /* ---- СОСТОЯНИЕ ---- */
-let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,glass:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
+let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',nm:''};
 let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null},trSeenInv:'',trStartCode:''};
 let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null,wiping=false,wipeBusy=false;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
@@ -1198,14 +1005,14 @@ function merge(dst,src){if(!src)return;
    else if(s==='days'){const a=dst.days[k],b=o[k];if(Array.isArray(a)&&Array.isArray(b)&&b.reduce((x,e)=>x+(e.s?e.s.length:0),0)>a.reduce((x,e)=>x+(e.s?e.s.length:0),0))dst.days[k]=b}}}
  if(Array.isArray(src.rh)&&src.rh.length>dst.rh.length)dst.rh=src.rh.slice(-RHC);
  if(src.cfg&&typeof src.cfg==='object'&&(src.cfg.sex==='m'||src.cfg.sex==='f'))dst.cfg.sex=src.cfg.sex;
- if(src.cfg&&typeof src.cfg==='object'&&!dst.cfg._lk){const c=src.cfg;dst.cfg.th=c.th||dst.cfg.th;dst.cfg.i=c.i||dst.cfg.i;dst.cfg.a=c.a||dst.cfg.a;dst.cfg.nx=c.nx||0;dst.cfg.nm=c.nm||dst.cfg.nm||'';if(c.glass===0||c.glass===1)dst.cfg.glass=c.glass;
+ if(src.cfg&&typeof src.cfg==='object'&&!dst.cfg._lk){const c=src.cfg;dst.cfg.th=c.th||dst.cfg.th;dst.cfg.i=c.i||dst.cfg.i;dst.cfg.a=c.a||dst.cfg.a;dst.cfg.nx=c.nx||0;dst.cfg.nm=c.nm||dst.cfg.nm||'';
   if(Array.isArray(c.tb)&&c.tb.length)dst.cfg.tb=[...new Set([...c.tb,420])].sort((a,b)=>a-b);dst.cfg._lk=1}}
 const MIG=[];function migrate(o,from){let v=+from||0;for(const s of MIG)if(v<s.to){s.fn(o);v=s.to}o.v=8;return o}
 function normalize(){const map={d:'gr',n:'ne',m:'pp'};S.cfg.th=map[S.cfg.th]||S.cfg.th;if(!TH.some(t=>t.id===S.cfg.th))S.cfg.th='gr';
  if(!Array.isArray(S.cfg.tb)||!S.cfg.tb.length)S.cfg.tb=[30,60,90,120,180,300,420];
  S.cfg.tb=[...new Set(S.cfg.tb.map(Number).filter(x=>x>=5&&x<=3600))].sort((a,b)=>a-b);
  S.cfg.rest=+S.cfg.rest||90;S.cfg.ret=S.cfg.ret==null?'never':S.cfg.ret;S.cfg.sp=S.cfg.sp||'m';S.cfg.ls=S.cfg.ls||'g';S.cfg.lf=S.cfg.lf||'';S.cfg.nm=S.cfg.nm||'';S.cfg.sex=(S.cfg.sex==='m'||S.cfg.sex==='f')?S.cfg.sex:'';
- for(const k of['at','anim','vib'])S.cfg[k]=S.cfg[k]===0?0:1;S.cfg.glass = S.cfg.glass === 0 ? 0 : 1;delete S.cfg._lk;
+ for(const k of['at','anim','vib'])S.cfg[k]=S.cfg[k]===0?0:1;delete S.cfg._lk;
  const cn={};for(const e of S.lib){e.rest=+e.rest||0;cn[norm(e.n)]=e.n}
  for(const d in S.days){const seen={},out=[];for(const e of(S.days[d]||[])){if(!e||!e.n)continue;e.n=cn[norm(e.n)]||e.n;
    e.s=(e.s||[]).filter(Array.isArray).map(x=>[num(x[0]),Math.round(num(x[1]))]);const k=norm(e.n);
@@ -1351,7 +1158,7 @@ function acInk(e){const g=n=>{const v=(getComputedStyle(e).getPropertyValue(n)||
  const toward=L(bg)<.5?'#ffffff':'#000000';let ink=ac;
  for(let i=1;i<=9;i++){const c=mix(ac,toward,i/10);ink=c;if(cr(c,bg)>=4.5&&cr(c,su)>=4.5)break}
  e.style.setProperty('--ac-ink',ink)}
-function theme(save){AV_CACHE={};const e=document.documentElement;e.dataset.ui='v9';if(S.cfg.glass)e.setAttribute('data-glass','1');else e.removeAttribute('data-glass');e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
+function theme(save){AV_CACHE={};const e=document.documentElement;e.dataset.ui='v9';e.dataset.th=S.cfg.th;e.classList.toggle('noanim',!S.cfg.anim);
  e.style.setProperty('--ca',S.cfg.a||'#00ffff');e.style.setProperty('--ci',S.cfg.i||'#ff0000');e.style.setProperty('--cg',glow(S.cfg.a));acInk(e);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=cv('--bg');tgc();if(save)plan()}
 function cycle(){const ids=TH.map(t=>t.id);S.cfg.th=ids[(ids.indexOf(S.cfg.th)+1)%ids.length];theme(true);vib('sel');toast('ok','moon','Тема: '+TH.find(t=>t.id===S.cfg.th).n,1700);render(true)}
@@ -1368,13 +1175,21 @@ function confetti(){if(!S.cfg.anim)return;const r=$('#cf'),c=[cv('--ac'),cv('--a
  for(let i=0;i<40;i++){const p=document.createElement('i');p.style.left=(5+Math.random()*90)+'%';p.style.background=c[i%8];
   p.style.setProperty('--d',(1+Math.random()*1.1)+'s');p.style.setProperty('--dx',(Math.random()*200-100)+'px');p.style.setProperty('--rt',(Math.random()*900-450)+'deg');
   p.style.animationDelay=(Math.random()*.25)+'s';r.appendChild(p);setTimeout(()=>p.remove(),2600)}}
-function sheet(h){const r=$('#sr');r.className='on';r.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);vib('sel');try{segSync()}catch(e){}}
-function closeSheet(){const r=$('#sr');r.className='';r.innerHTML='';bb(false);if(U.avDirty){U.avDirty=0;render(true);}}
+function sheet(h){const r=$('#sr');r.className='on';r.innerHTML='<div class="scrim" data-act="close" data-soft="1"></div><div class="sheet"><div class="grab"></div>'+h+'</div>';bb(true);vib('sel');try{segSync()}catch(e){}}
+function closeSheet(soft){
+ if(soft&&U.jrf&&U.jrf.snap!==undefined&&document.getElementById('jr-save')){
+  try{jrDraft();if(jrSig(U.jrf)!==U.jrf.snap){
+   sheet('<h2>'+I('warn')+'Закрыть без сохранения?</h2><div class="desc">Введённые данные не сохранятся.</div><div class="acts"><button type="button" class="btn sec" data-act="jr-keep">Продолжить</button><button type="button" class="btn dgr" data-act="jr-discard">Закрыть без сохранения</button></div>');
+   return;} }catch(e){}
+ }
+ const r=$('#sr');r.className='';r.innerHTML='';bb(false);if(U.avDirty){U.avDirty=0;render(true);}}
 function ask(t,d,ok,fn,dgr){sheet('<h2>'+I(dgr?'warn':'info')+esc(t)+'</h2><div class="desc">'+d+'</div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn '+(dgr?'dgr':'')+'" id="ok">'+esc(ok)+'</button></div>');
  $('#ok').onclick=()=>{closeSheet();fn()}}
 
 /* ---- ОЧИСТКА АККАУНТА ---- */
 function wipeSrvPending(){try{return lg(NS+'_wipe_pending')==='1'}catch(e){return false}}
+var _wsAt=0;
+function wipeSrvKick(){try{if(!wipeSrvPending())return;var now=Date.now();if(now-_wsAt<30000)return;_wsAt=now;wipeSrvTry()}catch(e){}}
 function wipeSrvTry(){
  if(!wipeSrvPending())return Promise.resolve(true);
  return API.del('/api/account').then(function(){try{lr(NS+'_wipe_pending')}catch(e){}return true},function(){return false});
@@ -1402,21 +1217,34 @@ async function cloudWipe(){
  lastMetaTs=nm.ts;
  return nm.ts;
 }
+var _wipeBk=null;
+function wipeBkNote(r){
+ if(!r)return 'Готовлю копию…';
+ if(r.srv)return 'Копия готова: дневник и онлайн-данные (журнал, связи, веса, программы)'+(r.truncated?' — сервер обрезал слишком большие данные':'')+'.';
+ return 'Онлайн-журнал недоступен ('+(r.err||'нет связи')+') — копия будет только с этого устройства, без онлайн-журнала.';
+}
 function wipeAsk(){
- sheet('<h2>'+I('trash')+'Очистить аккаунт?</h2><div class="desc">Удалятся <b>все тренировки, веса, рекорды, архив и свои упражнения</b> — и на телефоне, и в облаке. Настройки, тема, имя и аватар останутся.<br>Онлайн-журнал, записи и связи с клиентами на сервере тоже удалятся.<br>Копия JSON содержит дневник (тренировки, веса, рекорды, упражнения); онлайн-журнал тренера и связи с клиентами в неё не входят.</div>'
-  +'<div class="acts"><button class="btn sec" data-act="wipexp">'+I('down')+'Экспортировать JSON</button><button class="btn sec" data-act="wipecopy">'+I('copy')+'Копировать</button></div>'
-  +'<div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn dgr" data-act="wipego">Продолжить</button></div>');
+ _wipeBk=null;
+ sheet('<h2>'+I('trash')+'Очистить аккаунт?</h2><div class="desc">Удалятся <b>все тренировки, веса, рекорды, архив и свои упражнения</b> — и на телефоне, и в облаке. Настройки, тема, имя и аватар останутся.<br>Онлайн-журнал тренера, записи и связи с подопечными на сервере тоже удалятся.<br>Копия JSON включает дневник и, при связи с сервером, онлайн-данные (журнал, связи, веса, программы). Без связи — только данные этого устройства, без онлайн-журнала.</div>'
+  +'<div class="tiny" id="w-note" style="margin-bottom:8px">Готовлю копию…</div>'
+  +'<div class="acts"><button type="button" class="btn sec" id="wexp" data-act="wipexp" disabled>'+I('down')+'Экспортировать JSON</button><button type="button" class="btn sec" id="wcopy" data-act="wipecopy" disabled>'+I('copy')+'Копировать</button></div>'
+  +'<div class="acts"><button type="button" class="btn sec" data-act="close">Отмена</button><button type="button" class="btn dgr" data-act="wipego">Продолжить</button></div>');
+ buildBackup().then(function(r){
+  _wipeBk=r;
+  var nt=document.getElementById('w-note');if(nt){nt.textContent=wipeBkNote(r);if(!r.srv)nt.style.color='var(--warn)'}
+  var b1=document.getElementById('wexp'),b2=document.getElementById('wcopy');if(b1)b1.disabled=false;if(b2)b2.disabled=false;
+ });
 }
 function wipeAsk2(){
- sheet('<h2>'+I('warn')+'Точно очистить?</h2><div class="desc"><b>Это необратимо.</b> Тренировки, веса, рекорды, архив и свои упражнения будут удалены навсегда — и на телефоне, и в облаке.</div>'
-  +'<div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn dgr" data-act="wipeok">Очистить навсегда</button></div>');
+ sheet('<h2>'+I('warn')+'Точно очистить?</h2><div class="desc"><b>Это необратимо.</b> Тренировки, веса, рекорды, архив, свои упражнения, онлайн-журнал тренера и связи с подопечными будут удалены навсегда — на телефоне, в облаке и на сервере. Настройки, имя и аватар останутся.</div>'
+  +'<div class="acts"><button type="button" class="btn sec" data-act="close">Отмена</button><button type="button" class="btn dgr" data-act="wipeok">Очистить навсегда</button></div>');
 }
 /* Резервная копия: локальный дневник + серверная часть (онлайн-журнал, связи), если онлайн */
 function buildBackup(){
  var local=JSON.stringify(pack());
  return API.get('/api/account/export').then(function(r){
   var d=(r&&r.data)?r.data:null;
-  if(!d)throw new Error('пустой ответ сервера');
+  if(!d)return {j:local,srv:false,err:'пустой ответ сервера'};
   var o=pack();o.server=d;
   if(r&&r.truncated)o.server_truncated=true;
   return {j:JSON.stringify(o),srv:true,truncated:!!(r&&r.truncated)};
@@ -1433,22 +1261,36 @@ function srvImpDone(msg,isErr){
  if(isErr)toast('err','warn','Онлайн-журнал не принят');
 }
 function wipeCopy(){
- const j=JSON.stringify(pack());
+ if(!_wipeBk){toast('warn','warn','Копия ещё готовится — подождите секунду');return Promise.resolve()}
+ const r=_wipeBk,j=r.j,suf=r.srv?'':' (без онлайн-журнала)';
  try{if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
-  return navigator.clipboard.writeText(j).then(function(){toast('ok','copy','Копия в буфере обмена')},function(){toast('warn','copy','Не вышло скопировать — нажми ещё раз')})}}catch(e){}
+  return navigator.clipboard.writeText(j).then(function(){toast('ok','copy','Копия в буфере обмена'+suf)},function(){toast('warn','copy','Не вышло скопировать — нажми ещё раз')})}}catch(e){}
  toast('warn','copy','Буфер обмена недоступен');
  return Promise.resolve();
 }
+function backupName(){return 'gym-backup-'+today()+'.json'}
+function saveBackupJson(txt,cb){
+ cb=cb||function(){};
+ var name=backupName(),obj=null;try{obj=JSON.parse(txt)}catch(e){}
+ var tg=window.Telegram&&window.Telegram.WebApp;
+ function anchor(){try{const b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+   setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800);cb('browser');return true}catch(e){return false}}
+ if(tg&&typeof tg.downloadFile==='function'){
+  var go=function(url,fn){try{tg.downloadFile({url:url,file_name:fn||name},function(ok){if(ok===false)cb('cancel');else cb('tg')})}catch(e){if(!anchor())cb('fail')}};
+  API.post('/api/backup',{name:name,data:obj}).then(function(r){
+   if(r&&r.url)go(r.url,r.file_name);else if(!anchor())cb('fail');
+  },function(){if(!anchor())cb('fail')});
+ }else{if(!anchor())cb('fail')}
+}
 function wipeExport(){
- buildBackup().then(function(r){
-  var j=r.j,suf=r.srv?(r.truncated?' (онлайн-часть обрезана сервером)':' (дневник и онлайн-журнал)'):' (только дневник — сервер недоступен)';
-  try{const b=new Blob([j],{type:'application/json'}),a=document.createElement('a');
-   a.href=URL.createObjectURL(b);a.download='gym-backup-'+today()+'.json';document.body.appendChild(a);a.click();
-   setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800);toast('ok','down','Копия скачана'+suf);return}
-  catch(e){}
-  try{if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(j).then(function(){toast('ok','copy','Скачивание недоступно — копия в буфере обмена'+suf)},function(){toast('warn','copy','Скачивание недоступно — нажми «Копировать»')});return}}catch(e){}
-  toast('warn','copy','Скачивание недоступно — нажми «Копировать»');
+ if(!_wipeBk){toast('warn','warn','Копия ещё готовится — подождите секунду');return}
+ var r=_wipeBk,suf=r.srv?'':' (без онлайн-журнала)';
+ saveBackupJson(r.j,function(res){
+  if(res==='cancel'){toast('warn','warn','Сохранение отменено — можно скопировать JSON');return}
+  if(res==='tg'){toast('ok','down','Файл сохраняется в «Загрузки». Если не появился — скопируйте JSON'+suf);return}
+  if(res==='browser'){toast('ok','down','Файл передан браузеру. Если не сохранился — скопируйте JSON'+suf);return}
+  toast('warn','warn','Сохранение недоступно — скопируйте JSON');
  });
 }
 async function wipeDo(){
@@ -1478,7 +1320,7 @@ async function wipeDo(){
   lastJ=JSON.stringify(pack());
   render(true);
   if(cloudErr){dirty=true;setCS('err');toast('warn','warn','Телефон очищен, облако не ответило ('+eh(cloudErr)+'). Повтори очистку, когда связь вернётся.',7000)}
-  else{setCS(CS?'ok':'off');U.last=Date.now();toast('ok','trash',srvOk?(CS?'Аккаунт очищен — телефон, облако и сервер':'Аккаунт очищен — телефон и сервер'):'Аккаунт очищен на телефоне; онлайн-журнал удалим при следующем входе')}
+  else{setCS(CS?'ok':'off');U.last=Date.now();toast('ok','trash',srvOk?(CS?'Аккаунт очищен — телефон, облако и сервер':'Аккаунт очищен — телефон и сервер'):'Аккаунт очищен на телефоне; онлайн-журнал удалим при следующем входе или загрузке')}
   vib('ok');
  }catch(e){lastE=String(e.message||e)}
  finally{wiping=false;wipeBusy=false}
@@ -2010,10 +1852,15 @@ function render(keep){const y=scrollY,v=$('#view');v.innerHTML='<div class="pane
  if(U.anch){const e=document.getElementById(U.anch);if(e)e.scrollIntoView({block:'nearest'});U.anch=null}
  try{checkLevels(false)}catch(e){}
  try{segSync()}catch(e){}
- try{chartAnim()}catch(e){}
+ var _asig=U.tab+'|'+(U.tab==='stats'?(S.cfg.sp+'|'+(U.ranges?U.ranges.sets:'')+'|'+(U.ranges?U.ranges.chart:'')+'|'+(U.sx||'')+'|'+JSON.stringify(S.bw)+'|'+Object.keys(S.days).length):'');
+ var _aCh=_asig!==U._animSig;U._animSig=_asig;
+ if(U.tab==='stats'&&_aCh)U._cntChanged=1;
+ try{chartAnim(_aCh&&U.tab==='stats')}catch(e){}
  try{jrAfterRender()}catch(e){}
+ try{jrNowWatch(U.tab==='trainer'&&U.jrUI&&U.jrUI.view==='day')}catch(e){}
+ try{wipeSrvKick()}catch(e){}
  try{avKick()}catch(e){}}
-function tab(t){if(t===U.tab)return;vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
+function tab(t){if(t===U.tab)return;try{wipeSrvKick()}catch(e){}vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
  setTimeout(()=>{U.tab=t;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
 const rr=()=>render(true);
 function ring(p,sz,c){const r=(sz-8)/2,l=2*Math.PI*r;
@@ -2276,122 +2123,518 @@ function trStartDec(){
   toast('err','warn',(e&&e.message)?String(e.message):'Не удалось отклонить приглашение');
  });
 }
-function jrStatus(s){s=String(s||'');if(s==='done')return 'проведена';if(s==='missed')return 'не пришёл';if(s==='cancelled')return 'отменена';return 'запланирована'}
+var JRC=['coral','blue','amber','green','pink','cyan','gold'];
+var JRWD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+var JRDUR=[15,30,45,60,90,120];
+var JRH=44,JSC=JRH/30;
+function jrIsDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||''))}
+function jrAddDays(d,n){var p=String(d||today()).split('-');var dt=new Date(+p[0],+p[1]-1,+p[2],12);dt.setDate(dt.getDate()+n);return dk(dt)}
+function jrDow(d){var p=String(d||'').split('-');if(p.length!==3)return 1;return new Date(+p[0],+p[1]-1,+p[2],12).getDay()}
+function jrFt(d){var a=String(d||'').split('-');if(a.length!==3)return String(d||'');var M2=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];return (+a[2])+' '+M2[(+a[1])-1]}
+function jrWd(d){return JRWD[(jrDow(d)+6)%7]}
+function jrMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));return m?(+m[1])*60+(+m[2]):null}
+function jrHm(mins){mins=((mins%1440)+1440)%1440;var h=Math.floor(mins/60),m=mins%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+function jrDur(w){var d=+((w&&w.duration)||60);return isFinite(d)&&d>0?d:60}
+function jrDurTxt(d){d=+d||60;var h=Math.floor(d/60),m=d%60;if(h&&m)return h+' ч '+m+' мин';if(h)return h+' ч';return m+' мин'}
+function jrStatus(s){s=String(s||'');if(s==='done')return 'Проведена';if(s==='missed')return 'Не пришёл';if(s==='cancelled')return 'Отменена';return 'План'}
 function jrStatusCls(s){s=String(s||'');if(s==='done')return 'c-ac';if(s==='missed')return 'c-bad';if(s==='cancelled')return 'c-t2';return 'c-gold'}
+function jrColorMap(c){c=String(c||'');
+ if(c==='coral'||c==='red')return 'var(--chest)';
+ if(c==='blue')return 'var(--back)';
+ if(c==='amber'||c==='yellow')return 'var(--legs)';
+ if(c==='green')return 'var(--sh)';
+ if(c==='pink')return 'var(--arms)';
+ if(c==='cyan')return 'var(--abs)';
+ if(c==='gold')return 'var(--gold)';
+ return ''}
+function jrAutoColor(w){var seed=(w&&w.client_id!=null)?String(w.client_id):(w&&w.id!=null?String(w.id):'0');var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;return JRC[h%JRC.length]}
+function jrColObj(w){var c=String((w&&w.color)||'').trim();var tok=jrColorMap(c)||jrColorMap(jrAutoColor(w));return {bg:'color-mix(in srgb, '+tok+' 20%, var(--su))',bd:tok}}
+function jrMe(){var t=trState();return t.me||{}}
+function jrClients(){var t=trState(),d=t.data||{};return Array.isArray(d.clients)?d.clients:[]}
+function jrClientOf(id){var cl=jrClients();for(var i=0;i<cl.length;i++)if(cl[i]&&String(cl[i].id)===String(id))return cl[i];return null}
+function jrCName(c){if(!c)return 'Клиент';return String(c.alias||c.first_name||(c.username?'@'+c.username:'')||'Клиент')}
+function jrWName(w){var me=jrMe();if(!w||w.client_id==null)return 'Занято';if(me&&me.id!=null&&String(w.client_id)===String(me.id))return 'Себе';var c=jrClientOf(w.client_id);return c?jrCName(c):'Клиент'}
+function jrWWhen(w){w=w||{};if(!w.time)return trDay(w.date||'');var st=jrMin(w.time);return String(w.time)+(st!=null?' – '+jrHm(st+jrDur(w)):'')}
+function jrUI(){if(!U.jrUI)U.jrUI={view:'day',day:today(),mon:today().slice(0,7),scDone:0};var u=U.jrUI;if(!jrIsDate(u.day))u.day=today();if(!u.mon)u.mon=today().slice(0,7);return u}
+function jrFind(id){var a=trState().jr||[];for(var i=0;i<a.length;i++)if(a[i]&&String(a[i].id)===String(id))return a[i];return null}
+function jrMerge(list){var t=trState(),map={},i;for(i=0;i<t.jr.length;i++)if(t.jr[i])map[String(t.jr[i].id)]=1;
+ for(i=0;i<list.length;i++){var w=list[i];if(w&&w.id!=null&&!map[String(w.id)]){t.jr.push(w);map[String(w.id)]=1}}}
+function jrLoadMonth(ym){try{var t=trState();if(!ym||t.__rng===ym)return;t.__rng=ym;
+ var p=ym.split('-'),y=+p[0],m=+p[1];var from=ym+'-01',to=dk(new Date(y,m,0,12));
+ API.get('/api/workouts?from='+from+'&to='+to).then(function(r){var arr=(r&&(r.workouts||(r.data&&r.data.workouts)))||[];if(Array.isArray(arr)&&arr.length){jrMerge(arr);if(U.tab==='trainer')render(true)}},function(e){
+  if(U.tab==='trainer'&&jrUI().view==='month'&&!t.__rngErr){t.__rngErr=1;toast('warn','warn','Не удалось загрузить месяц — показаны уже загруженные записи')}});
+ }catch(e){}}
+function jrLoadDay(d){try{var t=trState();t.__days=t.__days||{};if(!d||t.__days[d])return;t.__days[d]=1;
+ API.get('/api/workouts?from='+d+'&to='+d).then(function(r){var arr=(r&&(r.workouts||(r.data&&r.data.workouts)))||[];if(Array.isArray(arr)&&arr.length){jrMerge(arr);if(U.tab==='trainer')render(true)}},function(e){});
+ }catch(e){}}
+function jrWeekDays(d){var p=d.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2],12),off=(dt.getDay()+6)%7,out=[];for(var i=0;i<7;i++)out.push(dk(new Date(+p[0],+p[1]-1,+p[2]-off+i,12)));return out}
 function jrLine(w){
  var id=w&&w.id!=null?String(w.id):'';
- var when=w&&w.date?trDay(w.date):'';
- var time=w&&w.time?String(w.time):'';
- var note=w&&w.note?String(w.note):'';
- var sets=w&&w.sets&&w.sets.length?String(w.sets.length)+' подх.':'';
+ var when=(w&&w.time?String(w.time):'без времени');
  var st=jrStatus(w&&w.status);
- return '<button type="button" class="jr-row" data-act="jr-open" data-id="'+esc(id)+'" aria-label="Открыть запись '+esc(when)+'">'
-  +'<span class="jr-main"><span class="jr-when">'+esc(when)+(time?' · '+esc(time):'')+'</span><span class="jr-status '+jrStatusCls(w&&w.status)+'">'+esc(st)+'</span></span>'
-  +(w&&w.trainer_flag===1?'<span class="jr-flag">от тренера</span>':'')
-  +(sets?'<span class="jr-sets">'+esc(sets)+'</span>':'')
-  +(note?'<span class="jr-note">'+esc(note)+'</span>':'')
+ var _c=jrColObj(w);
+ return '<button type="button" class="jr-row" data-act="jr-open" data-id="'+esc(id)+'" style="border-left:3px solid '+_c.bd+'" aria-label="Открыть запись">'
+  +'<span class="jr-main"><span class="jr-when">'+esc(when)+'</span><span class="jr-wname">'+esc(jrWName(w))+'</span><span class="jr-status '+jrStatusCls(w&&w.status)+'">'+esc(st)+'</span></span>'
+  +(w&&w.service?'<span class="jr-svc">'+esc(String(w.service))+'</span>':'')
+  +((w&&(w.repeat_rule||w.series_id))?'<span class="jr-flag">повтор</span>':'')
+  +(w&&w.note?'<span class="jr-note">'+esc(String(w.note))+'</span>':'')
   +'</button>';
 }
-function jrListHtml(t){
- var arr=t&&Array.isArray(t.jr)?t.jr:[];
- var h='<div class="card jr-card"><h3>'+I('note')+'Журнал<span class="sp"></span><button class="btn sm" data-act="jr-new" aria-label="Новая запись">'+I('plus')+'Запись</button></h3>';
- if(!arr.length)h+='<div class="jr-empty">Пока пусто — добавьте запись или заметку на дату</div>';
- else{h+='<div class="jr-list">';for(var i=0;i<arr.length;i++)h+=jrLine(arr[i]);h+='</div>'}
+function jrClusters(list){
+ var arr=list.map(function(w){var s=jrMin(w.time)||0;return {w:w,s:s,e:s+jrDur(w)}}).sort(function(a,b){return a.s-b.s||a.e-b.e});
+ var cl=[],cur=null;
+ for(var i=0;i<arr.length;i++){var it=arr[i];
+  if(cur&&it.s<cur.maxE){cur.items.push(it);if(it.e>cur.maxE)cur.maxE=it.e;cur.end=Math.max(cur.end,it.e)}
+  else{cur={start:it.s,maxE:it.e,end:it.e,items:[it]};cl.push(cur)}}
+ for(var k=0;k<cl.length;k++){var its=cl[k].items,laneEnds=[],i2;
+  for(i2=0;i2<its.length;i2++){var s=its[i2].s,placed=-1,l=0;for(l=0;l<laneEnds.length;l++)if(laneEnds[l]<=s){placed=l;break}
+   if(placed<0){placed=laneEnds.length;laneEnds.push(0)}laneEnds[placed]=its[i2].e;its[i2].lane=placed}
+  cl[k].lanes=laneEnds.length}
+ return cl;
+}
+function jrDayHtml(){
+ var u=jrUI(),d=u.day||today(),t=trState();
+ var days=jrWeekDays(d);
+ var h='<div class="jrd-w"><div class="jdd">'+days.map(function(x){var p=x.split('-'),dow=new Date(+p[0],+p[1]-1,+p[2],12).getDay();
+  var cl=(x===d?' on':'')+(x===today()?' td':'')+((dow===0||dow===6)?' we':'');
+  return '<button type="button" class="jd'+cl+'" data-act="jrday" data-d="'+x+'" aria-label="'+x+'"><span>'+jrWd(x)+'</span><b>'+x.slice(8)+'</b></button>'}).join('')+'</div><button type="button" class="ib jr-cal" data-act="jrcall" aria-label="Календарь" title="Выбрать дату">'+I('cal')+'</button></div>';
+ var lbl=d===today()?'Сегодня · '+jrFt(d):d===jrAddDays(today(),1)?'Завтра · '+jrFt(d):jrFt(d)+', '+jrWd(d).toLowerCase();
+ h+='<div class="jr-dh">'+esc(lbl)+'</div>';
+ var all=(t.jr||[]).filter(function(w){return w&&w.date===d});
+ var timed=all.filter(function(w){return w.time&&String(w.status||'')!=='cancelled'});
+ var nt=all.filter(function(w){return !w.time});
+ if(!all.length)h+='<div class="card jr-empty-card"><div class="sub">На этот день записей нет.</div><button type="button" class="btn" data-act="jr-new" data-date="'+d+'">'+I('plus')+'Добавить запись</button></div>';
+ var rows='';
+ for(var hh=0;hh<24;hh++)for(var mm=0;mm<2;mm++){var tm=(hh<10?'0':'')+hh+':'+(mm?'30':'00');
+  rows+='<div class="jrs-row" data-act="jrslot" data-t="'+tm+'" data-d="'+d+'">'+(mm===0?'<span class="jrh">'+tm+'</span>':'')+'</div>'}
+ var blocks='',cl=jrClusters(timed);
+ for(var c=0;c<cl.length;c++){var g=cl[c],top=g.start*JSC,hgt=Math.round((g.end-g.start)*JSC-2);
+  blocks+='<div class="jbw" style="top:'+top.toFixed(1)+'px;height:'+hgt.toFixed(1)+'px">';
+  for(var j=0;j<g.items.length;j++){var w=g.items[j].w,col=jrColObj(w),cmp=hgt<50;
+   var st=String(w.status||'planned');var bd='';
+   if(st==='done')bd='<span class="jb-ok">'+I('check')+'</span>';
+   else if(st==='missed'||st==='cancelled')bd='<span class="jb-ms">'+I('x')+'</span>';
+   var ser=(w.series_id||w.repeat_rule)?'<span class="jb-ser">'+I('reload')+'</span>':'';
+   blocks+='<button type="button" class="jb'+(cmp?' cmp':'')+' s-'+esc(st)+(st==='cancelled'?' dim':'')+'" data-act="jr-open" data-id="'+esc(String(w.id))+'" style="flex:1 1 0;background:'+col.bg+';border-color:'+col.bd+'" aria-label="Открыть запись">'
+    +'<span class="jb-t">'+esc(jrWWhen(w))+'</span><span class="jb-n">'+esc(jrWName(w))+'</span>'
+    +(cmp?'':'<span class="jb-s">'+esc(String(w.service||''))+'</span>')
+    +'<span class="jb-b">'+ser+bd+'</span></button>';
+  }
+  blocks+='</div>';
+ }
+ var nowLine='';
+ if(d===today()){var nw=new Date();var nmin=nw.getHours()*60+nw.getMinutes();
+  nowLine='<div class="jb-now" style="top:'+(nmin*JSC).toFixed(1)+'px"><span>'+jrHm(nmin)+'</span></div>'}
+ h+='<div class="jrs-scroll" id="jrs-scroll"><div class="jrs" style="height:'+(48*JRH)+'px">'+rows+blocks+nowLine+'</div></div>';
+ if(nt.length)h+='<div class="card jr-notime"><h3>'+I('note')+'Без времени</h3><div class="jr-list">'+nt.map(jrLine).join('')+'</div></div>';
+ return h;
+}
+function jrMonthHtml(){
+ var u=jrUI(),ym=u.mon||today().slice(0,7),t=trState();
+ jrLoadMonth(ym);
+ var p=ym.split('-'),y=+p[0],m=+p[1],first=new Date(y,m-1,1,12),off=(first.getDay()+6)%7,dim=new Date(y,m,0,12).getDate();
+ var cnt={};(t.jr||[]).forEach(function(w){if(w&&w.date&&String(w.date).slice(0,7)===ym&&String(w.status||'')!=='cancelled')cnt[w.date]=(cnt[w.date]||0)+1});
+ var mn=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][m-1];
+ var h='<div class="jrm-hd"><button type="button" class="ib" data-act="jrmon" data-d="-1" aria-label="Предыдущий месяц">'+I('left')+'</button><b>'+mn+' '+y+'</b><button type="button" class="ib" data-act="jrmon" data-d="1" aria-label="Следующий месяц">'+I('chev')+'</button></div>';
+ h+='<div class="jrm">'+JRWD.map(function(x){return '<span class="jrm-w">'+x+'</span>'}).join('');
+ for(var e=0;e<off;e++)h+='<span class="jrm-e"></span>';
+ for(var d=1;d<=dim;d++){var ds=ym+'-'+(d<10?'0':'')+d,n=cnt[ds]||0;var cl=(ds===today()?' td':'')+(ds===u.day?' on':'');
+  h+='<button type="button" class="jrm-d'+cl+'" data-act="jrday" data-d="'+ds+'" aria-label="'+ds+'"><b>'+d+'</b>'+(n?'<i>'+n+'</i>':'')+'</button>'}
+ h+='</div>';
+ var tot=0;for(var k in cnt)tot+=cnt[k];
+ h+='<div class="tiny" style="margin-top:8px">Записей за месяц: '+tot+'. Нажмите на день, чтобы открыть его.</div>';
+ return h;
+}
+function jrListHtml(){
+ var t=trState(),td=today();
+ var arr=(t.jr||[]).slice().sort(function(a,b){
+  var da=String(a.date||''),db=String(b.date||''),fa=da>=td,fb=db>=td;
+  if(fa!==fb)return fa?-1:1;
+  var x=da+' '+(a.time||'99:99'),y=db+' '+(b.time||'99:99');
+  if(x===y)return 0;
+  return fa?(x<y?-1:1):(x<y?1:-1);
+ });
+ if(!arr.length)return '<div class="card jr-empty-card"><div class="sub">Записей пока нет — добавьте первую.</div><button type="button" class="btn" data-act="jr-new">'+I('plus')+'Добавить запись</button></div>';
+ var h='<div class="jr-list">';
+ for(var i=0;i<arr.length;i++){var w=arr[i],d=String(w.date||'');
+  if(i===0||arr[i-1].date!==d){var lab=d===today()?'Сегодня':d===jrAddDays(today(),1)?'Завтра':d===jrAddDays(today(),-1)?'Вчера':jrFt(d);h+='<div class="jrl-h">'+esc(lab)+'</div>'}
+  h+=jrLine(w)}
  return h+'</div>';
 }
-function jrForm(w){
- var d=w&&w.date?String(w.date):today();
- var ti=w&&w.time?String(w.time):'';
- var note=w&&w.note!=null?String(w.note):'';
- var edit=!!(w&&w.id!=null);
- return '<h2>'+I('note')+(edit?'Изменить запись':'Новая запись')+'</h2>'
-  +'<div class="desc">'+(edit?'Поправьте дату, время или заметку.':'Запись появится в журнале и будет видна вам.')+'</div>'
-  +'<label for="jr-d">Дата</label><input type="date" id="jr-d" value="'+esc(d)+'">'
-  +'<label for="jr-t">Время (необязательно)</label><input type="time" id="jr-t" value="'+esc(ti)+'">'
-  +'<label for="jr-n">Заметка</label><textarea id="jr-n" maxlength="200" placeholder="Что запланировано или как прошло…">'+esc(note)+'</textarea>'
-  +(edit?'<input type="hidden" id="jr-id" value="'+esc(String(w.id))+'">':'')
-  +'<div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="jr-save">Сохранить</button></div>';
+function jrRuleOf(rep,base){
+ rep=rep||{};var k=rep.kind||'once';if(k==='once')return null;
+ var o={kind:k,every:1};
+ if(k==='daily'){o.kind='daily'}
+ else if(k==='weekdays'){o.kind='weekly';o.weekdays=[1,2,3,4,5]}
+ else if(k==='weekends'){o.kind='weekly';o.weekdays=[6,0]}
+ else if(k==='weekly'){o.kind='weekly';o.weekdays=[jrDow(base||today())]}
+ else if(k==='custom'){var wd=(rep.weekdays||[]).slice().sort();if(!wd.length)return null;o.kind='weekly';o.weekdays=wd}
+ else if(k==='interval_days'){o.kind='interval_days';o.every=Math.max(1,Math.min(12,+(rep.every||1)))}
+ else if(k==='interval_weeks'){o.kind='interval_weeks';o.every=Math.max(1,Math.min(12,+(rep.every||1)))}
+ else if(k==='interval_months'){o.kind='interval_months';o.every=Math.max(1,Math.min(12,+(rep.every||1)))}
+ else if(k==='interval_hours'){o.kind='interval_hours';o.every=Math.max(1,Math.min(24,+(rep.every||1)))}
+ else return null;
+ if(rep.until)o.until=rep.until;
+ return o;
 }
-function jrNewSheet(){sheet(jrForm(null))}
-function jrEditSheet(id){
- var t=trState(),w=null;for(var i=0;i<t.jr.length;i++)if(String(t.jr[i]&&t.jr[i].id)===String(id)){w=t.jr[i];break}
- if(!w)return;sheet(jrForm(w));
+function jrRepText(rep,base){
+ rep=rep||{};var k=rep.kind||'once';if(k==='once')return 'Однократно';
+ var s='';
+ if(k==='daily')s='каждый день';
+ else if(k==='weekdays')s='по будням';
+ else if(k==='weekends')s='по выходным';
+ else if(k==='weekly')s='каждую неделю, '+jrWd(base||today()).toLowerCase();
+ else if(k==='custom'){var wd=(rep.weekdays||[]).slice().sort();s=wd.length?'по дням: '+wd.map(function(x){return JRWD[(x+6)%7]}).join(', '):'выберите дни'}
+ else if(k==='interval_days')s='каждые '+(rep.every||1)+' дн.';
+ else if(k==='interval_weeks')s='каждые '+(rep.every||1)+' нед.';
+ else if(k==='interval_months')s='каждые '+(rep.every||1)+' мес.';
+ else if(k==='interval_hours')s='каждые '+(rep.every||1)+' ч.';
+ return s+(rep.until?', до '+trDay(rep.until):', без даты окончания');
 }
-function jrOpenSheet(id){
- var t=trState(),w=null;for(var i=0;i<t.jr.length;i++)if(String(t.jr[i]&&t.jr[i].id)===String(id)){w=t.jr[i];break}
- if(!w)return;
- var st=jrStatus(w.status),note=w.note?String(w.note):'',sets=w.sets&&w.sets.length?String(w.sets.length)+' подх.':'';
- var h='<h2>'+I('note')+'Запись</h2><div class="jr-det"><div class="jr-when">'+esc(trDay(w.date))+(w.time?' · '+esc(w.time):'')+'</div>'
-  +'<div class="jr-status '+jrStatusCls(w.status)+'">'+esc(st)+'</div>'
-  +(w.trainer_flag===1?'<div class="jr-flag">от тренера</div>':'')
-  +(sets?'<div class="jr-sets">'+esc(sets)+'</div>':'')
-  +(note?'<div class="jr-note">'+esc(note)+'</div>':'<div class="tiny">Без заметки</div>')+'</div>';
- h+='<div class="acts">';
- if(String(w.status||'')!=='done')h+='<button class="btn sm" data-act="jr-stat" data-id="'+esc(String(w.id))+'" data-v="done">Проведена</button>';
- if(String(w.status||'')!=='missed')h+='<button class="btn sec sm" data-act="jr-stat" data-id="'+esc(String(w.id))+'" data-v="missed">Не пришёл</button>';
- h+='<button class="btn sec sm" data-act="jr-edit" data-id="'+esc(String(w.id))+'">Изменить</button>';
- if(String(w.status||'')!=='cancelled')h+='<button class="btn dgr sm" data-act="jr-del" data-id="'+esc(String(w.id))+'">Отменить запись</button>';
- h+='<button class="btn dgr sm" data-act="jr-purge" data-id="'+esc(String(w.id))+'">Удалить</button>';
- h+='<button class="btn sec sm" data-act="close">Закрыть</button></div>';
+function jrDatesFor(f){
+ var rep=f.rep||{},base=f.date||today(),rule=jrRuleOf(rep,base);
+ if(!rule)return [{d:base,t:f.time||null}];
+ var out=[],until=rep.until||'',cap=60,guard=0;
+ if(rule.kind==='interval_hours'){
+  var s=jrMin(f.time);if(s==null)return [];
+  var pp=base.split('-'),dt=new Date(+pp[0],+pp[1]-1,+pp[2],Math.floor(s/60),s%60,0);
+  var stepMin=Math.max(1,(+rule.every||1))*60;
+  while(out.length<cap&&guard++<400){var ds=dk(dt);if(until&&ds>until)break;out.push({d:ds,t:jrHm(dt.getHours()*60+dt.getMinutes())});dt=new Date(dt.getTime()+stepMin*60000)}
+  return out;
+ }
+ var bp=base.split('-'),cur=new Date(+bp[0],+bp[1]-1,+bp[2],12),baseDow=cur.getDay();
+ var baseTime=new Date(+bp[0],+bp[1]-1,+bp[2],12).getTime();
+ while(out.length<cap&&guard++<800){
+  var ds2=dk(cur);if(until&&ds2>until)break;
+  var diff=Math.round((new Date(cur.getFullYear(),cur.getMonth(),cur.getDate(),12).getTime()-baseTime)/864e5);
+  var hit=false;
+  if(rule.kind==='daily')hit=diff>=0;
+  else if(rule.kind==='weekly')hit=diff>=0&&rule.weekdays.indexOf(cur.getDay())>=0;
+  else if(rule.kind==='interval_days')hit=diff>=0&&diff%(+rule.every||1)===0;
+  else if(rule.kind==='interval_weeks')hit=diff>=0&&cur.getDay()===baseDow&&Math.floor(diff/7)%(+rule.every||1)===0;
+  else if(rule.kind==='interval_months'){var bd0=+bp[2],mdiff=(cur.getFullYear()-(+bp[0]))*12+(cur.getMonth()-(+bp[1]-1));hit=diff>=0&&mdiff>=0&&mdiff%(+rule.every||1)===0&&cur.getDate()===bd0}
+  if(hit)out.push({d:ds2,t:f.time||null});
+  cur.setDate(cur.getDate()+1);
+ }
+ return out;
+}
+function jrConflicts(f,ds){
+ var ex=(trState().jr||[]).filter(function(w){return w&&String(w.status||'')!=='cancelled'&&w.date});
+ var conf=[];
+ for(var i=0;i<ds.length;i++){var x=ds[i];if(f.id&&x.d===f.date)continue;
+  var st=x.t!=null?jrMin(x.t):null,en=st!=null?st+(+f.dur||60):null;
+  for(var j=0;j<ex.length;j++){var w=ex[j];if(w.date!==x.d)continue;var ws=jrMin(w.time);
+   if(st==null||ws==null){if(st==null&&ws==null){if(conf.indexOf(x.d)<0)conf.push(x.d);break}continue}
+   if(st<ws+jrDur(w)&&ws<en){if(conf.indexOf(x.d)<0)conf.push(x.d);break}}}
+ return conf;
+}
+function jrPreview(f){
+ var rep=f.rep||{};if((rep.kind||'once')==='once')return '';
+ if(rep.kind==='custom'&&!(rep.weekdays&&rep.weekdays.length))return 'Выберите хотя бы один день недели.';
+ if(rep.kind==='interval_hours'&&!f.time)return 'Для повтора по часам укажите время.';
+ var ds=jrDatesFor(f);if(!ds.length)return 'Нет подходящих дат — проверьте повтор и окончание.';
+ var over=rep.until&&ds.length>=60&&ds[ds.length-1].d<rep.until;
+ if(over)return '<span class="c-bad">Слишком много записей: за период больше 60. Сократите срок или выберите «Без даты окончания» (сервер создаст 60 ближайших).</span>';
+ var conf=jrConflicts(f,ds);
+ var txt='Будет создано '+ds.length+' '+pl(ds.length,'запись','записи','записей')+': '+ds.slice(0,5).map(function(x){return trDay(x.d).slice(0,5)}).join(', ')+(ds.length>5?' …':'')+'. Последняя — '+trDay(ds[ds.length-1].d)+'.';
+ if(!rep.until)txt+=' Без даты окончания — сервер создаст 60 ближайших записей.';
+ var h=esc(txt);
+ if(conf.length){h+=' <b class="c-bad">'+esc('Занято: '+conf.length+' '+pl(conf.length,'дата','даты','дат')+' ('+conf.slice(0,5).map(function(d){return trDay(d).slice(0,5)}).join(', ')+(conf.length>5?' …':'')+').')+'</b>';
+  }
+ return h;
+}
+
+function jrSig(f){if(!f)return '';var r=f.rep||{};return JSON.stringify([f.date,f.time,f.dur,f.client,f.service,f.color,f.note,r.kind||'once',r.every||1,r.weekdays||[],r.until||''])}
+function jrDraft(){try{var a=document.getElementById('jr-srv'),b=document.getElementById('jr-note'),f=U.jrf;if(!f)return;if(a)f.service=String(a.value||'').trim().slice(0,80);if(b)f.note=String(b.value||'').trim().slice(0,200)}catch(e){}}
+function jrFormRender(){try{jrDraft();sheet(jrFormHtml())}catch(e){}}
+function jrNewSheet(date,time,clientId){
+ var cid='self';if(clientId!=null&&String(clientId)!=='')cid=String(clientId)==='none'?'none':String(clientId);
+ U.jrf={id:null,date:jrIsDate(date)?date:today(),time:time?String(time):jrDefTime(),dur:60,client:cid,service:'',color:'',note:'',rep:{kind:'once',every:1,weekdays:[],until:''},skip:0,seriesFrom:'',busy:0,err:''};
+ sheet(jrFormHtml());
+ U.jrf.snap=jrSig(U.jrf);
+}
+function jrDefTime(){var n=new Date();var m=Math.round((n.getHours()*60+n.getMinutes())/30)*30;if(m>=1440)m=1380;return jrHm(m)}
+function jrEditSheet(id,mode,w,fromDate){
+ var src=w||jrFind(id);if(!src)return;var me=jrMe();
+ U.jrf={id:src.id,date:src.date||today(),time:src.time?String(src.time):'',dur:jrDur(src),client:src.client_id==null?'none':(me&&me.id!=null&&String(src.client_id)===String(me.id)?'self':String(src.client_id)),service:src.service?String(src.service):'',color:src.color?String(src.color):'',note:src.note!=null?String(src.note):'',rep:{kind:'once',every:1,weekdays:[],until:''},skip:0,seriesId:(src.series_id!=null?String(src.series_id):''),rawSeriesId:(src.series_id!=null?src.series_id:null),moveChoice:'',seriesFrom:mode==='follow'?(fromDate||src.date):'',busy:0,err:''};
+ sheet(jrFormHtml());
+ U.jrf.snap=jrSig(U.jrf);
+}
+function jrFormHtml(){
+ var f=U.jrf||{},TI=jrMin(f.time),dur=+f.dur||60,edit=!!f.id;
+ var cname=f.client==='none'?'Занято (без клиента)':f.client==='self'?'Себе':jrCName(jrClientOf(f.client)||null);
+ var end=TI!=null?jrHm(TI+dur):'';
+ var calc=f.time?(f.time+' – '+end+' ('+jrDurTxt(dur)+')'):'Без времени · '+jrDurTxt(dur);
+ var reps=jrRepText(f.rep,f.date);
+ var seen=!!f.client&&f.client!=='none'&&f.client!=='self';
+ var vis=seen?('Видит: '+cname+' и вы'):'Видит: только вы';
+ var svcs=[];(trState().jr||[]).forEach(function(w){if(w&&w.service&&svcs.indexOf(w.service)<0)svcs.push(String(w.service))});
+ var dlabel=f.date===today()?'Сегодня, '+jrFt(f.date):f.date===jrAddDays(today(),1)?'Завтра, '+jrFt(f.date):jrFt(f.date)+', '+jrWd(f.date).toLowerCase();
+ var h='<div class="jr-hd"><h2>'+I('note')+(edit?(f.seriesFrom?'Изменить серию':'Изменить запись'):'Новая запись')+'</h2><button type="button" class="ib jr-x" data-act="close" aria-label="Закрыть">'+I('x')+'</button></div>';
+ h+='<div id="jr-err" class="jrerr" role="alert"'+(f.err?'':' style="display:none"')+'>'+esc(f.err||'')+'</div>';
+ if(edit)h+='<div class="jrf-row static"><span class="jrf-lbl">Клиент</span><b class="jrf-val" id="jr-cl">'+esc(cname)+'</b></div>';
+ else h+='<button type="button" class="jrf-row" data-act="jr-client"><span class="jrf-lbl">Клиент</span><b class="jrf-val" id="jr-cl">'+esc(cname)+'</b><i class="icw ic-15">'+I('chev')+'</i></button>';
+ h+='<div class="tiny jrf-vis">'+esc(vis)+'</div>';
+ h+='<div class="jrf-row"><span class="jrf-lbl">Услуга</span><input id="jr-srv" class="jrf-in" maxlength="80" placeholder="Например: силовая тренировка" value="'+esc(f.service||'')+'" list="jr-svcs"><datalist id="jr-svcs">'+svcs.map(function(s){return '<option value="'+esc(s)+'">'}).join('')+'</datalist></div>';
+ h+='<div class="jrf-lbl2">Длительность</div><div class="chips jrdur">'+JRDUR.map(function(d){return '<button type="button" class="chip mini'+(d===dur?' on':'')+'" data-act="jr-dur" data-v="'+d+'">'+d+' мин</button>'}).join('')+'</div>';
+ h+='<div class="jrcalc" id="jr-calc">'+esc(calc)+'</div>';
+ h+='<button type="button" class="jrf-row" data-act="jr-date"><span class="jrf-lbl">Дата</span><b class="jrf-val" id="jr-date">'+esc(dlabel)+'</b><i class="icw ic-15">'+I('chev')+'</i></button>';
+ h+='<button type="button" class="jrf-row" data-act="jr-time"><span class="jrf-lbl">Время</span><b class="jrf-val" id="jr-time">'+(f.time?esc(f.time):'Без времени')+'</b><i class="icw ic-15">'+I('chev')+'</i></button>';
+ h+='<button type="button" class="btn sec sm" data-act="jr-notime" style="margin:2px 0 8px">Без времени</button>';
+ if(edit&&f.seriesId&&!f.seriesFrom)h+='<div class="jrf-row static"><span class="jrf-lbl">Повтор</span><b class="jrf-val c-t2">Часть серии</b><i class="icw ic-15">'+I('reload')+'</i></div>';
+ else if(!edit||!f.seriesFrom)h+='<button type="button" class="jrf-row" data-act="jr-rep"><span class="jrf-lbl">Повтор</span><b class="jrf-val" id="jr-rep">'+esc(reps)+'</b><i class="icw ic-15">'+I('chev')+'</i></button>';
+ h+='<div class="jrf-prev" id="jr-prev">'+jrPreview(f)+'</div>';
+ h+=jrSkipBtn(f);
+ h+='<div class="jrf-lbl2">Цвет</div><div class="jrcol">'+JRC.map(function(c){return '<button type="button" class="jsv'+(f.color===c?' on':'')+'" data-act="jr-col" data-v="'+c+'" aria-label="Цвет '+c+'" style="background:color-mix(in srgb, '+jrColorMap(c)+' 30%, var(--su));border-color:'+jrColorMap(c)+'"></button>'}).join('')+'</div>';
+ h+='<label for="jr-note">Заметка</label><textarea id="jr-note" maxlength="200" placeholder="Что важно помнить о записи…">'+esc(f.note||'')+'</textarea>';
+ h+='<div class="jrf-foot"><button type="button" class="btn sec" data-act="close">Отмена</button><button type="button" class="btn" id="jr-save" data-act="jr-save"'+(f.busy?' disabled':'')+'>'+(f.busy?'Сохраняю…':'Сохранить')+'</button></div>';
+ return h;
+}
+function jrPickRows(q){
+ var f=U.jrf||{},cl=jrClients(),qq=norm(q||''),h='';
+ function row(k,nm,sub){var on=String(f.client)===String(k)?' on':'';
+  return '<button type="button" class="jrp-opt'+on+'" data-act="jr-pickc" data-k="'+esc(String(k))+'"'+(on?' style="border-color:var(--ac)"':'')+'><span class="jrp-n">'+esc(nm)+'</span>'+(sub?'<span class="tiny">'+esc(sub)+'</span>':'')+'</button>'}
+ h+=row('self','Себе','личная запись');
+ h+=row('none','Занято (без клиента)','время занято');
+ for(var i=0;i<cl.length;i++){var c=cl[i];var nm=jrCName(c),un=c.username?'@'+c.username:'';if(qq&&norm(nm+' '+un).indexOf(qq)<0)continue;h+=row(c.id,nm,un)}
+ return h;
+}
+function jrClientFilter(v){try{var el=document.getElementById('jr-picklist');if(el)el.innerHTML=jrPickRows(v)}catch(e){}}
+function jrClientPickSheet(){
+ jrDraft();
+ var h='<div class="jr-hd"><h2>'+I('users')+'Клиент</h2><button type="button" class="ib jr-x" data-act="jr-repdone" aria-label="Назад">'+I('x')+'</button></div>';
+ h+='<input id="jr-cq" placeholder="Поиск по подопечным…" oninput="jrClientFilter(this.value)">';
+ h+='<div class="jrpick" id="jr-picklist">'+jrPickRows('')+'</div>';
  sheet(h);
 }
-function jrRefresh(){
- var t=trState();
- return API.get('/api/journal?limit=30').then(function(r){
-  t.jr=(r&&Array.isArray(r.workouts))?r.workouts:[];
-  if(U.tab==='trainer')render();
- },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось обновить журнал')});
+function jrCalSheet(){
+ var u=jrUI();
+ if(!U.jrCal)U.jrCal=u.mon||today().slice(0,7);
+ var p=U.jrCal.split('-'),y=+p[0],m=+p[1],first=new Date(y,m-1,1,12),off=(first.getDay()+6)%7,dim=new Date(y,m,0,12).getDate();
+ var mn=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][m-1];
+ var sel=U.jrCalFor==='form'&&U.jrf?U.jrf.date:u.day;
+ var h='<div class="jr-hd"><h2>'+I('cal')+'Дата</h2><button type="button" class="ib jr-x" data-act="'+(U.jrCalFor==='form'?'jr-repdone':'close')+'" aria-label="Закрыть">'+I('x')+'</button></div>';
+ h+='<div class="jrm-hd"><button type="button" class="ib" data-act="jrmon2" data-d="-1" aria-label="Предыдущий месяц">'+I('left')+'</button><b>'+mn+' '+y+'</b><button type="button" class="ib" data-act="jrmon2" data-d="1" aria-label="Следующий месяц">'+I('chev')+'</button></div>';
+ h+='<div class="jrm">'+JRWD.map(function(x){return '<span class="jrm-w">'+x+'</span>'}).join('');
+ for(var e=0;e<off;e++)h+='<span class="jrm-e"></span>';
+ for(var d=1;d<=dim;d++){var ds=U.jrCal+'-'+(d<10?'0':'')+d;var cl=(ds===today()?' td':'')+(ds===sel?' on':'');
+  h+='<button type="button" class="jrm-d'+cl+'" data-act="jrcald" data-d="'+ds+'"><b>'+d+'</b></button>'}
+ h+='</div><div class="chips" style="margin-top:10px"><button type="button" class="chip mini" data-act="jrcald" data-d="'+today()+'">Сегодня</button><button type="button" class="chip mini" data-act="jrcald" data-d="'+jrAddDays(today(),1)+'">Завтра</button></div>';
+ sheet(h);
 }
-function jrSave(){
- var d=$('#jr-d'),ti=$('#jr-t'),n=$('#jr-n'),id=$('#jr-id');
- var date=d?String(d.value||'').trim():'';
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('warn','warn','Укажите дату');return}
- var time=ti?String(ti.value||'').trim():'';
- var note=n?String(n.value||'').trim().slice(0,200):'';
- var t=trState(),edit=!!(id&&id.value);
- var body={date:date,time:time||null,note:note};
- var p;
- if(edit)p=API.patch('/api/workouts/'+encodeURIComponent(String(id.value)),body);
- else{
-  if(t.id==null){toast('err','warn','Нет доступа к журналу');return}
-  body.client_id=t.id;p=API.post('/api/workouts',body);
+var JRW_ROW=44;
+function jrWheelSheet(){
+ var cur=U.jrf&&U.jrf.time?U.jrf.time:'';var st=jrMin(cur);
+ if(st==null){var n=new Date();st=Math.round((n.getHours()*60+n.getMinutes())/30)*30;if(st>=1440)st=1380}
+ var hh=Math.floor(st/60),mm=Math.round((st%60)/5)*5;if(mm>=60){mm=0;hh=(hh+1)%24}
+ U.jrw={h:hh,m:mm};
+ jrWheelRender();
+}
+function jrWheelRender(){
+ var w=U.jrw||{h:0,m:0};
+ var h='<div class="jr-hd"><h2>'+I('timer')+'Время</h2><button type="button" class="ib jr-x" data-act="jr-repdone" aria-label="Назад">'+I('x')+'</button></div>';
+ h+='<div class="jwh-wrap"><div class="jwh-line"></div><div class="jwh" id="jwh-h" aria-label="Часы">';
+ for(var hh=0;hh<24;hh++)h+='<button type="button" class="jwi'+(hh===w.h?' on':'')+'" data-act="jrw" data-k="h" data-v="'+hh+'">'+(hh<10?'0':'')+hh+'</button>';
+ h+='</div><span class="jwh-c">:</span><div class="jwh" id="jwh-m" aria-label="Минуты">';
+ for(var mm=0;mm<60;mm+=5)h+='<button type="button" class="jwi'+(mm===w.m?' on':'')+'" data-act="jrw" data-k="m" data-v="'+mm+'">'+(mm<10?'0':'')+mm+'</button>';
+ h+='</div></div><div class="tiny" style="text-align:center;margin:4px 0 8px">Выбрано: <b id="jwh-val">'+jrHm(w.h*60+w.m)+'</b></div>';
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="jr-repdone">Отмена</button><button type="button" class="btn" data-act="jr-wok">Готово</button></div>';
+ sheet(h);
+ setTimeout(jrWheelInit,0);
+}
+function jrWheelMark(){
+ try{var w=U.jrw||{h:0,m:0};
+  var pairs=[['jwh-h',w.h],['jwh-m',Math.round(w.m/5)]];
+  for(var k=0;k<pairs.length;k++){var el=document.getElementById(pairs[k][0]);if(!el)continue;
+   var items=el.querySelectorAll('.jwi');for(var i=0;i<items.length;i++){if(i===pairs[k][1])items[i].classList.add('on');else items[i].classList.remove('on')}}
+  var v=document.getElementById('jwh-val');if(v)v.textContent=jrHm(w.h*60+w.m);
+ }catch(e){}
+}
+function jrWheelScroll(k,sc){
+ if(!U.jrw)U.jrw={h:0,m:0};
+ var idx=Math.max(0,Math.round((sc.scrollTop||0)/JRW_ROW));
+ if(k==='h')U.jrw.h=Math.max(0,Math.min(23,idx));
+ else U.jrw.m=Math.max(0,Math.min(55,Math.round(idx*5/5)*5));
+ jrWheelMark();
+}
+function jrWheelInit(){
+ try{var wh=document.getElementById('jwh-h'),wm=document.getElementById('jwh-m');if(!wh||!wm)return;
+  var w=U.jrw||{h:0,m:0};
+  wh.scrollTop=w.h*JRW_ROW;wm.scrollTop=Math.round(w.m/5)*JRW_ROW;
+  wh.onscroll=function(){jrWheelScroll('h',wh)};wm.onscroll=function(){jrWheelScroll('m',wm)};
+  jrWheelMark();
+ }catch(e){}
+}
+function jrWheelPick(k,v){
+ if(!U.jrw)U.jrw={h:0,m:0};
+ var idx;
+ if(k==='h'){U.jrw.h=Math.max(0,Math.min(23,v|0));idx=U.jrw.h}
+ else{U.jrw.m=Math.max(0,Math.min(55,Math.round(v/5)*5));idx=Math.round(U.jrw.m/5)}
+ jrWheelMark();
+ try{var el=document.getElementById(k==='h'?'jwh-h':'jwh-m');if(el){
+  var rm=document.documentElement.classList.contains('noanim')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var target=idx*JRW_ROW;
+  if(rm){el.scrollTop=target}
+  else if(el.scrollTo){try{el.scrollTo({top:target,behavior:'smooth'})}catch(e){el.scrollTop=target}}
+  else el.scrollTop=target;
+ }}catch(e){}
+}
+function jrRepSheet(){
+ var f=U.jrf;if(!f)return;var r=f.rep||(f.rep={kind:'once',every:1,weekdays:[],until:''});
+ var K=[['once','Однократно'],['daily','Ежедневно'],['weekdays','По будням'],['weekends','По выходным'],['weekly','Еженедельно'],['custom','Свои дни'],['interval_days','Каждые N дней'],['interval_weeks','Каждые N недель'],['interval_months','Каждые N месяцев']];
+ if(f.time)K.push(['interval_hours','Каждые N часов']);
+ var h='<div class="jr-hd"><h2>'+I('reload')+'Повтор</h2><button type="button" class="ib jr-x" data-act="jr-repdone" aria-label="Назад">'+I('x')+'</button></div><div class="jrrep">';
+ for(var i=0;i<K.length;i++)h+='<button type="button" class="jrrep-k'+(r.kind===K[i][0]?' on':'')+'" data-act="jr-repk" data-v="'+K[i][0]+'">'+K[i][1]+'</button>';
+ if(r.kind==='custom'){h+='<div class="jrf-lbl2">Дни недели</div><div class="chips">';[1,2,3,4,5,6,0].forEach(function(v){h+='<button type="button" class="chip mini'+((r.weekdays||[]).indexOf(v)>=0?' on':'')+'" data-act="jr-repwd" data-v="'+v+'">'+JRWD[(v+6)%7]+'</button>'});h+='</div>'}
+ if(/^interval_/.test(r.kind)){h+='<div class="jrrep-n"><span class="jrf-lbl">Каждые</span><button type="button" class="ib" data-act="jr-repn" data-v="-1" aria-label="Меньше">−</button><b>'+esc(String(r.every||1))+'</b><button type="button" class="ib" data-act="jr-repn" data-v="1" aria-label="Больше">+</button><span class="jrf-lbl">'+esc(r.kind==='interval_days'?'дн.':r.kind==='interval_weeks'?'нед.':r.kind==='interval_months'?'мес.':'ч.')+'</span></div>'}
+ if(r.kind!=='once'){
+  h+='<div class="jrf-lbl2">Окончание</div><div class="chips"><button type="button" class="chip mini'+(r.until?'':' on')+'" data-act="jr-repu" data-v="none">Без даты окончания (60 ближайших)</button><button type="button" class="chip mini'+(r.until?' on':'')+'" data-act="jr-repu" data-v="date">До даты</button></div>';
+  if(r.until)h+='<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><input type="date" id="jr-unt" value="'+esc(r.until)+'" onchange="jrRepUntilInput(this.value)"><button type="button" class="chip mini" data-act="jr-repuq" data-m="1">+1 мес</button><button type="button" class="chip mini" data-act="jr-repuq" data-m="3">+3 мес</button><button type="button" class="chip mini" data-act="jr-repuq" data-m="12">+1 год</button></div>';
  }
- p.then(function(){closeSheet();toast('ok','check',edit?'Запись обновлена':'Запись добавлена');jrRefresh()},function(e){
-  toast('err','warn',(e&&e.message)?String(e.message):'Не удалось сохранить запись')
- });
+ h+='<div class="jrprev" id="jr-rprev">'+jrPreview(f)+'</div>';
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="jr-repdone">Отмена</button><button type="button" class="btn" data-act="jr-repdone">Готово</button></div></div>';
+ sheet(h);
 }
-function jrStat(id,v){
- if(id==null)return;
- API.patch('/api/workouts/'+encodeURIComponent(String(id)),{status:String(v||'')}).then(function(){
-  closeSheet();toast('ok','check',v==='done'?'Запись проведена':'Отмечено: не пришёл');jrRefresh();
- },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось сохранить запись')});
+function jrRepUntilInput(v){try{if(U.jrf&&U.jrf.rep&&jrIsDate(v)){U.jrf.rep.until=v;jrRepSheet()}}catch(e){}}
+
+function jrSkipBtn(f){return ''}
+function jrFormErr(msg){
+ var f=U.jrf;if(!f)return;f.err=msg||'';f.busy=0;jrDraft();try{sheet(jrFormHtml())}catch(e){}
+ try{var el=document.getElementById('jr-err');if(el&&msg){el.style.display='block';el.textContent=msg}}catch(e){}
 }
-function jrDel(id){
- if(id==null)return;
- API.del('/api/workouts/'+encodeURIComponent(String(id))).then(function(){
-  closeSheet();toast('warn','trash','Запись отменена');jrRefresh();
- },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось отменить запись')});
+function jrSoftReload(){
+ try{API.get('/api/journal?limit=100').then(function(r){var t=trState();t.jr=(r&&Array.isArray(r.workouts))?r.workouts:[];t.__rng='';
+  var u=jrUI();if(u.view==='month')jrLoadMonth(u.mon);if(U.tab==='trainer')render(true)},function(e){if(U.tab==='trainer')render(true)})}catch(e){}
 }
-function jrPurge(id){
- if(id==null)return;
- ask('Удалить запись?','Запись исчезнет из журнала навсегда — вернуть её не получится. Отменить запись можно отдельной кнопкой.','Удалить',function(){
-  API.del('/api/workouts/'+encodeURIComponent(String(id))+'?hard=1').then(function(){
-   closeSheet();toast('warn','trash','Запись удалена');
-   var t=trState(),out=[],i;
-   for(i=0;i<t.jr.length;i++)if(String(t.jr[i]&&t.jr[i].id)!==String(id))out.push(t.jr[i]);
-   t.jr=out;
-   if(U.tab==='trainer')render();
-   trReload();
+function jrNowTick(){try{var el=document.querySelector('#view .jb-now');if(!el)return;var n=new Date(),m=n.getHours()*60+n.getMinutes();el.style.top=(m*JSC).toFixed(1)+'px';var sp=el.querySelector('span');if(sp)sp.textContent=jrHm(m)}catch(e){}}
+function jrNowWatch(on){try{if(U._jrNowT){clearInterval(U._jrNowT);U._jrNowT=0}if(on){jrNowTick();U._jrNowT=setInterval(jrNowTick,45000)}}catch(e){}}
+function jrAfterRender(){
+ try{if(U.tab!=='trainer')return;var u=jrUI();if(u.view!=='day'||u.scDone)return;
+  var sc=document.getElementById('jrs-scroll');if(!sc)return;var d=u.day||today();var nm=new Date();
+  var m=(d===today()?nm.getHours()*60+nm.getMinutes():8*60);sc.scrollTop=Math.max(0,m*JSC-90);u.scDone=1}catch(e){}
+}
+function jrCardSheet(id,errMsg){
+ var w=jrFind(id);if(!w)return;var col=jrColObj(w),st=String(w.status||'planned');
+ var h='<div class="jr-hd"><h2>'+I('note')+'Запись</h2><button type="button" class="ib jr-x" data-act="close" aria-label="Закрыть">'+I('x')+'</button></div>';
+ if(errMsg)h+='<div class="jrerr" role="alert">'+esc(errMsg)+'</div>';
+ h+='<div class="jrc-top" style="border-color:'+col.bd+';background:'+col.bg+'"><b>'+esc(jrWWhen(w))+'</b><span>'+esc(jrFt(w.date))+', '+esc(jrWd(w.date).toLowerCase())+'</span><span class="jrc-cl">'+esc(jrWName(w))+'</span>'+(w.service?'<span>'+esc(String(w.service))+'</span>':'')+'<span>'+jrDurTxt(jrDur(w))+((w.series_id||w.repeat_rule)?' · повтор':'')+'</span></div>';
+ h+='<div class="tiny" style="margin:2px 0 8px">Статус: <b class="'+jrStatusCls(w.status)+'" id="jr-cst">'+esc(jrStatus(w.status))+'</b></div>';
+ h+='<div class="chips jrst">'+[['planned','План'],['done','Проведена'],['missed','Не пришёл'],['cancelled','Отменена']].map(function(x){return '<button type="button" class="chip mini'+(st===x[0]?' on':'')+'" data-act="jr-stat" data-id="'+esc(String(w.id))+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(w.note)h+='<div class="jrnote" style="margin-top:8px">'+esc(String(w.note))+'</div>';
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="jr-edit" data-id="'+esc(String(w.id))+'">'+I('edit')+'Изменить</button></div>';
+ h+='<div class="jrc-del"><button type="button" class="btn dgr wide" data-act="jr-del" data-id="'+esc(String(w.id))+'">'+I('trash')+'Удалить навсегда</button><div class="tiny" style="margin-top:5px">Удаление нельзя отменить. Если визит не состоялся, выберите статус «Отменена».</div></div>';
+ sheet(h);
+}
+function jrOpenSheet(id){jrCardSheet(id)}
+function jrSeriesSheet(mode,id,w){
+ U.jrSer={mode:mode,id:id,w:w};
+ var t=trState(),n=0;for(var i=0;i<t.jr.length;i++){var x=t.jr[i];if(x&&x.series_id&&w&&w.series_id&&String(x.series_id)===String(w.series_id)&&String(x.date||'')>=String(w.date||'')&&String(x.id)!==String(w.id))n++}
+ var h='<div class="jr-hd"><h2>'+I('reload')+'Что сделать с серией?</h2><button type="button" class="ib jr-x" data-act="close" aria-label="Закрыть">'+I('x')+'</button></div>';
+ h+='<div class="desc">Эта запись входит в повтор. Выберите, что '+(mode==='del'?'удалить':'изменить')+'.</div>';
+ h+='<div class="tiny" style="margin-bottom:8px">«Эту и следующие» — эта запись и все следующие записи серии'+(n?' (ещё '+n+')':'')+'.</div>';
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="jr-ser" data-m="one">Только эту</button><button type="button" class="btn '+(mode==='del'?'dgr':'')+'" data-act="jr-ser" data-m="follow">Эту и следующие</button></div>';
+ h+='<div class="acts"><button type="button" class="btn ghost" data-act="close">Отмена</button></div>';
+ sheet(h);
+}
+function jrConfirmDel(id,w,follow){
+ var sid=w&&w.series_id;
+ var title=follow?'Удалить эту и следующие записи?':'Удалить запись навсегда?';
+ var desc=follow?'Все следующие записи этой серии (включая эту) будут удалены. Вернуть их будет нельзя.':'Запись исчезнет из журнала навсегда — вернуть её не получится. Если визит не состоялся, выберите статус «Отменена».';
+ ask(title,desc,'Удалить',function(){
+  var p=(follow&&sid)?API.del('/api/workouts/series/'+encodeURIComponent(String(sid))+'?hard=1&from='+encodeURIComponent(String(w.date))):API.del('/api/workouts/'+encodeURIComponent(String(id))+'?hard=1');
+  p.then(function(){
+   var t=trState(),out=[],i;for(i=0;i<t.jr.length;i++){var x=t.jr[i];if(!x)continue;
+    if(follow&&sid){if(String(x.series_id)===String(sid)&&String(x.date||'')>=String(w.date||''))continue}
+    else if(String(x.id)===String(id))continue;
+    out.push(x)}
+   t.jr=out;closeSheet();toast('warn','trash','Запись удалена');render(true);jrSoftReload();
   },function(e){toast('err','warn',(e&&e.message)?String(e.message):'Не удалось удалить запись')});
  },true);
+}
+function jrDeleteAct(id){var w=jrFind(id);if(!w)return;if(w.series_id||w.repeat_rule)jrSeriesSheet('del',id,w);else jrConfirmDel(id,w,false)}
+function jrEditAct(id){var w=jrFind(id);if(!w)return;if(w.series_id||w.repeat_rule)jrSeriesSheet('edit',id,w);else jrEditSheet(id,'one',w)}
+function jrStat(id,v){
+ var w=jrFind(id);if(!w)return;var old=w.status;w.status=v;
+ API.patch('/api/workouts/'+encodeURIComponent(String(id)),{status:String(v||'planned')}).then(function(){
+  jrCardSheet(id);if(U.tab==='trainer')render(true);toast('ok','check','Статус: '+jrStatus(v),1600);
+ },function(e){
+  w.status=old;jrCardSheet(id,(e&&e.message)?String(e.message):'Не удалось сохранить статус');if(U.tab==='trainer')render(true);
+  toast('err','warn','Не удалось сохранить статус');
+ });
+}
+function jrSaveSubmit(){
+ var f=U.jrf;if(!f||f.busy)return;
+ jrDraft();
+ var me=jrMe(),edit=!!f.id;
+ if(!jrIsDate(f.date)){jrFormErr('Укажите дату записи');return}
+ if(f.time&&jrMin(f.time)==null){jrFormErr('Время указано неверно');return}
+ var dur=+f.dur||60,service=String(f.service||'').trim().slice(0,80),note=String(f.note||'').trim().slice(0,200);
+ var cid=f.client==='none'?null:(f.client==='self'?(me.id!=null?me.id:null):(/^\d+$/.test(String(f.client))?(+f.client):f.client));
+ if(f.client==='self'&&me.id==null){jrFormErr('Нет доступа к журналу: откройте через Telegram');return}
+ var rule=jrRuleOf(f.rep,f.date);
+ if(f.rep&&f.rep.kind==='custom'&&!(f.rep.weekdays&&f.rep.weekdays.length)){jrFormErr('Выберите хотя бы один день недели');return}
+ if(rule&&f.rep.kind==='interval_hours'&&!f.time){jrFormErr('Для повтора по часам укажите время');return}
+ var body={date:f.date,time:f.time||null,duration:dur,client_id:cid,service:service,color:f.color||'',note:note};
+ if(rule&&!edit){
+  var ds=jrDatesFor(f);
+  if(!ds.length){jrFormErr('Нет подходящих дат — проверьте повтор и окончание');return}
+  if(f.rep.until&&ds.length>=60&&ds[ds.length-1].d<f.rep.until){jrFormErr('Слишком много записей: за период больше 60. Сократите срок повтора');return}
+  var conf=jrConflicts(f,ds);
+  if(conf.length){jrFormErr('Занято: '+conf.length+' '+pl(conf.length,'дата','даты','дат')+' ('+conf.slice(0,5).map(function(d){return trDay(d).slice(0,5)}).join(', ')+(conf.length>5?' …':'')+'). Измените время или дату, либо создайте запись без повтора.');return}
+ }
+ f.busy=1;f.err='';try{sheet(jrFormHtml())}catch(e){}
+ var done=function(msg){f.busy=0;closeSheet();try{vib('ok')}catch(e){}toast('ok','check',msg,2000);jrSoftReload()};
+ var fail=function(e){jrFormErr((e&&e.message)?String(e.message):'Не удалось сохранить запись')};
+ if(rule&&!edit){
+  var payload={date:body.date,time:body.time,duration:dur,client_id:cid,service:service,color:body.color,note:note,repeat:rule};
+  API.post('/api/workouts/series',payload).then(function(r){
+   var arr=(r&&(r.workouts||(r.data&&r.data.workouts)))||[];
+   done(arr.length?'Создано записей: '+arr.length:'Запись создана');
+  },fail);
+ }else if(edit){
+  var wsrc=jrFind(f.id);
+  var moved=wsrc&&(String(wsrc.date||'')!==String(f.date)||String(wsrc.time||'')!==String(f.time||''));
+  if(wsrc&&(wsrc.series_id||wsrc.repeat_rule)&&moved&&!f.moveChoice){
+   f.busy=0;U.jrMove={id:f.id,w:wsrc};
+   sheet('<div class="jr-hd"><h2>'+I('reload')+'Перенести запись серии?</h2><button type="button" class="ib jr-x" data-act="jr-keep" aria-label="Назад">'+I('x')+'</button></div><div class="desc">У записи изменились дата или время. Выберите, что перенести.</div><div class="tiny" style="margin-bottom:8px">«Эту и следующие» — время, длительность, услуга, цвет и заметка у этой и всех следующих записей серии; дата — только у этой.</div><div class="acts"><button type="button" class="btn sec" data-act="jr-move" data-m="one">Только эту</button><button type="button" class="btn" data-act="jr-move" data-m="follow">Эту и следующие</button></div><div class="acts"><button type="button" class="btn ghost" data-act="jr-move" data-m="cancel">Отмена</button></div>');
+   return;
+  }
+  var patchBody={date:body.date,time:body.time,duration:dur,service:service,color:body.color,note:note};
+  var sidFor=f.seriesId||(wsrc&&wsrc.series_id!=null?String(wsrc.series_id):'');
+  if(f.seriesFrom||f.moveChoice==='follow'){
+   var fromD=f.seriesFrom||(U.jrMove&&U.jrMove.w.date)||(wsrc&&wsrc.date)||f.date;
+   if(!sidFor){fail({message:'Не найден идентификатор серии'});return}
+   API.patch('/api/workouts/series/'+encodeURIComponent(String(sidFor)),{from:fromD,patch:{time:body.time,duration:dur,service:service,color:body.color,note:body.note}}).then(function(){
+    if(wsrc&&String(wsrc.date||'')!==String(f.date)){return API.patch('/api/workouts/'+encodeURIComponent(String(f.id)),{date:body.date}).then(function(){done('Серия обновлена')},fail)}
+    done('Серия обновлена');
+   },fail);
+  }else{
+   if(f.seriesId&&!f.seriesFrom){patchBody.series_id=null;patchBody.repeat_rule=null}
+   API.patch('/api/workouts/'+encodeURIComponent(String(f.id)),patchBody).then(function(){done('Запись обновлена')},fail);
+  } }else API.post('/api/workouts',body).then(function(){done('Запись создана')},fail);
+}
+function jrClientSheet(id){
+ var c=jrClientOf(id);if(!c)return;var nm=jrCName(c),un=c.username?'@'+c.username:'';
+ var h='<div class="jr-hd"><h2>'+I('users')+esc(nm)+'</h2><button type="button" class="ib jr-x" data-act="close" aria-label="Закрыть">'+I('x')+'</button></div>';
+ if(un)h+='<div class="tiny" style="margin-bottom:6px">'+esc(un)+'</div>';
+ if(c.phone)h+='<div class="lr"><span class="sp">Телефон</span><span class="tiny">'+esc(String(c.phone))+'</span></div>';
+ var m='';
+ if(typeof c.attendance==='number'&&isFinite(c.attendance))m+='<div class="lr"><span class="sp">Посещаемость</span><b>'+Math.round(c.attendance*100)+'%</b></div>';
+ if(c.last&&c.last.date)m+='<div class="lr"><span class="sp">Последний визит</span><span class="tiny">'+esc(trDay(c.last.date))+(c.last.time?' · '+esc(String(c.last.time)):'')+'</span></div>';
+ if(c.next&&c.next.date)m+='<div class="lr"><span class="sp">Следующая запись</span><span class="tiny">'+esc(trDay(c.next.date))+(c.next.time?' · '+esc(String(c.next.time)):'')+'</span></div>';
+ h+=m;
+ h+='<div class="acts"><button type="button" class="btn" data-act="jr-new" data-client="'+esc(String(id))+'" data-date="'+today()+'">'+I('plus')+'Добавить запись</button></div>';
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="close">Закрыть</button></div>';
+ sheet(h);
 }
 function rTrainer(){
  var t=trState();
  if(t.st==='idle'){t.st='loading';t.err=null;trLoad()}
  if(t.st!=='ok')return t.st==='err'?trErrHtml(t.err):trLoadingHtml();
- var me=t.me||{},data=t.data||{};
- var h='<div class="tr-top"><div class="tr-title">Тренер</div><div class="sp"></div><button class="ib" data-act="tr-refresh" title="Обновить" aria-label="Обновить">'+I('reload')+'</button></div>';
- h+=jrListHtml(t);
+ var me=t.me||{},data=t.data||{},u=jrUI();
+ var h='<div class="tr-top"><div class="tr-title">Тренер</div><div class="sp"></div><button type="button" class="ib" data-act="tr-refresh" title="Обновить" aria-label="Обновить">'+I('reload')+'</button></div>';
+ h+=segHtml('jrv',u.view,[['day','День'],['month','Месяц'],['list','Список']]);
+ if(u.view==='day')h+=jrDayHtml();else if(u.view==='month')h+=jrMonthHtml();else h+=jrListHtml();
  h+=trInviteHtml();
  h+=trPendInHtml(me);
  h+=trPendOutHtml(me);
@@ -2401,12 +2644,14 @@ function rTrainer(){
  else for(i=0;i<cl.length;i++)h+=trClientHtml(cl[i]);
  h+='</div>';
  h+=trCoachHtml(me);
+ h+='<button type="button" class="jr-fab" data-act="jr-new" aria-label="Новая запись" title="Новая запись">'+I('plus')+'</button>';
  return h;
 }
+
 function trLoad(){
  var t=trState();
  t.st='loading';t.err=null;
- return Promise.all([API.get('/api/me'),API.get('/api/clients/summary'),API.get('/api/journal?limit=30')]).then(function(r){
+ return Promise.all([API.get('/api/me'),API.get('/api/clients/summary'),API.get('/api/journal?limit=100')]).then(function(r){
   var me=r[0]||null;
   t.me=me;t.data=r[1]||null;t.id=me&&me.id!=null?me.id:null;t.jr=(r[2]&&Array.isArray(r[2].workouts))?r[2].workouts:[];
   t.err=null;t.st='ok';
@@ -2419,7 +2664,7 @@ function trLoad(){
 }
 function trReload(){
  var t=trState();
- return Promise.all([API.get('/api/me'),API.get('/api/clients/summary'),API.get('/api/journal?limit=30')]).then(function(r){
+ return Promise.all([API.get('/api/me'),API.get('/api/clients/summary'),API.get('/api/journal?limit=100')]).then(function(r){
   var me=r[0]||null;
   t.me=me;t.data=r[1]||null;t.id=me&&me.id!=null?me.id:null;t.jr=(r[2]&&Array.isArray(r[2].workouts))?r[2].workouts:[];
   t.err=null;t.st='ok';
@@ -2569,7 +2814,9 @@ function donutSvg(parts,total,sz){
   const frac=Math.min(1,p.v/total),L=Math.max(0.8,frac*100),rot=acc*360-90;
   segs+='<circle class="dseg" data-i="'+i+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="11" stroke-dasharray="'+L.toFixed(2)+' 200" pathLength="100" transform="rotate('+rot.toFixed(1)+' '+cx+' '+cy+')"/>';
   acc+=frac}
- return '<svg class="donut" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц">'+segs+'</svg>';
+ var dsig='';try{dsig=JSON.stringify([total,parts])}catch(e){}
+ U._dsig=U._dsig||{};var dsame=(U._dsig.d===dsig&&dsig!=='');U._dsig.d=dsig;
+ return '<svg class="donut'+(dsame?' noin':'')+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц">'+segs+'</svg>';
 }
 
 /* ===== CHART CURSOR ===== */
@@ -2577,7 +2824,10 @@ var MOL=['января','февраля','марта','апреля','мая','�
 function fdLong(d){var p=String(d).split('-');return (+p[2])+' '+MOL[(+p[1])-1];}
 function chartWrap(id,svg,pts){
   U.curPts=U.curPts||{};U.curPts[id]=pts;
-  return '<div class="chartbox" data-cb="'+id+'">'+svg+
+  var sig='';try{sig=JSON.stringify(pts)}catch(e){}
+  U._csig=U._csig||{};
+  var same=(sig!==''&&U._csig[id]===sig);U._csig[id]=sig;
+  return '<div class="chartbox'+(same?' noin':'')+'" data-cb="'+id+'">'+svg+
     '<div class="cvl" style="display:none"></div>'+
     '<div class="ctip" style="display:none"></div></div>';
 }
@@ -2657,19 +2907,30 @@ function rangeDays(kind){
 }
 /* Скользящий индикатор сегментов (.seg / .seg3): геометрия через transform, без width/left-анимаций */
 var SEG_POS={};
-function segMove(ind,prev,target,moving){
- if(prev&&moving&&(prev.x!==target.x||prev.w!==target.w)){
+function segKeyOf(s){
+ var r=s.closest&&s.closest('#sr')?'#sr':'#view';
+ var host=(s.closest&&(s.closest('#view')||s.closest('#sr')))||document.body;
+ var all=host.querySelectorAll('.seg, .seg3'),idx=0;
+ for(var i=0;i<all.length;i++)if(all[i]===s){idx=i;break}
+ var b=s.querySelector('button');
+ return r+'|'+(typeof U!=='undefined'&&U.tab?U.tab:'')+'|'+idx+'|'+(b?((b.getAttribute('data-act')||'')+'|'+(b.getAttribute('data-kind')||'')):'');
+}
+function segMove(ind,prev,tgt,moving){
+ var tr='translate3d('+tgt.x+'px,'+tgt.y+'px,0) scaleX('+(tgt.w/100).toFixed(3)+')';
+ if(prev&&moving&&prev.active!==tgt.active&&(prev.x!==tgt.x||prev.w!==tgt.w)){
   ind.style.transition='none';
   ind.style.transform='translate3d('+prev.x+'px,'+prev.y+'px,0) scaleX('+(prev.w/100).toFixed(3)+')';
-  try{void ind.offsetWidth}catch(e){}
-  setTimeout(function(){try{ind.style.transition='';ind.style.transform='translate3d('+target.x+'px,'+target.y+'px,0) scaleX('+(target.w/100).toFixed(3)+')'}catch(e){}},16);
+  var go=function(){try{ind.style.transition='';ind.style.transform=tr}catch(e){}};
+  if(window.requestAnimationFrame)window.requestAnimationFrame(function(){window.requestAnimationFrame(go)});
+  else setTimeout(go,0);
  }else{
-  ind.style.transform='translate3d('+target.x+'px,'+target.y+'px,0) scaleX('+(target.w/100).toFixed(3)+')';
+  ind.style.transition='none';ind.style.transform=tr;
+  setTimeout(function(){try{ind.style.transition=''}catch(e){}},0);
  }
 }
 function segSync(){
  try{
-  var segs=document.querySelectorAll('#view .seg, #view .seg3, #sr .seg');
+  var segs=document.querySelectorAll('#view .seg, #view .seg3, #sr .seg, #sr .seg3');
   var moving=!document.documentElement.classList.contains('noanim');
   for(var i=0;i<segs.length;i++){
    var s=segs[i],btn=s.querySelector('.segbtn.on, .chip.on');
@@ -2678,17 +2939,18 @@ function segSync(){
    if(!ind){ind=document.createElement('i');ind.className='segind';s.insertBefore(ind,s.firstChild)}
    var w=btn.offsetWidth,h=btn.offsetHeight;
    if(!w||!h){ind.style.opacity='0';continue}
-   var key=(s.className||'')+'|'+(btn.getAttribute('data-act')||'')+'|'+(btn.getAttribute('data-kind')||'');
-   var tgt={x:btn.offsetLeft,y:btn.offsetTop,w:w};
+   var key=segKeyOf(s);
+   var active=(btn.getAttribute('data-act')||'')+'|'+(btn.getAttribute('data-v')||btn.getAttribute('data-p')||btn.getAttribute('data-id')||btn.textContent||'');
+   var tgt={x:btn.offsetLeft,y:btn.offsetTop,w:w,active:active};
    ind.style.height=h+'px';ind.style.opacity='1';
    var prev=SEG_POS[key];SEG_POS[key]=tgt;
    segMove(ind,prev,tgt,moving);
   }
  }catch(e){}
 }
-/* Анимации столбиков/мини-полос/heatmap: только WAAPI, не CSS (полоски мышц в CSS статичны) */
-function chartAnim(){
+function chartAnim(changed){
  try{
+  if(!changed)return;
   if(document.documentElement.classList.contains('noanim'))return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(typeof M==='undefined'||!M.effects)return;
@@ -2730,13 +2992,15 @@ function rProf(){const P=computeXP(),T=P.total,nm=getName(),bt=bar('total',T.pct
  h+='<div class="card"><h3>'+I('cloud')+'Данные и резервная копия</h3>'
   +'<div class="ptiles lv-strip" style="grid-template-columns:repeat(3,1fr);margin:2px 0 10px"><div><b>'+_cnt+'</b><span>тренировок</span></div><div><b>'+S.lib.length+'</b><span>упражнений</span></div><div><b>'+_kb+'</b><span>КБ копия</span></div></div>'
   +'<div class="lr" style="border-top:none;padding:2px 2px 10px"><span class="sp tiny">Копия на телефоне</span><span class="tiny">'+( _mt?new Date(_mt).toLocaleString('ru').slice(0,17):'ещё не создавалась')+'</span></div>'
+  +'<div class="lr" style="border-top:none;padding:2px 2px 6px"><span class="sp tiny">Облако</span><span class="tiny">'+esc(!CS?(oldTG?'Недоступно (нужен Telegram 6.9+)':'Только внутри Telegram'):safe?'Чтение не удалось — запись приостановлена':U.cs==='ok'?'Сохранено':U.cs==='err'?'Ошибка: '+eh(lastE):U.cs==='saving'?'Сохраняю…':'Подключено')+'</span></div>'
+  +(_mt?'<button class="btn ghost sm" data-act="mrest" style="margin:0 0 8px">Восстановить копию телефона</button>':'')
   +'<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="exp" style="flex:1;min-width:132px"><i class="icw ic-15">'+I('down')+'</i>Экспорт JSON</button>'
   +'<button class="btn sec sm" data-act="imp" style="flex:1;min-width:132px"><i class="icw ic-15">'+I('up')+'</i>Импорт JSON</button></div>'
   +'<button class="btn dgr sm wide" data-act="wipe" style="margin-top:8px;border-color:color-mix(in srgb,var(--bad) 36%,var(--ln));background:color-mix(in srgb,var(--bad) 9%,var(--s2));color:var(--bad)"><i class="icw ic-15">'+I('trash')+'</i>Очистить аккаунт</button>'
-  +'<div class="tiny" style="margin-top:8px">Экспорт — резервная копия в JSON. Очистка снимает тренировки, веса, рекорды, архив и свои упражнения — и в облаке тоже; тема и настройки остаются.</div>'
+  +'<div class="tiny" style="margin-top:8px">Экспорт — резервная копия в JSON: дневник и, при связи, онлайн-данные (журнал, связи, веса, программы); без связи — только это устройство. Очистка удалит тренировки, веса, рекорды, архив, свои упражнения, а также онлайн-журнал тренера и связи с подопечными на сервере; тема, настройки, имя и аватар останутся.</div>'
   +'</div>';
  h+='<div class="card"><h3>'+I('grid')+'Разделы</h3><div class="ol"><button data-act="tab" data-t="lib">'+I('lib')+'<span>База упражнений<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Каталог и свои упражнения</span></span></button><button data-act="tab" data-t="set">'+I('gear')+'<span>Настройки и вид<span style="display:block;font-size:11.5px;font-weight:500;color:var(--t3);margin-top:1px">Темы, таймер, облако и данные</span></span></button></div></div>';
- h+='<div class="lv-ctl"><div style="flex:1 1 100%">'+segHtml('lvs',VIEW.sort,[['lvl','По уровню'],['xp','По XP'],['name','А-Я'],['weak','Слабые']])+'</div><div style="flex:1 1 100%">'+segHtml('lvh',VIEW.hist,[['all','Все'],['total','Тело'],['group','Группы']])+'</div><div class="row" style="gap:7px;margin-top:2px"><button class="lv-mini" data-act="avc" title="Кастомизация аватара">'+I('user')+'</button><button class="lv-mini" data-act="lvexp" title="Сводка прогресса (JSON, не бэкап)" aria-label="Сводка прогресса">'+I('down')+'</button><button class="lv-mini" data-act="lvrecalc" title="Пересчитать XP">'+I('reload')+'</button></div></div>';
+ h+='<div class="lv-ctl"><div style="flex:1 1 100%">'+segHtml('lvs',VIEW.sort,[['lvl','По уровню'],['xp','По XP'],['name','А-Я'],['weak','Слабые']])+'</div><div style="flex:1 1 100%">'+segHtml('lvh',VIEW.hist,[['all','Все'],['total','Тело'],['group','Группы']])+'</div><div class="row" style="gap:7px;margin-top:2px"><button class="lv-mini" data-act="avc" title="Кастомизация аватара">'+I('user')+'</button><button class="lv-mini" data-act="lvrecalc" title="Пересчитать XP">'+I('reload')+'</button></div></div>';
  h+='<div class="card"><h3>'+I('user')+'Пол</h3><div class="sub" style="margin-bottom:8px">Нужен для анатомии и аватара. На XP и уровни не влияет.</div>'+segHtml('sex',S.cfg.sex||'',[['m','Мужской'],['f','Женский'],['','Не указано']])+'</div>';
  if(P.noGroup.length)h+='<div class="wbn">'+I('warn')+'<div><b>'+P.noGroup.length+' '+pl(P.noGroup.length,'упражнение','упражнения','упражнений')+' без группы мышц.</b><br>За них начислен только общий XP — групповой не начислен.<div style="margin-top:7px"><button class="btn sec sm" data-act="nogroup">Открыть «Без группы» в Базе</button></div></div></div>';
  h+='<div class="lv-duo">';
@@ -2811,13 +3075,13 @@ function rLibInner(catHtml){const SRC=libSource();const q=norm(U.lq),u=usage();
  return h}
 function rSet(){let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="prof" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">Настройки</div><div class="sp"></div></div>'+'<div class="card"><h3>'+I('moon')+'Стиль интерфейса</h3><div class="tg">'+TH.map(t=>'<button class="tc '+(S.cfg.th===t.id?'on':'')+'" data-act="th" data-id="'+t.id+'"><div class="pv" style="background:'+t.b+'"><i style="left:8px;top:8px;width:26px;height:8px;background:'+t.s+'"></i><i style="left:8px;top:22px;width:38px;height:14px;background:'+(t.id==='cu'?S.cfg.a:t.a)+'"></i><i style="right:8px;top:22px;width:12px;height:14px;background:'+(t.id==='cu'?S.cfg.i:t.c)+'"></i></div><div class="tn">'+t.n+'</div></button>').join('')+'</div>';
  if(S.cfg.th==='cu')h+='<div class="row" style="margin-top:11px"><div class="sp"><div class="tiny" style="margin-bottom:4px">Акцент</div><input type="color" id="ca" value="'+esc(S.cfg.a)+'"></div><div class="sp"><div class="tiny" style="margin-bottom:4px">Второй цвет</div><input type="color" id="ci" value="'+esc(S.cfg.i)+'"></div></div>';
- h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div><div class="so"><div class="o2"><b>Стеклянные панели</b><span>плавающая навигация, блик по кромке</span></div><button class="sw '+(S.cfg.glass?'on':'')+'" data-act="tglass"></button></div></div>';
+ h+='<div class="dv"></div><div class="so"><div class="o2"><b>Анимации</b><span>заметные, но не мешают</span></div><button class="sw '+(S.cfg.anim?'on':'')+'" data-act="tanim"></button></div><div class="so"><div class="o2"><b>Вибрация</b><span>подходы, рекорды, таймер</span></div><button class="sw '+(S.cfg.vib?'on':'')+'" data-act="tvib"></button></div></div>';
  h+='<div class="card"><h3>'+I('timer')+'Таймер отдыха</h3><div class="so"><div class="o2"><b>Автозапуск после подхода</b><span>в суперсете — после последнего упражнения</span></div><button class="sw '+(S.cfg.at?'on':'')+'" data-act="tat"></button></div><div class="so"><div class="o2"><b>Звук интерфейса</b><span>тихие тона на действия</span></div><button class="sw '+(M.sound?'on':'')+'" data-act="mosnd"></button></div><label>Отдых по умолчанию</label><select id="rd">'+[45,60,90,120,150,180,240,300,420].map(v=>'<option value="'+v+'"'+(S.cfg.rest===v?' selected':'')+'>'+fmtDur(v)+'</option>').join('')+'</select><label>Быстрое меню таймера</label><div class="chips">'+S.cfg.tb.map(v=>'<span class="chip mini">'+(v>=60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v+'с')+' <span class="x" data-act="tbdel" data-v="'+v+'">'+sk('✕','x')+'</span></span>').join('')+'</div><div class="row" style="margin-top:8px"><input id="tbnew" class="mono" inputmode="numeric" placeholder="секунды, напр. 240" style="flex:1"><button class="btn sec sm" data-act="tbadd">Добавить</button></div><div class="chips" style="margin-top:7px">'+[30,60,90,120,180,300,420,600].filter(v=>!S.cfg.tb.includes(v)).map(v=>'<button class="chip mini" data-act="tbq" data-v="'+v+'">+ '+fmtDur(v)+'</button>').join('')+'</div></div>';
  h+='<div class="card"><h3>'+I('heart')+'Хранение самочувствия</h3><div class="sub" style="margin-bottom:9px">Автоудаление старых записей: сон, энергия, самочувствие, боль, комментарии и заметки дней. <b class="c-tx">Тренировки, веса и рекорды не удаляются никогда.</b> Перед удалением запись уходит в архив (до '+ARCC+').</div><label>Удалять старше</label><select id="ret">'+RET.map(r=>'<option value="'+r[0]+'"'+(String(S.cfg.ret)===String(r[0])?' selected':'')+'>'+r[1]+'</option>').join('')+'</select><div class="row" style="margin-top:11px"><button class="btn sec sm" data-act="arc">'+'<i class="icw ic-14">'+I('book')+'</i>'+'Архив ('+Object.keys(S.arc).length+')</button><div class="sp"></div><button class="btn dgr sm" data-act="pnow">Очистить сейчас</button></div></div>';
  h+='<div class="card"><h3>'+I('cal')+'Шаблоны программы</h3><div class="sub" style="margin-bottom:9px">Заменят только список дней. История тренировок не тронется. Дни создаются пустыми.</div><div class="chips">'+[1,2,3,4,5,6,7].map(n=>'<button class="chip mini" data-act="tpln" data-n="'+n+'">'+n+' '+pl(n,'день','дня','дней')+'</button>').join('')+'</div></div>';
  const mt=+lg(NS+'_mirror_ts')||0;
  const st2=!CS?(oldTG?'Telegram старше 6.9 — облако недоступно':'Облако только внутри Telegram'):safe?'Чтение не удалось — запись приостановлена для защиты':U.cs==='ok'?'Сохранено в облаке Telegram':U.cs==='err'?'Ошибка: '+eh(lastE)+' — повторяю сам':U.cs==='saving'?'Сохраняю…':'Облако подключено';
- h+='<div class="card"><h3>'+I('cloud')+'Данные и облако</h3><div class="lr"><span class="gd" style="background:'+(U.cs==='ok'?cv('--ok'):U.cs==='err'?cv('--bad'):cv('--t3'))+'"></span><span class="sp">'+esc(st2)+'</span>'+(U.last?'<span class="tiny">'+new Date(U.last).toLocaleTimeString('ru').slice(0,5)+'</span>':'')+'</div><div class="lr"><span class="tiny">Тренировок: '+Object.keys(S.days).length+' · упражнений: '+S.lib.length+(U.legacy?' · старых ключей не тронуто: '+U.legacy:'')+'</span></div>'+(mt?'<div class="lr"><span class="tiny">Копия на телефоне: '+new Date(mt).toLocaleString('ru')+'</span></div>':'')+'<div class="row" style="margin-top:9px;flex-wrap:wrap"><button class="btn sm" data-act="exp">'+'<i class="icw ic-15">'+I('down')+'</i>'+'Экспорт</button><button class="btn sec sm" data-act="imp">'+'<i class="icw ic-15">'+I('up')+'</i>'+'Импорт</button><button class="btn sec sm" data-act="retry">Сохранить сейчас</button><button class="btn sec sm" data-act="probe">Проверить облако</button>'+(safe?'<button class="btn sec sm" data-act="reread">Повторить чтение</button>':'')+(mt?'<button class="btn ghost sm" data-act="mrest">Восстановить копию телефона</button>':'')+'</div><div class="tiny" style="margin-top:9px">Запись в два поколения ключей: пока новое пишется, предыдущее цело. Пишутся только изменившиеся куски, с паузами и повторами. Ключи старых версий не удаляются.</div></div>';
+
  return h}
 
 /* ===== ДЕЙСТВИЯ ===== */
@@ -3123,7 +3387,7 @@ function exportProgress(){const P=computeXP();
  catch(e){sheet('<h2>Прогресс</h2><label>Скопируй вручную</label><textarea class="code" readonly>'+esc(j)+'</textarea><div class="acts"><button class="btn" data-act="close">Закрыть</button></div>')}}
 
 const A={
-tab:e=>tab(e.dataset.t),cycle:cycle,close:closeSheet,
+tab:e=>tab(e.dataset.t),cycle:cycle,close:el=>closeSheet(el&&el.dataset&&el.dataset.soft?1:0),
 'tr-refresh':()=>{var t=trState();t.st='idle';t.err=null;render()},
 'tr-invite':el=>trInvite(el),
 'tr-link':el=>trLink(el),
@@ -3134,17 +3398,45 @@ tab:e=>tab(e.dataset.t),cycle:cycle,close:closeSheet,
 'tr-dec':el=>trDec(el),
 'tr-start-acc':()=>trStartAcc(),
 'tr-start-dec':()=>trStartDec(),
-'jr-new':()=>jrNewSheet(),
+'tr-client':el=>jrClientSheet(el.getAttribute('data-id')),
+'jr-new':el=>{var dd=(el&&el.dataset)?el.dataset:{};jrNewSheet(dd.date||today(),dd.time||null,dd.client||null)},
 'jr-open':el=>jrOpenSheet(el.dataset.id),
-'jr-save':()=>jrSave(),
+'jr-save':()=>jrSaveSubmit(),
 'jr-stat':el=>jrStat(el.dataset.id,el.dataset.v),
-'jr-edit':el=>jrEditSheet(el.dataset.id),
-'jr-del':el=>jrDel(el.dataset.id),
-'jr-purge':el=>jrPurge(el.dataset.id),
+'jr-edit':el=>jrEditAct(el.dataset.id),
+'jr-del':el=>jrDeleteAct(el.dataset.id),
+jrv:el=>{var u=jrUI();u.view=el.dataset.v||'day';if(u.view==='month')jrLoadMonth(u.mon);render(true)},
+jrday:el=>{var u=jrUI();u.day=el.dataset.d||today();u.scDone=0;if(u.view!=='day')u.view='day';jrLoadDay(u.day);render(true)},
+jrmon:el=>{var u=jrUI();var p=u.mon.split('-'),y=+p[0],m=+p[1]+(+(el.dataset.d||0));var dt=new Date(y,m-1,1,12);u.mon=dt.getFullYear()+'-'+(dt.getMonth()<9?'0':'')+(dt.getMonth()+1);u.scDone=0;jrLoadMonth(u.mon);render(true)},
+jrslot:el=>jrNewSheet(el.dataset.d,el.dataset.t),
+jrcall:()=>{U.jrCalFor='view';U.jrCal=jrUI().mon;jrCalSheet()},
+jrmon2:el=>{var p=(U.jrCal||today().slice(0,7)).split('-'),y=+p[0],m=+p[1]+(+(el.dataset.d||0));var dt=new Date(y,m-1,1,12);U.jrCal=dt.getFullYear()+'-'+(dt.getMonth()<9?'0':'')+(dt.getMonth()+1);jrCalSheet()},
+jrcald:el=>{var d=el.dataset.d||today();var u=jrUI();if(U.jrCalFor==='form'&&U.jrf){U.jrf.date=d;U.jrf.skip=0;jrFormRender()}else{u.day=d;u.mon=d.slice(0,7);u.scDone=0;u.view='day';render(true)}},
+'jr-client':()=>{if(U.jrf&&U.jrf.id)return;jrClientPickSheet()},
+'jr-pickc':el=>{if(!U.jrf||U.jrf.id)return;jrDraft();U.jrf.client=el.dataset.k;U.jrf.skip=0;jrFormRender()},
+'jr-dur':el=>{if(!U.jrf)return;jrDraft();U.jrf.dur=+el.dataset.v||60;jrFormRender()},
+'jr-date':()=>{if(!U.jrf)return;jrDraft();U.jrCalFor='form';U.jrCal=(U.jrf.date||today()).slice(0,7);jrCalSheet()},
+'jr-time':()=>{if(!U.jrf)return;jrDraft();jrWheelSheet()},
+jrw:el=>jrWheelPick(el.dataset.k,+el.dataset.v),
+'jr-wok':()=>{if(!U.jrw||!U.jrf)return;jrDraft();U.jrf.time=jrHm((U.jrw.h||0)*60+(U.jrw.m||0));U.jrf.skip=0;jrFormRender()},
+'jr-notime':()=>{if(!U.jrf)return;jrDraft();U.jrf.time='';U.jrf.skip=0;jrFormRender()},
+'jr-rep':()=>{if(!U.jrf)return;jrDraft();jrRepSheet()},
+'jr-repk':el=>{if(!U.jrf)return;var r=U.jrf.rep=U.jrf.rep||{kind:'once',every:1,weekdays:[],until:''};r.kind=el.dataset.v||'once';if(r.kind==='custom'&&!(r.weekdays&&r.weekdays.length))r.weekdays=[jrDow(U.jrf.date||today())];U.jrf.skip=0;jrRepSheet()},
+'jr-repwd':el=>{var r=U.jrf&&U.jrf.rep;if(!r)return;var v=+el.dataset.v;r.weekdays=r.weekdays||[];var i=r.weekdays.indexOf(v);if(i>=0)r.weekdays.splice(i,1);else r.weekdays.push(v);U.jrf.skip=0;jrRepSheet()},
+'jr-repn':el=>{var r=U.jrf&&U.jrf.rep;if(!r)return;r.every=Math.max(1,Math.min(24,(+r.every||1)+(+el.dataset.v)));jrRepSheet()},
+'jr-repu':el=>{var r=U.jrf&&U.jrf.rep;if(!r)return;if(el.dataset.v==='date'){if(!r.until){var p=(U.jrf.date||today()).split('-');var d=new Date(+p[0],+p[1]-1+3,+p[2],12);r.until=dk(d)}}else r.until='';U.jrf.skip=0;jrRepSheet()},
+'jr-repuq':el=>{var r=U.jrf&&U.jrf.rep;if(!r)return;var p=(U.jrf.date||today()).split('-');var d=new Date(+p[0],+p[1]-1+(+el.dataset.m||3),+p[2],12);r.until=dk(d);U.jrf.skip=0;jrRepSheet()},
+'jr-repdone':()=>jrFormRender(),
+'jr-keep':()=>jrFormRender(),
+'jr-discard':()=>{U.jrf=null;closeSheet(0)},
+'jr-move':el=>{if(!U.jrf)return;var mv=el.dataset.m||'cancel';if(mv==='cancel'){U.jrf.moveChoice='';jrFormRender();return}U.jrf.moveChoice=mv;jrSaveSubmit()},
+'jr-col':el=>{if(!U.jrf)return;jrDraft();var v=el.dataset.v;U.jrf.color=(U.jrf.color===v?'':v);jrFormRender()},
+'jr-ser':el=>{var s=U.jrSer||{};if(!s.id)return;var m=el.dataset.m;
+ if(s.mode==='edit'){if(m==='one')jrEditSheet(s.id,'one',s.w);else jrEditSheet(s.id,'follow',s.w,s.w.date)}
+ else{if(m==='one')jrConfirmDel(s.id,s.w,false);else jrConfirmDel(s.id,s.w,true)}},
 goprof:()=>goto('prof'),name:nameSheet,celx:()=>{const d=$('#lv-cel');if(d)d.remove()},
 lvseed:()=>{VIEW.seed=(VIEW.seed+1)%4;saveView();vib('sel');rr()},
 lvhall:()=>{VIEW.hall=!VIEW.hall;rr()},
-lvexp:exportProgress,
 lvrecalc:()=>{XPC.sig='';computeXP(true);toast('ok','reload','XP пересчитан из дневника',2200);rr()},
 nogroup:()=>{S.cfg.lf='Без группы';plan(300);goto('lib')},
 cloud:()=>{const st=!CS?(oldTG?'Telegram старше 6.9 — облачное хранилище недоступно. Обнови Telegram; пока всё пишется на телефон.':'Открой приложение через Telegram — данные будут в облаке того же бота. Сейчас режим телефона.'):safe?'Облако ответило, но данные не прочитались. Запись приостановлена, чтобы не затереть облако.':U.cs==='ok'?'Всё сохранено':U.cs==='err'?'Последняя попытка не удалась: '+eh(lastE)+'. Повторяю автоматически.':'Сохраняю…';
@@ -3277,7 +3569,6 @@ bq:()=>{const v=num($('#bq').value);
  S.bw[today()]=v;plan();vib('ok');rr();toast('ok','scale','Вес записан')},
 th:e=>{S.cfg.th=e.dataset.id;theme(true);vib('sel');rr()},
 tanim:()=>{S.cfg.anim=S.cfg.anim?0:1;theme(true);rr()},
-tglass:()=>{S.cfg.glass=S.cfg.glass?0:1;theme(true);rr();vib('sel');toast('ok','check',S.cfg.glass?'Стеклянные панели включены':'Стеклянные панели выключены')},
 tvib:()=>{S.cfg.vib=S.cfg.vib?0:1;plan();rr();vib('ok')},
 tat:()=>{S.cfg.at=S.cfg.at?0:1;plan();rr()},
 tbdel:e=>{if(S.cfg.tb.length<=1){toast('warn','warn','Оставь хотя бы одну кнопку');return}
@@ -3302,25 +3593,31 @@ exp:()=>{
   a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('ok','down','Файл скачивается')}
   catch(e){toast('warn','warn','Скачивание заблокировано — скопируй текст')}};
- let cur=JSON.stringify(pack());
- const desc=function(){return Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(cur.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.'};
- sheet('<h2>'+I('down')+'Экспорт резервной копии</h2><div class="desc" id="ed-desc">'+desc()+'</div><div class="tiny" id="eds-srv" style="margin-bottom:9px">Проверяю онлайн-журнал…</div><div class="acts" style="margin-top:0"><button class="btn" id="ed">'+I('down')+'Скачать JSON</button><button class="btn sec" id="ev">'+I('chart')+'CSV</button><button class="btn sec" id="ec">'+I('copy')+'Копировать</button></div><label>Текст копии</label><textarea class="code" id="et" readonly>'+esc(cur)+'</textarea>');
- $('#ed').onclick=()=>dl(cur,'gym-backup-'+today()+'.json','application/json');
+ let cur=JSON.stringify(pack()),ready=false;
+ sheet('<h2>'+I('down')+'Экспорт резервной копии</h2><div class="desc" id="ed-desc">'+Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(cur.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.</div><div class="tiny" id="eds-srv" style="margin-bottom:9px">Готовлю копию…</div><div class="acts" style="margin-top:0"><button type="button" class="btn" id="ed" disabled>'+I('down')+'Скачать JSON</button><button type="button" class="btn sec" id="ev">'+I('chart')+'CSV</button><button type="button" class="btn sec" id="ec" disabled>'+I('copy')+'Копировать</button></div><label>Текст копии</label><textarea class="code" id="et" readonly>'+esc(cur)+'</textarea><div class="tiny" id="ed-note" style="margin-top:6px">Готовлю копию: дневник и онлайн-данные… Пока идёт запрос, кнопки скачивания и копирования недоступны.</div>');
+ $('#ed').onclick=()=>{if(!ready)return;saveBackupJson(cur,function(res){
+  var nt=$('#ed-note');
+  if(res==='cancel'){if(nt)nt.textContent='Сохранение отменено — можно скопировать JSON.';toast('warn','warn','Сохранение отменено — можно скопировать JSON');return}
+  if(res==='tg'){if(nt)nt.textContent='Файл передан в Telegram (папка «Загрузки»). Если не появился — скопируйте JSON.';toast('ok','down','Файл сохраняется в «Загрузки». Если не появился — скопируйте JSON');return}
+  if(res==='browser'){if(nt)nt.textContent='Файл передан браузеру. Если не сохранился — скопируйте JSON.';toast('ok','down','Файл передан браузеру. Если не сохранился — скопируйте JSON');return}
+  if(nt)nt.textContent='Сохранение недоступно — скопируйте JSON кнопкой «Копировать».';toast('warn','warn','Сохранение недоступно — скопируйте JSON');
+ })};
  $('#ev').onclick=()=>{let c='date;exercise;group;set;weight_kg;reps\n';
   for(const d of Object.keys(S.days).sort())S.days[d].forEach(e=>{const g=(lib(e.n)||{}).g||'';
    e.s.forEach((s,i)=>{c+=[d,'"'+e.n.replace(/"/g,'""')+'"','"'+g+'"',i+1,s[0],s[1]].join(';')+'\n'})});
   dl('\ufeff'+c,'gym-'+today()+'.csv','text/csv;charset=utf-8')};
- $('#ec').onclick=async()=>{try{await navigator.clipboard.writeText(cur);toast('ok','copy','Скопировано в буфер')}catch(e){$('#et').select();toast('warn','copy','Выделено — скопируй вручную')}};
+ $('#ec').onclick=async()=>{if(!ready)return;try{await navigator.clipboard.writeText(cur);toast('ok','copy','Скопировано в буфер')}catch(e){$('#et').select();toast('warn','copy','Выделено — скопируй вручную')}};
  $('#et').onclick=e=>e.target.select();
  buildBackup().then(function(r){
-  cur=r.j;
+  cur=r.j;ready=true;
   var et=$('#et');if(et){et.value=cur}
   var de=$('#ed-desc');if(de){de.innerHTML=Object.keys(S.days).length+' тренировок · '+S.lib.length+' упражнений · '+(cur.length/1024).toFixed(1)+' КБ. JSON совместим со старыми версиями, CSV открывается в Excel.'}
   var ss=$('#eds-srv');
-  if(ss)ss.innerHTML=r.srv?('Онлайн-часть включена: онлайн-журнал и связи с клиентами'+(r.truncated?' (сервер обрезал слишком большие данные)':'')):('Онлайн-журнал недоступен ('+esc(r.err||'нет связи')+') — в копии только данные этого устройства.');
+  if(ss)ss.innerHTML=r.srv?('Копия готова: дневник и онлайн-данные (журнал, связи, веса, программы)'+(r.truncated?' — сервер обрезал слишком большие данные':'')):('Онлайн-журнал недоступен ('+esc(r.err||'нет связи')+') — копия только с этого устройства, без онлайн-журнала.');
+  var nt=$('#ed-note');if(nt)nt.textContent=r.srv?'Если файл не сохранился — скопируйте JSON кнопкой «Копировать».':'Онлайн-часть не вошла: это локальная копия без онлайн-журнала. Если файл не сохранился — скопируйте JSON.';
+  var be=document.getElementById('ed'),bc=document.getElementById('ec');if(be)be.disabled=false;if(bc)bc.disabled=false;
  });
-},
-imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов. Если в копии есть онлайн-часть (поле server), она тоже будет отправлена на сервер.</div><input type="file" id="if" accept=".json,.txt,application/json" class="pad-9"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="tiny" id="ierr" role="alert" style="color:var(--bad);min-height:14px;margin-top:4px"></div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
+},imp:()=>{sheet('<h2>'+I('up')+'Импорт копии</h2><div class="desc">Вставь JSON из экспорта или выбери файл. Данные объединятся: существующие даты не затрутся пустыми, при конфликте победит вариант с большим числом подходов. Если в копии есть онлайн-часть (поле server), она тоже будет отправлена на сервер.</div><input type="file" id="if" accept=".json,.txt,application/json" class="pad-9"><label>…или вставь текст</label><textarea class="code" id="it" placeholder=\'{"v":4,"lib":[…],"days":{…}}\'></textarea><div class="tiny" id="ierr" role="alert" style="color:var(--bad);min-height:14px;margin-top:4px"></div><div class="acts"><button class="btn sec" data-act="close">Отмена</button><button class="btn" id="io">Импортировать</button></div>');
  const ierr=m=>{const e=$('#ierr');if(e)e.textContent=m};
  $('#it').oninput=()=>ierr('');
  $('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
@@ -3615,7 +3912,8 @@ function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
    node.textContent=build(vals);
    if(p<1)node.__cntRaf=wbRaf(step);else{node.__cntRaf=null;node.textContent=src}};
   node.__cntRaf=wbRaf(step)}
- var enter=MOT.enter;
+ var enter=MOT.enter||(U.tab==='stats'&&U._cntChanged);
+ if(U._cntChanged)U._cntChanged=0;
  var nodes=document.querySelectorAll('#view [data-cnt], #view .kpi2c .v, #view .nums span, #view span.mono, #view b.mono');
  for(var ci=0;ci<nodes.length;ci++){var nd=nodes[ci];if(nd.children.length)continue;
   var txt=String(nd.textContent||'').trim();if(!txt||!/\d/.test(txt))continue;
@@ -3664,7 +3962,7 @@ document.addEventListener('pointermove',function(e){var s=MOT.sheet;if(!s||!s.pe
 function moSheetUp(e){var s=MOT.sheet;if(!s||!s.pend)return;
  if(s.pid!=null&&e&&e.pointerId!=null&&e.pointerId!==s.pid)return;
  s.pend=0;if(!s.drag)return;s.drag=0;
- var go=(s.y>M.sheetGo||s.v>600);moSheetSpring(go?s.H:0,go?function(){AU.thud();closeSheet()}:null)}
+ var go=(s.y>M.sheetGo||s.v>600);moSheetSpring(go?s.H:0,go?function(){AU.thud();closeSheet(1)}:null)}
 document.addEventListener('pointerup',moSheetUp,{passive:true});
 document.addEventListener('pointercancel',moSheetUp,{passive:true});
 var _moRender=render;render=function(){flipCapture();var r=_moRender.apply(this,arguments);moAfter();flipPlay();return r};
@@ -3745,6 +4043,7 @@ async function boot(){
  checkLevels(true);
  if(dirty&&!safe)plan(900);
  setTimeout(()=>checkLevels(false),1400);
+ try{wipeSrvKick()}catch(e){}
  setInterval(midnight,30000);
  setInterval(()=>{if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}},20000)}
 window.addEventListener('resize',function(){try{anatFit()}catch(e){}});
