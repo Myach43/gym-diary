@@ -4847,14 +4847,15 @@ function pressUp(e){var el=PRESS_EL||(e.target&&e.target.closest?e.target.closes
 document.addEventListener('pointerup',pressUp,{passive:true});
 document.addEventListener('pointercancel',pressUp,{passive:true});
 /* ===== BOOT FX: частицы собирают дневник, открывают обложку, листают 3 страницы, дышат; при готовности — разлёт искрами ===== */
-var BOOTFX_MIN_MS=3600,BOOTFX_T_OPEN=1.0,BOOTFX_T_FLIP=1.7,BOOTFX_T_REST=3.1,BOOTFX_SHEET_DUR=0.52,BOOTFX_SHEET_GAP=0.42,BOOTFX_SHEETS=3;
+var BOOTFX_MIN_MS=1900,BOOTFX_T_OPEN=0.5,BOOTFX_T_FLIP=0.9,BOOTFX_T_REST=1.7,BOOTFX_SHEET_DUR=0.38,BOOTFX_SHEET_GAP=0.27,BOOTFX_SHEETS=3,BOOTFX_THREADS=240;
 var bootFxCv=null,bootFxCtx=null,bootFxSprites=[null,null,null],bootFxCss=[],bootFxRgb=[],bootFxBgRgb=[12,17,22];
 var bootFxRun=false,bootFxMode=0,bootFxRaf=0,bootFxT0=0,bootFxTB=0,bootFxBound=false,bootFxStarted=false,bootFxFrames=0;
 var bootFxW=0,bootFxH=0,bootFxDpr=1,bootFxCx=0,bootFxCy=0,bootFxHw=0,bootFxHh=0;
-var bootFxN=904;
+var bootFxN=2200;
 var bootFxR0,bootFxAng0,bootFxRT,bootFxAT,bootFxSwirl,bootFxDelay,bootFxSize,bootFxAlpha,bootFxKind,bootFxCi,bootFxRow,bootFxPhase,bootFxTw,bootFxAmp,bootFxSp,bootFxPh2,bootFxTxArr,bootFxTyArr,bootFxJ1,bootFxJ2;
 var bootFxX,bootFxY,bootFxOx,bootFxOy,bootFxBX,bootFxBY,bootFxBVX,bootFxBVY;
-var bootFxA,bootFxCX,bootFxCY,bootFxU,bootFxV,bootFxSide,bootFxSheet;
+var bootFxA,bootFxCX,bootFxCY,bootFxU,bootFxV,bootFxSide,bootFxSheet,bootFxTail;
+var bootFxThA,bootFxThB,bootFxThAl,bootFxThW,bootFxThN=0;
 var bootFxSeed=123456789;
 var BOOTFX_TAU=6.283185307179586;
 function bootFxPhaseAt(t){if(!(t>=0))t=0;return t<BOOTFX_T_OPEN?0:(t<BOOTFX_T_FLIP?1:(t<BOOTFX_T_REST?2:3))}
@@ -4871,7 +4872,8 @@ function bootFxAlloc(){
  bootFxX=new Float32Array(n);bootFxY=new Float32Array(n);bootFxOx=new Float32Array(n);bootFxOy=new Float32Array(n);
  bootFxBX=new Float32Array(n);bootFxBY=new Float32Array(n);bootFxBVX=new Float32Array(n);bootFxBVY=new Float32Array(n);
  bootFxA=new Float32Array(n);bootFxCX=new Float32Array(n);bootFxCY=new Float32Array(n);bootFxU=new Float32Array(n);
- bootFxV=new Float32Array(n);bootFxSide=new Float32Array(n);bootFxSheet=new Float32Array(n);
+ bootFxV=new Float32Array(n);bootFxSide=new Float32Array(n);bootFxSheet=new Float32Array(n);bootFxTail=new Uint8Array(n);
+ bootFxThA=new Int32Array(BOOTFX_THREADS);bootFxThB=new Int32Array(BOOTFX_THREADS);bootFxThAl=new Float32Array(BOOTFX_THREADS);bootFxThW=new Float32Array(BOOTFX_THREADS);
 }
 function bootFxResolveVar(v){
  var guard=0,re=/var\(\s*(--[A-Za-z0-9-]+)\s*(?:,\s*([^)]*))?\)/;
@@ -4921,12 +4923,14 @@ function bootFxMakeSprites(){
  var out=[null,null,null],k;
  for(k=0;k<3;k++){
   try{
-   var c=document.createElement('canvas');c.width=64;c.height=64;
+   var c=document.createElement('canvas');c.width=32;c.height=32;
    var x=c.getContext('2d');if(!x||typeof x.createRadialGradient!=='function')continue;
-   var g=x.createRadialGradient(32,32,0,32,32,32);if(!g||typeof g.addColorStop!=='function')continue;
+   var g=x.createRadialGradient(16,16,0,16,16,16);if(!g||typeof g.addColorStop!=='function')continue;
    var rgb=bootFxRgb[k],base='rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',';
-   g.addColorStop(0,base+'1)');g.addColorStop(0.28,base+'0.68)');g.addColorStop(0.6,base+'0.2)');g.addColorStop(1,base+'0)');
-   x.fillStyle=g;x.beginPath();x.arc(32,32,32,0,BOOTFX_TAU);x.fill();
+   if(k===1){g.addColorStop(0,base+'1)');g.addColorStop(0.26,base+'0.88)');g.addColorStop(0.58,base+'0.3)');g.addColorStop(1,base+'0)')}
+   else if(k===0){g.addColorStop(0,base+'1)');g.addColorStop(0.28,base+'0.72)');g.addColorStop(0.6,base+'0.22)');g.addColorStop(1,base+'0)')}
+   else{g.addColorStop(0,base+'0.92)');g.addColorStop(0.28,base+'0.56)');g.addColorStop(0.6,base+'0.16)');g.addColorStop(1,base+'0)')}
+   x.fillStyle=g;x.beginPath();x.arc(16,16,16,0,BOOTFX_TAU);x.fill();
    out[k]=c;
   }catch(e){out[k]=null}
  }
@@ -4961,147 +4965,221 @@ function bootFxLayout(){
  try{bootFxCv.width=Math.max(1,Math.round(W*dpr));bootFxCv.height=Math.max(1,Math.round(H*dpr))}catch(e){}
  bootFxBuild();
 }
-/* Раскладка: 220 обложка, 40 торец страниц, 250 пыль страниц, 84 строки-тире (2 стр. x 6 x 7),
-   240 три перелистываемых листа (3 x (56 пыль + 24 текст)), 56 пыль вокруг, 14 блик = 904 */
+/* Раскладка 2200: обложка 380 (контур 96 + внутр. контур 80 + рамка 80 + корешок 76 + эмблема 48),
+   торец 240 (6 линий x 40), пыль страниц 520, строки 140 (2 x 7 x 10), листы 420 (3 x (100 пыль + 40 текст)),
+   пыль вокруг 220, блик корешка 30, искры 250; нитей 206 */
 function bootFxBuild(){
  if(!bootFxRT)return;
  var N=bootFxN,hw=bootFxHw,hh=bootFxHh,cx=bootFxCx,cy=bootFxCy,R=Math.max(hw,hh*1.15);
  bootFxSeed=123456789;bootFxRndNext();
  var idx=0,i,j,k,u,v,side,persp,cu,cv,ang,rad;
+ var rnd=bootFxRndNext;
+ for(i=0;i<N;i++)bootFxTail[i]=0;
  function orb(){var dx=bootFxCX[idx]-cx,dy=bootFxCY[idx]-cy;bootFxRT[idx]=Math.sqrt(dx*dx+dy*dy);bootFxAT[idx]=Math.atan2(dy,dx)}
- function base(kind,ci,sz,al){bootFxKind[idx]=kind;bootFxCi[idx]=ci;bootFxSize[idx]=sz;bootFxAlpha[idx]=al;bootFxRow[idx]=-1;bootFxSheet[idx]=-1;bootFxSide[idx]=0}
- function closedCtrl(){cu=0.06+0.88*bootFxRndNext();cv=-0.92+1.84*bootFxRndNext();persp=0.82+0.18*((cv+1)*0.5);bootFxCX[idx]=(cx-hw*0.5)+cu*hw*persp;bootFxCY[idx]=cy+cv*hh*0.92}
+ function base(kind,ci,sz,al){bootFxKind[idx]=kind;bootFxCi[idx]=ci;bootFxSize[idx]=sz;bootFxAlpha[idx]=al;bootFxRow[idx]=-1;bootFxSheet[idx]=-1;bootFxSide[idx]=0;bootFxTail[idx]=0}
+ function closedCtrl(){cu=0.06+0.88*rnd();cv=-0.92+1.84*rnd();persp=0.82+0.18*((cv+1)*0.5);bootFxCX[idx]=(cx-hw*0.5)+cu*hw*persp;bootFxCY[idx]=cy+cv*hh*0.92}
+ function pickC(txp){var q=rnd();return q<txp?1:(q<txp+0.45?0:2)}
  function cover(uu,vv,ci,sz,al){base(0,ci,sz,al);persp=0.82+0.18*((vv+1)*0.5);bootFxU[idx]=uu;bootFxV[idx]=vv;bootFxCX[idx]=(cx-hw*0.5)+uu*hw*persp;bootFxCY[idx]=cy+vv*hh*0.95;orb();idx++}
- /* 1. Обложка: контур 80 */
- for(i=0;i<80;i++){
-  var edge=i%4,q=bootFxRndNext();
-  if(edge===0){u=q;v=-1}else if(edge===1){u=q;v=1}else if(edge===2){u=0;v=-1+2*bootFxRndNext()}else{u=1;v=-1+2*bootFxRndNext()}
-  u=Math.max(0,Math.min(1,u+(bootFxRndNext()-0.5)*0.025));v=Math.max(-1,Math.min(1,v+(bootFxRndNext()-0.5)*0.03));
-  cover(u,v,bootFxRndNext()<0.5?0:1,2.4+bootFxRndNext()*2.2,0.5+bootFxRndNext()*0.42);
+ var OUT=0,INN=96,FRM=176,SPN=256,EMB=332,EDG=380,DUST=620,ROW=1140,SHT=1280,AMB=1700,HL=1920,SPK=1950;
+ /* 1. обложка: внешний контур 96 (4x24, по порядку) */
+ for(k=0;k<4;k++){
+  for(i=0;i<24;i++){
+   var tq=(i+0.5)/24+(rnd()-0.5)*0.014;
+   if(tq<0)tq=0;else if(tq>1)tq=1;
+   if(k===0){u=tq;v=-1}else if(k===1){u=1;v=-1+2*tq}else if(k===2){u=1-tq;v=1}else{u=0;v=1-2*tq}
+   cover(u,v,pickC(0.34),2.6+rnd()*2.0,0.58+rnd()*0.36);
+  }
  }
- /* рамка 44 */
- for(i=0;i<44;i++){
-  var s=i%4,t=Math.floor(i/4)/10;
-  if(s===0){u=0.12+0.76*t;v=-0.82}else if(s===1){u=0.12+0.76*t;v=0.82}else if(s===2){u=0.12;v=-0.82+1.64*t}else{u=0.88;v=-0.82+1.64*t}
-  cover(u,v,bootFxRndNext()<0.3?0:2,1.8+bootFxRndNext()*1.8,0.32+bootFxRndNext()*0.38);
+ /* внутренний контур 80 (4x20) */
+ for(k=0;k<4;k++){
+  for(i=0;i<20;i++){
+   var ti=(i+0.5)/20+(rnd()-0.5)*0.016;if(ti<0)ti=0;else if(ti>1)ti=1;
+   if(k===0){u=0.035+0.93*ti;v=-0.955}else if(k===1){u=0.965;v=-0.955+1.91*ti}else if(k===2){u=0.965-0.93*ti;v=0.955}else{u=0.035;v=0.955-1.91*ti}
+   cover(u,v,pickC(0.30),2.4+rnd()*1.6,0.46+rnd()*0.36);
+  }
  }
- /* корешок 26 */
- for(i=0;i<26;i++){u=0.02+bootFxRndNext()*0.055;v=-0.93+1.86*bootFxRndNext();cover(u,v,bootFxRndNext()<0.6?0:1,2.6+bootFxRndNext()*2.4,0.5+bootFxRndNext()*0.42)}
- /* эмблема 20 */
- for(i=0;i<20;i++){
-  if(i<16){var ea=i/16*BOOTFX_TAU;u=0.48+0.17*Math.cos(ea);v=-0.10+0.30*Math.sin(ea)}
-  else{u=0.48+(bootFxRndNext()-0.5)*0.07;v=-0.10+(bootFxRndNext()-0.5)*0.10}
-  cover(u,v,i%4===0?0:1,2.2+bootFxRndNext()*1.8,0.45+bootFxRndNext()*0.42);
+ /* внутренняя рамка 80 (4x20) */
+ for(k=0;k<4;k++){
+  for(i=0;i<20;i++){
+   var tf=(i+0.5)/20+(rnd()-0.5)*0.016;if(tf<0)tf=0;else if(tf>1)tf=1;
+   if(k===0){u=0.13+0.74*tf;v=-0.80}else if(k===1){u=0.87;v=-0.80+1.60*tf}else if(k===2){u=0.87-0.74*tf;v=0.80}else{u=0.13;v=0.80-1.60*tf}
+   cover(u,v,pickC(0.26),2.4+rnd()*1.5,0.34+rnd()*0.34);
+  }
  }
- /* пыль внутри обложки 50 */
- for(i=0;i<50;i++){u=0.07+bootFxRndNext()*0.86;v=-0.92+1.84*bootFxRndNext();cover(u,v,bootFxRndNext()<0.45?0:(bootFxRndNext()<0.6?1:2),1.6+bootFxRndNext()*1.6,0.12+bootFxRndNext()*0.26)}
- /* 2. Торец страниц 40: 5 параллельных линий из точек справа от обложки */
- for(i=0;i<40;i++){
-  k=Math.floor(i/8);v=-0.9+1.8*bootFxRndNext();persp=0.82+0.18*((v+1)*0.5);
-  base(5,bootFxRndNext()<0.5?1:2,1.8+bootFxRndNext()*1.8,0.36+bootFxRndNext()*0.4);
-  bootFxSide[idx]=1;bootFxU[idx]=0.04+0.92*bootFxRndNext();bootFxV[idx]=-0.92+1.84*bootFxRndNext();
-  bootFxCX[idx]=(cx+hw*0.5*persp)+1.0+k*1.9;bootFxCY[idx]=cy+v*hh*0.88;
-  orb();idx++;
+ /* корешок 76: две яркие линии x 38 */
+ for(j=0;j<2;j++){
+  for(i=0;i<38;i++){
+   var ts=(i+0.5)/38;
+   u=0.022+j*0.052+(rnd()-0.5)*0.012;if(u<0.005)u=0.005;
+   v=-0.92+1.84*ts+(rnd()-0.5)*0.01;
+   cover(u,v,rnd()<0.62?1:0,3.0+rnd()*2.0,0.62+rnd()*0.33);
+  }
  }
- /* 3. Пыль страниц 250: 120 правая, 130 левая */
- for(i=0;i<250;i++){
-  side=i<120?1:-1;
-  base(1,bootFxRndNext()<0.35?0:(bootFxRndNext()<0.6?1:2),2.0+bootFxRndNext()*2.4,0.15+bootFxRndNext()*0.33);
+ /* эмблема 48: кольцо 36 + центр 12 */
+ for(i=0;i<36;i++){
+  var ea=i/36*BOOTFX_TAU;
+  u=0.50+0.17*Math.cos(ea);v=-0.08+0.30*Math.sin(ea);
+  cover(u,v,i%3===0?1:(i%3===1?0:1),2.6+rnd()*1.8,0.58+rnd()*0.34);
+ }
+ for(i=0;i<12;i++){
+  u=0.50+(rnd()-0.5)*0.07;v=-0.08+(rnd()-0.5)*0.12;
+  cover(u,v,rnd()<0.5?1:0,2.4+rnd()*1.6,0.55+rnd()*0.35);
+ }
+ /* 2. торец/стопка: 6 параллельных линий x 40 = 240 */
+ for(k=0;k<6;k++){
+  for(i=0;i<40;i++){
+   var te=(i+0.5)/40;
+   v=-0.92+1.84*te;persp=0.82+0.18*((v+1)*0.5);
+   base(5,pickC(0.38),2.6+rnd()*1.8,0.48+rnd()*0.38);
+   bootFxSide[idx]=1;
+   bootFxU[idx]=0.88+k*0.022;
+   bootFxV[idx]=v;
+   bootFxCX[idx]=(cx+hw*0.5*persp)+1.2+k*1.9;
+   bootFxCY[idx]=cy+v*hh*0.88;
+   orb();idx++;
+  }
+ }
+ /* 3. пыль по страницам 520: 260 справа, 260 слева */
+ for(i=0;i<520;i++){
+  side=i<260?1:-1;
+  base(1,pickC(0.22),2.4+rnd()*2.0,0.22+rnd()*0.32);
   bootFxSide[idx]=side;
-  bootFxU[idx]=0.04+0.92*Math.pow(bootFxRndNext(),0.92);
-  bootFxV[idx]=-0.93+1.86*bootFxRndNext();
+  bootFxU[idx]=0.04+0.92*Math.pow(rnd(),0.92);
+  bootFxV[idx]=-0.93+1.86*rnd();
   closedCtrl();orb();idx++;
  }
- /* 4. Строки-тире: 2 страницы x 6 строк x 7 точек = 84 */
+ /* 4. строки-тире 140: 2 страницы x 7 строк x 10 точек */
  for(j=0;j<2;j++){
-  side=j?1:-1;
-  for(k=0;k<6;k++){
-   var lv=-0.66+k*0.25,st0=0.15+bootFxRndNext()*0.03,en0=(k===5)?0.56:(0.82+bootFxRndNext()*0.04);
-   for(i=0;i<7;i++){
-    var tt=i/6,uu=st0+(en0-st0)*tt,vv=lv+0.05*Math.sin(tt*BOOTFX_TAU+k);
-    base(2,(k%3===0&&i%2===0)?0:1,2.9+bootFxRndNext()*1.8,0.55+bootFxRndNext()*0.4);
+  side=j?-1:1;
+  for(k=0;k<7;k++){
+   var lv=-0.68+k*0.21,st0=0.15+rnd()*0.03,en0=(k===6)?0.56:(0.83+rnd()*0.04);
+   for(i=0;i<10;i++){
+    var tt=i/9,uu=st0+(en0-st0)*tt,vv=lv+0.035*Math.sin(tt*BOOTFX_TAU+k+(j?1.3:0));
+    base(2,(k%3===0&&i%2===0)?1:pickC(0.28),2.8+rnd()*1.8,0.58+rnd()*0.36);
     bootFxRow[idx]=k;bootFxSide[idx]=side;bootFxU[idx]=uu;bootFxV[idx]=vv;
     closedCtrl();orb();idx++;
    }
   }
  }
- /* 5. Три перелистываемых листа: 3 x (56 пыль + 4 строки x 6 = 24 текст) = 240 */
+ /* 5. три листа 420: 3 x (100 пыль + 5 строк x 8 = 40 текст) */
  for(j=0;j<BOOTFX_SHEETS;j++){
-  for(i=0;i<56;i++){
-   base(6,bootFxRndNext()<0.4?0:(bootFxRndNext()<0.65?1:2),2.0+bootFxRndNext()*2.2,0.18+bootFxRndNext()*0.3);
+  for(i=0;i<100;i++){
+   var su0=0.04+0.92*Math.pow(rnd(),0.92),sv0=-0.93+1.86*rnd();
+   base(6,su0>0.86?1:pickC(0.28),2.4+rnd()*2.0,0.22+rnd()*0.30);
    bootFxSheet[idx]=j;bootFxRow[idx]=-1;
-   bootFxU[idx]=0.04+0.92*Math.pow(bootFxRndNext(),0.92);bootFxV[idx]=-0.93+1.86*bootFxRndNext();
+   bootFxU[idx]=su0;bootFxV[idx]=sv0;
+   if(i%3===0)bootFxTail[idx]=1;
    closedCtrl();orb();idx++;
   }
-  for(k=0;k<4;k++){
-   var slv=-0.46+k*0.31;
-   for(i=0;i<6;i++){
-    var sp=i/5,su=0.2+0.62*sp,sv=slv+0.04*Math.sin(sp*BOOTFX_TAU+k);
-    base(6,(k%2===0&&i%2===0)?0:1,2.6+bootFxRndNext()*1.6,0.55+bootFxRndNext()*0.35);
+  for(k=0;k<5;k++){
+   var slv=-0.48+k*0.26;
+   for(i=0;i<8;i++){
+    var sp=i/7,su=0.18+0.68*sp,sv=slv+0.035*Math.sin(sp*BOOTFX_TAU+k);
+    base(6,i===7?1:pickC(0.42),2.8+rnd()*1.8,0.62+rnd()*0.33);
     bootFxSheet[idx]=j;bootFxRow[idx]=1;bootFxU[idx]=su;bootFxV[idx]=sv;
+    bootFxTail[idx]=1;
     closedCtrl();orb();idx++;
    }
   }
  }
- /* 6. Пыль вокруг 56 */
- for(i=0;i<56;i++){
-  ang=bootFxRndNext()*BOOTFX_TAU;rad=R*(0.58+0.82*bootFxRndNext());
-  base(3,bootFxRndNext()<0.35?0:2,1.8+bootFxRndNext()*2.4,0.16+bootFxRndNext()*0.34);
+ /* 6. пыль вокруг 220 */
+ for(i=0;i<220;i++){
+  ang=rnd()*BOOTFX_TAU;rad=R*(0.58+0.92*rnd());
+  base(3,pickC(0.26),2.4+rnd()*1.8,0.16+rnd()*0.30);
   bootFxTxArr[idx]=cx+Math.cos(ang)*rad;bootFxTyArr[idx]=cy+Math.sin(ang)*rad;
   bootFxCX[idx]=bootFxTxArr[idx];bootFxCY[idx]=bootFxTyArr[idx];
-  bootFxAmp[idx]=3+bootFxRndNext()*9;bootFxSp[idx]=0.25+bootFxRndNext()*0.55;bootFxPh2[idx]=bootFxRndNext()*BOOTFX_TAU;
+  bootFxAmp[idx]=5+rnd()*13;bootFxSp[idx]=0.3+rnd()*0.65;bootFxPh2[idx]=rnd()*BOOTFX_TAU;
   orb();idx++;
  }
- /* 7. Блик у корешка 14 */
- for(i=0;i<14;i++){
-  v=-0.35+bootFxRndNext()*0.95;u=0.01+bootFxRndNext()*0.04;persp=0.82+0.18*((v+1)*0.5);
-  base(4,i%3===0?0:1,3.6+bootFxRndNext()*3.4,0.55+bootFxRndNext()*0.45);
+ /* 7. блик у корешка 30 */
+ for(i=0;i<30;i++){
+  v=-0.38+rnd()*0.98;u=0.01+rnd()*0.045;persp=0.82+0.18*((v+1)*0.5);
+  base(4,i%2===0?1:0,3.4+rnd()*1.6,0.62+rnd()*0.35);
   bootFxU[idx]=u;bootFxV[idx]=v;
   bootFxCX[idx]=(cx-hw*0.5)+u*hw*persp;bootFxCY[idx]=cy+v*hh*0.95;
+  bootFxTail[idx]=1;
+  orb();idx++;
+ }
+ /* 8. запас искр 250 */
+ for(i=0;i<250;i++){
+  ang=rnd()*BOOTFX_TAU;rad=R*(0.30+1.05*rnd());
+  base(7,pickC(0.42),2.4+rnd()*1.8,0.28+rnd()*0.45);
+  bootFxTxArr[idx]=cx+Math.cos(ang)*rad;bootFxTyArr[idx]=cy+Math.sin(ang)*rad;
+  bootFxCX[idx]=bootFxTxArr[idx];bootFxCY[idx]=bootFxTyArr[idx];
+  bootFxAmp[idx]=4+rnd()*14;bootFxSp[idx]=0.5+rnd()*1.1;bootFxPh2[idx]=rnd()*BOOTFX_TAU;
   orb();idx++;
  }
  for(i=0;i<N;i++){
-  bootFxSwirl[i]=0.95+bootFxRndNext()*1.25;
-  bootFxR0[i]=(1.2+1.0*bootFxRndNext())*R;
+  bootFxSwirl[i]=1.0+rnd()*1.35;
+  bootFxR0[i]=(1.2+1.0*rnd())*R;
   bootFxAng0[i]=bootFxAT[i]+bootFxSwirl[i];
-  bootFxDelay[i]=bootFxRndNext()*0.22;
-  bootFxJ1[i]=bootFxRndNext();bootFxJ2[i]=bootFxRndNext();
-  bootFxPhase[i]=bootFxRndNext()*BOOTFX_TAU;
-  bootFxTw[i]=1.1+bootFxRndNext()*2.7;
+  bootFxDelay[i]=rnd()*0.13;
+  bootFxJ1[i]=rnd();bootFxJ2[i]=rnd();
+  bootFxPhase[i]=rnd()*BOOTFX_TAU;
+  bootFxTw[i]=1.4+rnd()*3.2;
+  if(bootFxKind[i]!==6&&bootFxKind[i]!==4&&i%7===0)bootFxTail[i]=1;
+ }
+ /* светящиеся нити: пары индексов частиц, заранее */
+ bootFxThN=0;
+ function th(a,b,al,w){
+  if(bootFxThN>=BOOTFX_THREADS)return;
+  bootFxThA[bootFxThN]=a;bootFxThB[bootFxThN]=b;
+  bootFxThAl[bootFxThN]=al;bootFxThW[bootFxThN]=w;bootFxThN++;
+ }
+ function thAl(){return 0.12+rnd()*0.16}
+ function thW(){return 0.55+rnd()*0.6}
+ for(k=0;k<4;k++)for(i=0;i<8;i++){var sg1=Math.floor(i*23/8);th(OUT+k*24+sg1,OUT+k*24+sg1+1,thAl(),thW())}
+ for(k=0;k<4;k++)for(i=0;i<6;i++){var sg2=Math.floor(i*19/6);th(INN+k*20+sg2,INN+k*20+sg2+1,thAl(),thW())}
+ for(k=0;k<4;k++)for(i=0;i<5;i++){var sg3=Math.floor(i*19/5);th(FRM+k*20+sg3,FRM+k*20+sg3+1,thAl(),thW())}
+ for(j=0;j<2;j++)for(i=0;i<12;i++){var sg4=Math.floor(i*37/12);var sa4=SPN+j*38+sg4;th(sa4,sa4+1,thAl(),thW())}
+ for(i=0;i<12;i++){th(EMB+((i*3)%36),EMB+((i*3+5)%36),thAl(),thW())}
+ for(k=0;k<6;k++)for(i=0;i<4;i++){var sg5=(i*9+k*2)%38;var sa5=EDG+k*40+sg5;th(sa5,sa5+1,thAl(),thW())}
+ for(j=0;j<2;j++)for(k=0;k<7;k++){var rb=ROW+j*70+k*10;th(rb+1,rb+3,thAl(),thW());th(rb+6,rb+8,thAl(),thW())}
+ for(j=0;j<BOOTFX_SHEETS;j++){
+  var sb=SHT+j*140;
+  for(k=0;k<5;k++){var lb=sb+100+k*8;th(lb,lb+2,thAl(),thW());th(lb+4,lb+7,thAl(),thW())}
+  for(k=0;k<4;k++){th(sb+100+k*8+7,sb+100+(k+1)*8+7,thAl(),thW())}
  }
 }
 
 function bootFxScene(t){
  if(!(t>=0))t=0;
  var cx=bootFxCx,cy=bootFxCy,hw=bootFxHw,hh=bootFxHh,N=bootFxN,i,PI=Math.PI;
- var op=t<=1.0?0:(t-1.0)/0.7;if(op>1)op=1;op=op*op*(3-2*op);
+ var op;
+ if(t<=BOOTFX_T_OPEN)op=0;else{op=(t-BOOTFX_T_OPEN)/(BOOTFX_T_FLIP-BOOTFX_T_OPEN);if(op>1)op=1;op=op*op*(3-2*op)}
  var phi=PI*op;
- var bamp=t<=1?0:(t<3.1?0.5*Math.min(1,(t-1)/0.7):0.5+0.5*Math.min(1,(t-3.1)/0.35));
- var breath=1+0.015*Math.sin(t*1.45)*bamp;
- var land0=1.7+0.52,land1=1.7+0.42+0.52;
+ var openPulse=Math.sin(PI*op);
+ var bamp;
+ if(t<=BOOTFX_T_OPEN)bamp=0;
+ else if(t<BOOTFX_T_REST)bamp=0.55*Math.min(1,(t-BOOTFX_T_OPEN)/(BOOTFX_T_FLIP-BOOTFX_T_OPEN));
+ else bamp=0.55+0.45*Math.min(1,(t-BOOTFX_T_REST)/0.25);
+ var breath=(1+0.017*Math.sin(t*2.35)*bamp)*(1+0.04*openPulse);
  for(i=0;i<N;i++){
   var kd=bootFxKind[i],a=bootFxAlpha[i],x,y,al;
-  if(t<1.0){
-   var e=(t-bootFxDelay[i])/0.78;if(e<0)e=0;else if(e>1)e=1;e=1-Math.pow(1-e,3);
+  if(t<BOOTFX_T_OPEN){
+   var wait=bootFxDelay[i];
+   var e=(t-wait)/(BOOTFX_T_OPEN-0.13-wait*0.55);
+   if(e<0)e=0;else if(e>1)e=1;e=1-Math.pow(1-e,3.1);
    var sang=bootFxAng0[i]+(bootFxAT[i]-bootFxAng0[i])*e;
    var srr=bootFxR0[i]+(bootFxRT[i]-bootFxR0[i])*e;
    x=cx+Math.cos(sang)*srr;y=cy+Math.sin(sang)*srr;
-   if(kd===3){x+=Math.cos(t*bootFxSp[i]+bootFxPh2[i])*bootFxAmp[i]*e;y+=Math.sin(t*bootFxSp[i]*0.9+bootFxPh2[i])*bootFxAmp[i]*e}
-   else if(kd===4){x+=Math.sin(t*1.8+i)*1.2*e;y+=Math.cos(t*1.5+i*1.3)*1.5*e}
-   al=a*(0.15+0.85*Math.min(1,e*1.6));
-   bootFxX[i]=x;bootFxY[i]=y;bootFxA[i]=al>1?1:al;
+   if(kd===3||kd===7){var sa=kd===7?0.6:1;x+=Math.cos(t*bootFxSp[i]+bootFxPh2[i])*bootFxAmp[i]*e*sa;y+=Math.sin(t*bootFxSp[i]*0.9+bootFxPh2[i])*bootFxAmp[i]*e*sa}
+   else if(kd===4){x+=Math.sin(t*2.1+i)*1.4*e;y+=Math.cos(t*1.8+i*1.3)*1.6*e}
+   al=a*(0.12+0.88*Math.min(1,e*1.7));
+   if(al>1)al=1;
+   bootFxX[i]=x;bootFxY[i]=y;bootFxA[i]=al;
    continue;
   }
-  var tw=0.68+0.32*Math.sin(t*bootFxTw[i]+bootFxPhase[i]);
+  var tw=0.62+0.38*Math.sin(t*bootFxTw[i]+bootFxPhase[i]);
   if(kd===0){
-   var u=bootFxU[i],v=bootFxV[i];
-   var persp=0.72+0.28*((v+1)*0.5);
-   var arch=-hh*0.12*Math.sin(PI*Math.min(1,u*0.92+0.04))*(1-0.35*v);
-   var dxC=u*hw*(0.82+0.18*((v+1)*0.5)),dxO=u*hw*persp;
+   var u0=bootFxU[i],v0=bootFxV[i];
+   var persp0=0.72+0.28*((v0+1)*0.5);
+   var arch0=-hh*0.12*Math.sin(PI*Math.min(1,u0*0.92+0.04))*(1-0.35*v0);
+   var dxC=u0*hw*(0.82+0.18*((v0+1)*0.5)),dxO=u0*hw*persp0;
    var sX=(cx-hw*0.5)+(cx-(cx-hw*0.5))*op;
    x=sX+(dxC*(1-op)+dxO*op)*Math.cos(phi);
-   y=cy+v*hh*(0.95*(1-op)+(0.80+0.20*u)*op)+arch*op-hh*0.15*Math.sin(phi)*Math.sin(PI*Math.min(1,u*0.9+0.05));
-   al=a*(0.82+0.18*tw);
+   y=cy+v0*hh*(0.95*(1-op)+(0.80+0.20*u0)*op)+arch0*op-hh*0.15*Math.sin(phi)*Math.sin(PI*Math.min(1,u0*0.9+0.05));
+   al=a*(0.84+0.16*tw);
   } else if(kd===5){
    var u5=bootFxU[i],v5=bootFxV[i];
    var p5=0.72+0.28*((v5+1)*0.5);
@@ -5109,7 +5187,7 @@ function bootFxScene(t){
    var xo5=cx+hw*u5*p5,yo5=cy+v5*hh*(0.80+0.20*u5)+a5;
    x=bootFxCX[i]+(xo5-bootFxCX[i])*op;
    y=bootFxCY[i]+(yo5-bootFxCY[i])*op-hh*0.05*Math.sin(PI*op);
-   al=a*(0.35+0.65*op)*tw;
+   al=a*(0.45+0.55*op)*tw;
   } else if(kd===1){
    var u1=bootFxU[i],v1=bootFxV[i],sd1=bootFxSide[i];
    var p1=0.72+0.28*((v1+1)*0.5);
@@ -5117,60 +5195,64 @@ function bootFxScene(t){
    var xo1=cx+sd1*hw*u1*p1,yo1=cy+v1*hh*(0.80+0.20*u1)+a1;
    x=bootFxCX[i]+(xo1-bootFxCX[i])*op;
    y=bootFxCY[i]+(yo1-bootFxCY[i])*op;
-   if(t>1.7){x+=Math.sin(t*bootFxSp[i]*0.9+bootFxPhase[i])*0.9;y+=Math.cos(t*bootFxSp[i]*0.7+bootFxPhase[i]*1.2)*0.9}
-   al=a*(0.06+0.94*op)*tw;
+   if(t>BOOTFX_T_REST){x+=Math.sin(t*bootFxSp[i]*1.1+bootFxPhase[i])*1.2;y+=Math.cos(t*bootFxSp[i]*0.9+bootFxPhase[i]*1.2)*1.2}
+   al=a*(0.10+0.90*op)*tw;
   } else if(kd===2){
    var u2=bootFxU[i],v2=bootFxV[i],sd2=bootFxSide[i],r2=bootFxRow[i],rv;
-   if(sd2>0)rv=(t-1.30)/0.36;
-   else if(r2<2)rv=(t-(1.42+r2*0.14))/0.22;
-   else if(r2<4)rv=(t-(land0+0.02))/0.22;
-   else rv=(t-(land1+0.02))/0.22;
+   if(sd2>0)rv=(t-(BOOTFX_T_OPEN+0.04+r2*0.045))/0.26;
+   else rv=(t-(BOOTFX_T_FLIP+0.22+r2*0.05))/0.26;
    if(rv<0)rv=0;else if(rv>1)rv=1;rv=rv*rv*(3-2*rv);
    var p2=0.72+0.28*((v2+1)*0.5);
    var a2=-hh*0.12*Math.sin(PI*Math.min(1,u2*0.92+0.04))*(1-0.35*v2);
    x=cx+sd2*hw*u2*p2;
    y=cy+v2*hh*(0.80+0.20*u2)+a2;
-   var wave=0.5+0.5*Math.sin(t*3.0-r2*0.62);
-   al=a*rv*(0.55+0.45*wave);
+   var wave=0.5+0.5*Math.sin(t*4.4-r2*0.62-(sd2<0?1.1:0));
+   if(t>BOOTFX_T_REST)al=a*rv*(0.62+0.38*wave);
+   else al=a*rv*(0.82+0.18*wave);
   } else if(kd===6){
-   var sh=bootFxSheet[i],st=1.7+sh*0.42,ph=(t-st)/0.52;
+   var sh=bootFxSheet[i],st=BOOTFX_T_FLIP+sh*BOOTFX_SHEET_GAP,ph=(t-st)/BOOTFX_SHEET_DUR;
    if(ph<0){
-    if(t<1.16&&op<0.3){x=bootFxCX[i];y=bootFxCY[i];al=a*0.6*(1-(t-1.0)/0.16)}
-    else{bootFxA[i]=0;bootFxX[i]=bootFxCX[i];bootFxY[i]=bootFxCY[i];continue}
+    bootFxA[i]=0;bootFxX[i]=bootFxCX[i];bootFxY[i]=bootFxCY[i];continue;
    } else if(ph<=1){
     var us=bootFxU[i],vs=bootFxV[i];
     var ps=0.72+0.28*((vs+1)*0.5);
     var as=-hh*0.12*Math.sin(PI*Math.min(1,us*0.92+0.04))*(1-0.35*vs);
     var phiS=PI*(0.5-0.5*Math.cos(PI*ph));
-    var dxS=hw*us*ps;
-    x=cx+dxS*Math.cos(phiS)+hw*0.05*Math.sin(phiS)*Math.sin(PI*us);
-    y=cy+vs*hh*(0.80+0.20*us)+as-hh*0.26*Math.sin(phiS)*(0.6+0.4*(1-Math.abs(vs)));
-    var fin=Math.min(1,ph/0.10);
-    if(bootFxRow[i]>=0){var rev=(ph-0.18)/0.32;if(rev<0)rev=0;if(rev>1)rev=1;al=a*fin*rev}
+    x=cx+hw*us*ps*Math.cos(phiS)+hw*0.07*Math.sin(phiS)*Math.sin(PI*us);
+    y=cy+vs*hh*(0.80+0.20*us)+as-hh*0.30*Math.sin(phiS)*(0.6+0.4*(1-Math.abs(vs)));
+    var fin=ph/0.08;if(fin>1)fin=1;
+    if(bootFxRow[i]>=0){var rev=(ph-0.16)/0.30;if(rev<0)rev=0;else if(rev>1)rev=1;al=a*fin*rev}
     else al=a*fin;
-    al*=(0.7+0.3*tw);
+    var edge=us*us*Math.sin(phiS);
+    al*=(0.68+0.32*tw)*(1+0.55*edge);
    } else {
-    var aft=(t-(st+0.52))/0.24;if(aft<0)aft=0;
+    var aft=(t-(st+BOOTFX_SHEET_DUR))/0.20;if(aft<0)aft=0;
     if(aft>=1){bootFxA[i]=0;bootFxX[i]=bootFxCX[i];bootFxY[i]=bootFxCY[i];continue}
     var us2=bootFxU[i],vs2=bootFxV[i];
     var ps2=0.72+0.28*((vs2+1)*0.5);
     var as2=-hh*0.12*Math.sin(PI*Math.min(1,us2*0.92+0.04))*(1-0.35*vs2);
     x=cx-hw*us2*ps2;y=cy+vs2*hh*(0.80+0.20*us2)+as2;
-    al=a*(1-aft)*0.5;
+    al=a*(1-aft)*0.55;
    }
   } else if(kd===3){
    x=bootFxTxArr[i]+Math.cos(t*bootFxSp[i]+bootFxPh2[i])*bootFxAmp[i];
    y=bootFxTyArr[i]+Math.sin(t*bootFxSp[i]*0.9+bootFxPh2[i])*bootFxAmp[i];
    al=a*tw;
+  } else if(kd===7){
+   var sp7=bootFxSp[i]*1.7;
+   x=bootFxTxArr[i]+Math.cos(t*sp7+bootFxPh2[i])*bootFxAmp[i]*0.7;
+   y=bootFxTyArr[i]+Math.sin(t*sp7*0.85+bootFxPh2[i]*1.3)*bootFxAmp[i]*0.7;
+   var tw7=0.5+0.5*Math.sin(t*bootFxTw[i]*2.2+bootFxPhase[i]);tw7=tw7*tw7;
+   al=a*(0.42+0.58*tw7);
   } else {
    var go=cx+(bootFxCX[i]-cx)*0.10;
-   x=bootFxCX[i]+(go-bootFxCX[i])*op+Math.sin(t*1.8+i)*1.2;
-   y=bootFxCY[i]+Math.cos(t*1.5+i*1.3)*1.5-hh*0.06*Math.sin(PI*op);
-   var gw=0.5+0.5*Math.sin(t*2.2-i*0.9);
-   al=a*(0.45+0.55*gw);
+   x=bootFxCX[i]+(go-bootFxCX[i])*op+Math.sin(t*2.1+i)*1.3;
+   y=bootFxCY[i]+Math.cos(t*1.8+i*1.3)*1.5-hh*0.06*Math.sin(PI*op);
+   var gw=0.5+0.5*Math.sin(t*2.8-i*0.9);
+   al=a*(0.55+0.45*gw)*(0.35+0.65*Math.min(1,op));
   }
-  if(t>=1){x=cx+(x-cx)*breath;y=cy+(y-cy)*breath}
-  if(al>1)al=1;if(al<0)al=0;
+  x=cx+(x-cx)*breath;y=cy+(y-cy)*breath;
+  if(al>1)al=1;else if(al<0)al=0;
   bootFxX[i]=x;bootFxY[i]=y;bootFxA[i]=al;
  }
 }
@@ -5183,20 +5265,20 @@ function bootFxDraw(now){
  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
  if(bootFxMode===1){
   var bt=(now-bootFxTB)/1000;if(bt<0)bt=0;
-  var inh=Math.min(1,bt/0.085);
-  var bk=1-0.14*Math.sin(Math.PI*inh);
-  var bu=Math.max(0,Math.min(1,(bt-0.085)/0.43));
-  var bfade=1-bu;if(bt>0.4)bfade*=Math.max(0,(0.555-bt)/0.155);
-  var flash=bt<0.3?1-bt/0.3:0;
+  var inh=Math.min(1,bt/0.06);
+  var bk=1-0.16*Math.sin(Math.PI*inh);
+  var bu=Math.max(0,Math.min(1,(bt-0.06)/0.42));
+  var bfade=1-bu;if(bt>0.36)bfade*=Math.max(0,(0.50-bt)/0.14);
+  var flash=bt<0.24?1-bt/0.24:0;
   var p=1-Math.pow(1-bu,2.25);
-  var x,y,a,ci,sz,spr;
+  var x,y,al,ci,sz,spr;
   for(i=0;i<N;i++){
    x=cx+(bootFxBX[i]-cx)*bk+bootFxBVX[i]*0.48*p;
    y=cy+(bootFxBY[i]-cy)*bk+bootFxBVY[i]*0.48*p+20*bu*bu;
-   a=bootFxAlpha[i]*bfade*(0.68+0.32*Math.sin(t*bootFxTw[i]+bootFxPhase[i]));
-   if(a<0.012)continue;if(a>1)a=1;
+   al=bootFxAlpha[i]*bfade*(0.68+0.32*Math.sin(t*bootFxTw[i]+bootFxPhase[i]));
+   if(al<0.012)continue;if(al>1)al=1;
    ci=bootFxCi[i];sz=bootFxSize[i];
-   ctx.globalAlpha=a;spr=bootFxSprites[ci];
+   ctx.globalAlpha=al;spr=bootFxSprites[ci];
    if(spr)ctx.drawImage(spr,x-sz,y-sz,sz*2,sz*2);
    else{ctx.fillStyle=bootFxCss[ci];ctx.beginPath();ctx.arc(x,y,sz*0.62,0,BOOTFX_TAU);ctx.fill()}
   }
@@ -5210,23 +5292,43 @@ function bootFxDraw(now){
   return;
  }
  bootFxScene(t);
+ var thn=bootFxThN,j,a2,b2,xa,ya,xb,yb,dx,dy,ta,Al,Wd,maxD2;
+ maxD2=(bootFxHw+bootFxHh)*(bootFxHw+bootFxHh)*2.4;
+ for(j=0;j<thn;j++){
+  a2=bootFxThA[j];b2=bootFxThB[j];
+  ta=bootFxA[a2];if(ta<0.03)continue;
+  var tb2=bootFxA[b2];if(tb2<0.03)continue;
+  xa=bootFxX[a2];ya=bootFxY[a2];xb=bootFxX[b2];yb=bootFxY[b2];
+  dx=xb-xa;dy=yb-ya;
+  if(dx*dx+dy*dy>maxD2)continue;
+  Al=(ta<tb2?ta:tb2)*bootFxThAl[j];if(Al>1)Al=1;
+  if(Al<0.012)continue;
+  ctx.globalAlpha=Al;
+  ctx.strokeStyle=bootFxCss[bootFxCi[a2]];
+  ctx.lineWidth=bootFxThW[j];
+  ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.stroke();
+ }
  for(i=0;i<N;i++){
-  a=bootFxA[i];
-  if(a<0.012){bootFxOx[i]=0;bootFxOy[i]=0;continue}
-  if(a>1)a=1;
-  x=bootFxX[i];y=bootFxY[i];ci=bootFxCi[i];sz=bootFxSize[i];
-  var kd=bootFxKind[i];
-  if((bootFxOx[i]!==0||bootFxOy[i]!==0)&&(i%8===0||kd===6||kd===4)){
-   var dxT=x-bootFxOx[i],dyT=y-bootFxOy[i];
-   if(dxT*dxT+dyT*dyT>0.04){
-     ctx.globalAlpha=Math.min(1,a*0.32);ctx.strokeStyle=bootFxCss[ci];ctx.lineWidth=Math.max(0.7,sz*0.32);
-     ctx.beginPath();ctx.moveTo(bootFxOx[i],bootFxOy[i]);ctx.lineTo(x,y);ctx.stroke();
+  var pa=bootFxA[i];
+  if(pa<0.012){bootFxOx[i]=0;bootFxOy[i]=0;continue}
+  if(pa>1)pa=1;
+  var px=bootFxX[i],py=bootFxY[i],pci=bootFxCi[i],psz=bootFxSize[i];
+  if(bootFxTail[i]){
+   var ox=bootFxOx[i],oy=bootFxOy[i];
+   if(ox!==0||oy!==0){
+    var ddx=px-ox,ddy=py-oy,d2=ddx*ddx+ddy*ddy;
+    if(d2>0.04&&d2<900){
+     ctx.globalAlpha=Math.min(1,pa*0.42);
+     ctx.strokeStyle=bootFxCss[pci];ctx.lineWidth=Math.max(0.6,psz*0.34);
+     ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(px,py);ctx.stroke();
+    }
    }
   }
-  ctx.globalAlpha=a;spr=bootFxSprites[ci];
-  if(spr)ctx.drawImage(spr,x-sz,y-sz,sz*2,sz*2);
-  else{ctx.fillStyle=bootFxCss[ci];ctx.beginPath();ctx.arc(x,y,sz*0.62,0,BOOTFX_TAU);ctx.fill()}
-  bootFxOx[i]=x;bootFxOy[i]=y;
+  ctx.globalAlpha=pa;
+  var spr2=bootFxSprites[pci];
+  if(spr2)ctx.drawImage(spr2,px-psz,py-psz,psz*2,psz*2);
+  else{ctx.fillStyle=bootFxCss[pci];ctx.beginPath();ctx.arc(px,py,psz*0.62,0,BOOTFX_TAU);ctx.fill()}
+  bootFxOx[i]=px;bootFxOy[i]=py;
  }
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 }
@@ -5254,7 +5356,7 @@ function bootFxFrame(ts){
  bootFxFrames++;
  if(bootFxMode===1){
   var bt=(now-bootFxTB)/1000;
-  if(bt>=0.555){bootFxMode=2;bootFxRun=false;return}
+  if(bt>=0.50){bootFxMode=2;bootFxRun=false;return}
  }
  if(bootFxRun){try{bootFxRaf=requestAnimationFrame(bootFxFrame)}catch(e){bootFxRaf=0}}
 }
@@ -5310,7 +5412,6 @@ function bootFxDismiss(b){
  }
  close();
 }
-
 async function boot(){
  tgi();
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
