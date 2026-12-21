@@ -2360,6 +2360,56 @@ function trStartInvite(){
   return false;
  });
 }
+var CHAT_INBOX_BUSY=false;
+function chatDay(ms){return dk(new Date(ms))}
+function chatApplyInbox(es){
+ var n=0,i;
+ if(!Array.isArray(es))return 0;
+ for(i=0;i<es.length;i++){
+  var e=es[i];
+  if(!e||typeof e!=='object')continue;
+  var p=e.payload;
+  if(!p||typeof p!=='object')continue;
+  var day=chatDay(Number(e.created_at));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))continue;
+  if(e.kind==='weight'){
+   var kgv=Number(p.kg);
+   if(!isFinite(kgv)||kgv<20||kgv>300)continue;
+   S.bw[day]=Math.round(kgv*10)/10;
+   n++;
+  }else if(e.kind==='well'){
+   var sl=Number(p.sl),en=Number(p.en),st=Number(p.st);
+   if(!(sl>=1&&sl<=5&&Math.floor(sl)===sl&&en>=1&&en<=5&&Math.floor(en)===en&&st>=1&&st<=5&&Math.floor(st)===st))continue;
+   var w=(S.wb[day]&&typeof S.wb[day]==='object')?S.wb[day]:{};
+   w.sl=sl;w.en=en;w.st=st;
+   var wc=typeof p.c==='string'?p.c.trim().slice(0,500):'';
+   if(wc)w.c=wc;
+   S.wb[day]=w;
+   if(U.we&&U.wd){U.wd.sl=sl;U.wd.en=en;U.wd.st=st;if(wc)U.wd.c=wc}
+   n++;
+  }else if(e.kind==='note'){
+   var nt=typeof p.t==='string'?p.t.trim().slice(0,500):'';
+   if(!nt)continue;
+   S.mk[day]={i:(S.mk[day]&&S.mk[day].i)?1:0,t:nt};
+   n++;
+  }
+ }
+ return n;
+}
+function chatInboxKick(){
+ if(CHAT_INBOX_BUSY)return;
+ var init='';try{init=(TG&&TG.initData)?String(TG.initData):''}catch(e){}
+ if(!init)return;
+ CHAT_INBOX_BUSY=true;
+ API.get('/api/chat-inbox').then(function(r){
+  var entries=(r&&Array.isArray(r.entries))?r.entries:[];
+  if(!entries.length){CHAT_INBOX_BUSY=false;return}
+  var n=chatApplyInbox(entries),ids=[],i;
+  for(i=0;i<entries.length;i++){var id=entries[i]&&entries[i].id;if(typeof id==='number'&&isFinite(id)&&Math.floor(id)===id)ids.push(id)}
+  if(n>0){plan(400);try{rr()}catch(e){}toast('ok','check','Из чата: '+n+' '+pl(n,'запись','записи','записей'))}
+  return API.post('/api/chat-inbox/ack',{ids:ids}).then(function(){CHAT_INBOX_BUSY=false},function(){CHAT_INBOX_BUSY=false});
+ },function(){CHAT_INBOX_BUSY=false});
+}
 function trStartAcc(){
  var code=U.trStartCode||'';
  if(!code){closeSheet();return}
@@ -5087,6 +5137,7 @@ document.addEventListener('keydown',e=>{
 let lastVis=0;
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){flush();return}
+ try{chatInboxKick()}catch(e){}
  if(!CS)return;
  if(safe){const now=Date.now();if(now-lastVis>20000){lastVis=now;reread()}return}
  if(dirty&&!busy){clearTimeout(sT);save()}});
@@ -5271,6 +5322,7 @@ async function boot(){
  if(src!=='cloud'||pg)dirty=true;
  theme(false);render();timerRestore();cbBind();try{dnBind()}catch(e){}
  setTimeout(function(){try{trStartInvite()}catch(e){}},0);
+ setTimeout(function(){try{chatInboxKick()}catch(e){}},0);
  const b=$('#boot');if(b){b.classList.add('off');setTimeout(()=>{if(b.parentNode)b.remove()},520)}
  const nd=Object.keys(S.days).length,ne=S.lib.length;
  if(src==='cloud'){setCS('ok');lastJ=JSON.stringify(pack());toast('ok','cloud','Данные из облака на месте')}
@@ -5286,6 +5338,7 @@ async function boot(){
  setTimeout(()=>checkLevels(false),1400);
  try{wipeSrvKick()}catch(e){}
  setInterval(midnight,30000);
+ setInterval(function(){if(!document.hidden){try{chatInboxKick()}catch(e){}}},20000);
  setInterval(()=>{if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}},20000)}
 window.addEventListener('resize',function(){try{anatFit()}catch(e){}});
 /* SWITCH DRAG UI-2: тумблеры тянутся пальцем, короткий тап остаётся кликом. */
