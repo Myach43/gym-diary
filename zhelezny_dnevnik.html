@@ -2205,7 +2205,7 @@ const TABS=[['home','Тренировка','home'],['stats','Прогресс','
 const R={home:rHome,diary:rDiary,stats:rStats,trainer:rTrainer,prof:rProf,lib:rLib,set:rSet};
 const TABP={diary:'home',lib:'prof',set:'prof'};function tabPar(t){return TABP[t]||t}
 let _rendGen=0;
-function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch;U.anch=null,v=$('#view');v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
+function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#view');U.anch=null;v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
  $$('#view .panel>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,10)));
  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===tabPar(U.tab)));
  scrollTo(0,y);
