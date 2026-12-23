@@ -912,6 +912,15 @@ body.tmopen{overflow:hidden}
 <div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
 <div id="tbar"></div><div id="tm"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
 <script>
+(function(){setTimeout(function(){
+ var b=document.getElementById('boot');if(!b||b.classList.contains('off'))return;
+ var s=document.getElementById('bs');
+ if(s)s.textContent='Загрузка затянулась. Нажми, чтобы открыть заново';
+ b.style.pointerEvents='auto';b.style.cursor='pointer';
+ b.addEventListener('click',function(){location.reload()});
+},15000)})();
+</script>
+<script>
 "use strict";
 /* ЖЕЛЕЗНЫЙ ДНЕВНИК v8 — цельный файл.
    Облако: куски ≤1800 символов И ≤3500 байт, паузы, 3 попытки, два поколения,
@@ -5482,7 +5491,14 @@ document.addEventListener('pointerdown',function(e){var el=e.target&&e.target.cl
 function pressUp(e){var el=PRESS_EL||(e.target&&e.target.closest?e.target.closest(PRESS_SEL):null);PRESS_EL=null;pressBack(el)}
 document.addEventListener('pointerup',pressUp,{passive:true});
 document.addEventListener('pointercancel',pressUp,{passive:true});
-async function boot(){
+function bootTimeout(p,ms){
+ return new Promise((res,rej)=>{
+  let done=false;
+  const t=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},ms);
+  Promise.resolve(p).then(v=>{if(!done){done=true;clearTimeout(t);res(v)}},e=>{if(!done){done=true;clearTimeout(t);rej(e)}});
+ });
+}
+async function bootCore(){
  tgi();
  U.ranges=rangesLoad();U.fold={};U.anat=null;U.curPts={};
  theme(false);paintTabs();
@@ -5491,7 +5507,7 @@ async function boot(){
  if(CS){
   try{
    setBoot('Читаю облако Telegram…');
-    const r=await readCloud();
+    const r=await bootTimeout(readCloud(),8000);
     const vv=Math.max(+((r.state&&r.state.v)||0),+((r.meta&&r.meta.v)||0));
     if(r.state&&vv>8){verNew=vv;safe=true;src='ver'}
     else if(r.state){st=r.state;src='cloud';lastMetaTs=(r.meta&&r.meta.ts)||0;
@@ -5542,6 +5558,31 @@ async function boot(){
  setInterval(midnight,30000);
  setInterval(function(){if(!document.hidden){try{chatInboxKick()}catch(e){}}},20000);
  setInterval(()=>{if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}},20000)}
+async function boot(){
+ try{await bootCore()}
+ catch(e){
+  const em=String((e&&e.message)||e||'неизвестно');
+  try{safe=true;lastE=em}catch(x){}
+  const b=$('#boot');if(b){b.classList.add('off');setTimeout(()=>{if(b.parentNode)b.remove()},520)}
+  try{
+   const bb=blank();bb.cfg={...S.cfg};
+   const mm=mirrorRead();if(mm)merge(bb,mm);
+   try{merge(bb,localScan())}catch(x){}
+   if(!bb.lib.length&&!Object.keys(bb.days).length)merge(bb,startBase());
+   if(!Array.isArray(bb.rh))bb.rh=[];
+   S={...S,...bb,cfg:{...S.cfg,...(bb.cfg||{})}};
+   normalize();if(!S.rh.length)rebuild();
+   try{theme(false)}catch(x){}
+   render();
+   try{cbBind()}catch(x){}
+  }catch(x){}
+  try{
+   toast('err','warn','Ошибка запуска: '+em.slice(0,110)+'. Показана копия с телефона. Нажми, чтобы перезагрузить.',15000);
+   const tr=$('#tr');const el=tr&&tr.lastElementChild;
+   if(el){el.style.cursor='pointer';el.onclick=()=>{try{location.reload()}catch(x){}}}
+  }catch(x){}
+ }
+}
 window.addEventListener('resize',function(){try{anatFit()}catch(e){}});
 /* SWITCH DRAG UI-2: тумблеры тянутся пальцем, короткий тап остаётся кликом. */
 var SWD=(function(){
