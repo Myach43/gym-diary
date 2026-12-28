@@ -648,7 +648,9 @@ html[data-ui=v9] .chip.mini{min-height:36px}
 html[data-ui=v9] .q::after,html[data-ui=v9] .chip.mini::after{content:"";position:absolute;inset:-3px}
 html[data-ui=v9] :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 html[data-ui=v9] .li>div:first-child{flex:1;min-width:0}
-html[data-ui=v9] .li .nm,html[data-ui=v9] .ex .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .ex .nm{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+html[data-ui=v9] .eh .sp{flex:1 1 auto;min-width:0}
 html[data-ui=v9] .li .tg{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
 html[data-ui=v9] .ex .mt{flex-wrap:wrap}
 html[data-ui=v9] .sheet{max-height:86vh;max-height:86dvh;overflow-y:auto}
@@ -697,8 +699,9 @@ html[data-ui=v9] .jr-det{display:flex;flex-wrap:wrap;align-items:center;gap:7px 
 html[data-ui=v9] .jr-det .jr-note{white-space:normal;width:100%;margin-top:2px}
 html[data-ui=v9] .hs-start{margin-bottom:13px}
 html[data-ui=v9] .hs-start .hs-main{width:100%;min-height:56px;font-size:16.5px;border-radius:16px;gap:9px}
-html[data-ui=v9] .hs-start .hs-row{display:flex;gap:8px;flex-wrap:wrap}
-html[data-ui=v9] .hs-start .hs-row .btn{flex:1;min-width:128px;min-height:44px;font-size:13px}
+html[data-ui=v9] .hs-start .hs-row{display:flex;gap:10px;flex-wrap:wrap}
+html[data-ui=v9] .hs-start .hs-row .btn{flex:1;min-width:128px;min-height:44px;font-size:12.5px;line-height:1.2;padding:8px 10px;white-space:normal}
+html[data-ui=v9] .hs-start .hs-row .btn.sec{border:1px solid var(--l2);background:var(--s2)}
 html[data-ui=v9] .hs-start .card .row .sp{min-width:0}
 html[data-ui=v9] .hs-start .card .row .btn{padding-left:10px;padding-right:10px}
 /* длинные списки: не рендерим карточки за пределами экрана */
@@ -1855,16 +1858,27 @@ async function wipeDo(){
 const acw=(c,p,id)=>'<div class="acw"><input id="'+(id||'ac-'+c)+'" data-ac="'+c+'" placeholder="'+esc(p)+'" autocomplete="off"><div class="ac" id="ab-'+c+'" hidden></div></div>';
 function acRender(c){const inp=$('[data-ac="'+c+'"]'),box=$('#ab-'+c);if(!inp||!box)return;
  const raw=String(inp.value||'');if(!raw.trim()){box.hidden=true;return}
- const mine=S.lib||[],all=[];
- mine.forEach(e=>{const s=fzScore(raw,[e.n,e.g,e.t,e.s,e.en||'']);if(s>0)all.push({e:e,s:s,src:'mine',g:e.g||'Без группы'});});
- PB.forEach(e=>{if(mine.some(x=>fzSame(x.n,e.n)))return;const s=fzScore(raw,[e.n,e.en||'',e.g,e.t,e.s]);if(s>0)all.push({e:e,s:s,src:'pb',g:e.g||'Без группы'});});
- const bg={};for(const z of all)(bg[z.g]=bg[z.g]||[]).push(z);
- for(const g in bg)bg[g].sort((a,b)=>(a.src===b.src?0:(a.src==='mine'?-1:1))||(b.s-a.s));
- const groups=[...GO.filter(g=>bg[g]),...Object.keys(bg).filter(g=>!GO.includes(g))];
- let h='';for(const g of groups){
-  h+='<div class="g"><span class="gd" style="background:'+gcol(g==='Без группы'?'':g)+'"></span>'+esc(g)+'</div>';
-  for(const z of bg[g])h+='<button data-act="pick" data-c="'+c+'" data-n="'+esc(z.e.n)+'">'+esc(z.e.n)+'<span class="tiny">'+(z.e.rest?z.e.rest+'с':(z.src==='pb'?'база':''))+'</span></button>'}
- if(!all.length)h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(inp.value.trim())+'">'+'<i class="icw ic-16">'+I('plus')+'</i>'+'Создать «'+esc(inp.value.trim())+'»</button>';
+ const mine=S.lib||[],cand=[];
+ mine.forEach(e=>{cand.push({e:e,src:'mine',g:e.g||'Без группы'})});
+ PB.forEach(e=>{if(mine.some(x=>fzSame(x.n,e.n)))return;cand.push({e:e,src:'pb',g:e.g||'Без группы'})});
+ const bySrc=(a,b)=>a.src===b.src?0:(a.src==='mine'?-1:1);
+ const pick=z=>'<button data-act="pick" data-c="'+c+'" data-n="'+esc(z.e.n)+'">'+esc(z.e.n)+'<span class="tiny">'+(z.e.rest?z.e.rest+'с':(z.src==='pb'?'база':''))+'</span></button>';
+ const dirHit=(q,nm)=>{const qk=fzKey(q),nk=fzKey(nm);if(!qk||!nk)return false;if(nk.indexOf(qk)>=0)return true;const qt=fzTokens(q),nt=fzTokens(nm);if(!qt.length||!nt.length)return false;for(const a of qt){let h=false;for(const b of nt)if(fzEqTok(a,b)){h=true;break}if(!h)return false}return true};
+ const gHit=raw.trim().length>=2?GO.find(g=>fzScore(raw,[g])>=0.72):'';
+ const sG=[],s1=[],s3=[];
+ cand.forEach(z=>{
+  if(gHit&&z.g===gHit){sG.push(z);return}
+  if(dirHit(raw,z.e.n)||dirHit(raw,z.e.en||'')){z._sn=fzScore(raw,[z.e.n,z.e.en||'']);s1.push(z);return}
+  z._so=fzScore(raw,[z.e.n,z.e.en||'',z.e.g,z.e.t,z.e.s]);if(z._so>0)s3.push(z);
+ });
+ sG.sort((a,b)=>bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+ s1.sort((a,b)=>(b._sn-a._sn)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+ s3.sort((a,b)=>(b._so-a._so)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+ let h='';
+ if(gHit){h+='<div class="g"><span class="gd" style="background:'+gcol(gHit)+'"></span>'+esc(gHit)+'</div>';for(const z of sG)h+=pick(z)}
+ if(s1.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>По названию</div>';for(const z of s1)h+=pick(z)}
+ if(s3.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>Ещё совпадения</div>';for(const z of s3)h+=pick(z)}
+ if(!sG.length&&!s1.length&&!s3.length)h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(inp.value.trim())+'">'+'<i class="icw ic-16">'+I('plus')+'</i>'+'Создать «'+esc(inp.value.trim())+'»</button>';
  box.innerHTML=h;box.hidden=false}
 const acHide=()=>$$('.ac').forEach(b=>b.hidden=true);
 
@@ -4612,6 +4626,7 @@ function rLibInner(catHtml){const SRC=libSource();const rawQ=String(U.lq||''),q=
   if(q&&fzScore(rawQ,[e.n,e.en||'',e.g,e.t,e.s])<=0)continue;(bg[g]=bg[g]||[]).push(e)}
  for(const g in bg){if(q)bg[g].sort((a,b)=>fzScore(rawQ,[b.n,b.en||'',b.g,b.t,b.s])-fzScore(rawQ,[a.n,a.en||'',a.g,a.t,a.s])||a.n.localeCompare(b.n,'ru'));else if(S.cfg.ls==='n')bg[g].sort((a,b)=>a.n.localeCompare(b.n,'ru'));else if(S.cfg.ls==='u')bg[g].sort((a,b)=>(u[norm(b.n)]||0)-(u[norm(a.n)]||0))}
  const gs=[...GO.filter(g=>bg[g]),...Object.keys(bg).filter(g=>!GO.includes(g))];
+ if(q){const gh=q.length>=2?GO.find(g=>fzScore(rawQ,[g])>=0.72):'';if(gh&&bg[gh]){const gi=gs.indexOf(gh);if(gi>0){gs.splice(gi,1);gs.unshift(gh)}}}
  if(!gs.length&&!catHtml){const mineEmpty=libView()==='mine'&&!(S.lib||[]).length;
   h+='<div class="card"><div class="empty">'+I('lib')+'<p>'+(mineEmpty?'Своя база пуста. Возьми готовое упражнение из базы.':(libView()==='mine'?'Ничего не нашлось. Сбрось поиск или фильтр.':'Ничего не нашлось. Сбрось поиск или фильтр группы.'))+'</p>'+(mineEmpty?'<button class="btn sec sm" data-act="libv" data-n="base">Открыть базу</button>':'')+'</div></div>';}
  for(const g of gs){const op=q||S.cfg.lf?true:U.lo[g]!==false,co=gcol(g==='Без группы'?'':g);
