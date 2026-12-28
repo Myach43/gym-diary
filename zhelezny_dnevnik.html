@@ -602,22 +602,23 @@ html[data-ui=v9] .dnr b{flex:none;font-weight:700;color:var(--tx)}
 @keyframes spDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 html:not(.noanim) .rv:not(.go) .chart .ln{stroke-dasharray:1 2;stroke-dashoffset:1}
 html:not(.noanim) .rv:not(.go) .chart .ar,html:not(.noanim) .rv:not(.go) .chart .dot,html:not(.noanim) .rv:not(.go) .chart .lv{opacity:0}
-html:not(.noanim) .rv:not(.go) .donut .dseg{stroke-dashoffset:100}
+html:not(.noanim) .rv:not(.go) .donut:not(.morph) .dnm{stroke-dashoffset:100}
 html:not(.noanim) .rv:not(.go) .heat i.ha,html:not(.noanim) .heat.rv:not(.go) i.ha{opacity:0}
-html:not(.noanim) .rv:not(.go) .fi,html:not(.noanim) .rv:not(.go) .voltk i{transform:scaleX(0)}
+html:not(.noanim) .rv:not(.go) .br .fi,html:not(.noanim) .rv:not(.go) .wkr .wkfi,html:not(.noanim) .rv:not(.go) .voltk i{transform:scaleX(0)}
+html:not(.noanim) .rv:not(.go) .barsplit{transform:scaleX(0)}
 html:not(.noanim) .rv.go .chart .ln{stroke-dasharray:1 2;animation:lnDraw 1.1s cubic-bezier(.65,0,.35,1) both}
 html:not(.noanim) .rv.go .chart .ar{animation:arIn .4s var(--e) .8s backwards}
 html:not(.noanim) .rv.go .chart .dot{animation:dotPop .22s var(--e) backwards;animation-delay:var(--d,0ms)}
 html:not(.noanim) .rv.go .chart .lv{animation:arIn .3s var(--e) .95s backwards}
-html:not(.noanim) .rv.go .donut .dseg{animation:dnDraw 1s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i,0)*36ms)}
+html:not(.noanim) .rv.go .donut:not(.morph) .dnm{animation:dnDraw 1s cubic-bezier(.65,0,.35,1) both}
 html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha{animation:hpIn .22s var(--e) backwards;animation-delay:calc(var(--i,0)*24ms)}
 html:not(.noanim) .spark polyline{stroke-dasharray:1 2;animation:spDraw .9s cubic-bezier(.65,0,.35,1) both}
 html:not(.noanim) .panel.quiet .chartbox{animation:cbIn .18s var(--e) backwards}
 html:not(.noanim) .panel.quiet .rv.go .heat i.ha,html:not(.noanim) .panel.quiet .heat.rv.go i.ha{animation:none}
 html:not(.noanim) .rv.go .chartbox.noin .ln,html:not(.noanim) .chartbox.rv.go.noin .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
-html:not(.noanim) .rv.go .chartbox.noin .ar,html:not(.noanim) .rv.go .chartbox.noin .dot,html:not(.noanim) .rv.go .chartbox.noin .lv,html:not(.noanim) .chartbox.rv.go.noin .ar,html:not(.noanim) .chartbox.rv.go.noin .dot,html:not(.noanim) .chartbox.rv.go.noin .lv,html:not(.noanim) .donut.rv.go.noin .dseg,html:not(.noanim) .rv.go .donut.noin .dseg{animation:none}
+html:not(.noanim) .rv.go .chartbox.noin .ar,html:not(.noanim) .rv.go .chartbox.noin .dot,html:not(.noanim) .rv.go .chartbox.noin .lv,html:not(.noanim) .chartbox.rv.go.noin .ar,html:not(.noanim) .chartbox.rv.go.noin .dot,html:not(.noanim) .chartbox.rv.go.noin .lv,html:not(.noanim) .rv.go .donut.noin .dnm{animation:none}
 html:not(.noanim) .panel.quiet .chartbox.noin{animation:none}
-@media(prefers-reduced-motion:reduce){html:not(.noanim) .rv.go .chart .ln,html:not(.noanim) .rv.go .chart .ar,html:not(.noanim) .rv.go .chart .dot,html:not(.noanim) .rv.go .chart .lv,html:not(.noanim) .rv.go .donut .dseg,html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha,html:not(.noanim) .spark polyline,html:not(.noanim) .panel.quiet .chartbox{animation:none}}
+@media(prefers-reduced-motion:reduce){html:not(.noanim) .rv.go .chart .ln,html:not(.noanim) .rv.go .chart .ar,html:not(.noanim) .rv.go .chart .dot,html:not(.noanim) .rv.go .chart .lv,html:not(.noanim) .rv.go .donut:not(.morph) .dnm,html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha,html:not(.noanim) .spark polyline,html:not(.noanim) .panel.quiet .chartbox{animation:none}}
 html[data-ui=v9] .avit,html[data-ui=v9] .avcrown{display:none}
 html[data-ui=v9] .avglow,html[data-ui=v9] .avhalo{display:none}
 html[data-ui=v9] .lv-hero::before,html[data-ui=v9] .lv-hero::after{display:none}
@@ -978,8 +979,8 @@ html:not(.noanim) .mshead .ic{transition:transform .2s var(--e)}
 .balh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
 .baln{font-size:13px;font-weight:700}
 .balv{font-size:12px;color:var(--t2);white-space:nowrap}
-.barsplit{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--s2)}
-.barsplit .fi{height:100%;flex:none;transform-origin:left}
+.barsplit{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--s2);transform-origin:left}
+.barsplit .fi{height:100%;flex:none}
 .barsplit .fi:first-child{border-radius:5px 0 0 5px}
 .barsplit .fi:last-child{border-radius:0 5px 5px 0}
 .balhint{font-size:11.5px;color:var(--t3);margin-top:5px;line-height:1.35}
@@ -2445,7 +2446,9 @@ function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#vi
  try{segSync()}catch(e){}
  var _asig=U.tab+'|'+(U.tab==='stats'?(S.cfg.sp+'|'+(U.ranges?U.ranges.sets:'')+'|'+(U.ranges?U.ranges.chart:'')+'|'+(U.sx||'')+'|'+(U.pm||'')+'|'+(U.prt||'')+'|'+JSON.stringify(S.bw)+'|'+Object.keys(S.days).length):'');
  var _aCh=_asig!==U._animSig;U._animSig=_asig;
- if(U.tab==='stats'&&_aCh)U._cntChanged=1;
+ var _cntSig=U.tab+'|'+(U.tab==='stats'?(function(){var n=0,d=0,k,a,i;for(k in S.days){a=S.days[k];if(a&&a.length){d++;for(i=0;i<a.length;i++)n+=a[i].s?a[i].s.length:0}}return S.cfg.sp+'|'+JSON.stringify(S.bw)+'|'+d+'|'+n})():'');
+ var _cntCh=_cntSig!==U._cntSig;U._cntSig=_cntSig;
+ if(U.tab==='stats'&&_cntCh)U._cntChanged=1;
  try{chartAnim(_aCh&&U.tab==='stats')}catch(e){}
  try{rvInit()}catch(e){}
  try{pctInit()}catch(e){}
@@ -4187,6 +4190,7 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  if(U._dnSnap!==dsnap){U._dnSnap=dsnap;U.dnSel=null}
  if(U.dnSel&&!dp.some(p=>p.n===U.dnSel))U.dnSel=null;
  U._dn={total:dtot,parts:dp.map(p=>({n:p.n,c:p.c,v:p.v}))};
+ if(!dtot){U._dnPrev=null;U._dnMorphPlan=null}
  const sel=U.dnSel||null,selP=sel?dp.find(p=>p.n===sel):null;
  if(dtot>0){
   h+='<div class="dnw"><div class="dnwrap rv">'+donutSvg(dp,dtot,92,sel)+'<div class="dnc"><b>'+(selP?selP.v:dtot)+'</b><span>'+(selP?esc(selP.n):'подх.')+'</span></div></div><div class="dnl'+(sel?' has-sel':'')+'">';
@@ -4279,16 +4283,55 @@ function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min
  return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path class="ar" d="'+a+'" fill="'+col+'" fill-opacity=".14"/><path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text class="lv" x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
 
 /* Кольцевая диаграмма распределения по группам мышц */
+function dnLayout(parts,total){
+ var acc=0,out=[],i;
+ for(i=0;i<parts.length;i++){
+  var p=parts[i];if(!(p.v>0)||!(total>0))continue;
+  var frac=Math.min(1,p.v/total),L=Math.max(0.8,frac*100),start=acc*100;
+  out.push({n:p.n,c:p.c,v:p.v,start:acc,frac:frac,L:L,dash:L.toFixed(2)+' 200',off:String((-start).toFixed(2))});
+  acc+=frac;
+ }
+ return out;
+}
 function donutSvg(parts,total,sz,sel){
- sz=sz||92;const r=(sz-16)/2,cx=sz/2,cy=sz/2;let acc=0,segs='';
- for(let i=0;i<parts.length;i++){const p=parts[i];if(!(p.v>0)||!(total>0))continue;
-  const frac=Math.min(1,p.v/total),L=Math.max(0.8,frac*100),rot=acc*360-90;
-  const st=sel?(sel===p.n?' on':' dim'):'';
-  segs+='<circle class="dseg'+st+'" data-act="dnsel" data-g="'+esc(p.n)+'" data-i="'+i+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="11" stroke-dasharray="'+L.toFixed(2)+' 200" pathLength="100" transform="rotate('+rot.toFixed(1)+' '+cx+' '+cy+')"/>';
-  acc+=frac}
+ sz=sz||92;var r=(sz-16)/2,cx=sz/2,cy=sz/2;
+ var lay=dnLayout(parts,total),i,segs='';
+ for(i=0;i<lay.length;i++){
+  var p=lay[i];
+  var st=sel?(sel===p.n?' on':' dim'):'';
+  segs+='<circle class="dseg'+st+'" data-act="dnsel" data-g="'+esc(p.n)+'" data-i="'+i+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="11" stroke-dasharray="'+p.dash+'" stroke-dashoffset="'+p.off+'" pathLength="100" transform="rotate(-90 '+cx+' '+cy+')"/>';
+ }
  var dsig='';try{dsig=JSON.stringify([total,parts])}catch(e){}
  U._dsig=U._dsig||{};var dsame=!!(U._rq&&U._dsig.d===dsig&&dsig!=='');U._dsig.d=dsig;
- return '<svg class="donut'+(dsame?' noin':'')+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц">'+segs+'</svg>';
+ var hard=document.documentElement.classList.contains('noanim')||(typeof moReduce==='function'&&moReduce());
+ var prev=U._dnPrev;
+ var morph=!!(U._rq&&prev&&prev.sig!==dsig&&dsig!==''&&!hard&&lay.length);
+ if(morph)U._dnMorphPlan={prev:prev.parts,now:lay};else U._dnMorphPlan=null;
+ U._dnPrev={sig:dsig,parts:lay};
+ var mid='dnm'+uid();
+ return '<svg class="donut'+(morph?' morph':(dsame?' noin':''))+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц"><defs><mask id="'+mid+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+sz+'" height="'+sz+'"><circle class="dnm" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#fff" stroke-width="20" stroke-dasharray="100 100" stroke-dashoffset="0" pathLength="100" transform="rotate(-90 '+cx+' '+cy+')"/></mask></defs><g mask="url(#'+mid+')">'+segs+'</g></svg>';
+}
+function dnMorphInit(){
+ try{
+  var plan=U._dnMorphPlan;U._dnMorphPlan=null;
+  if(!plan)return;
+  if(typeof Element==='undefined'||!Element.prototype||typeof Element.prototype.animate!=='function')return;
+  if(document.documentElement.classList.contains('noanim'))return;
+  if(typeof moReduce==='function'&&moReduce())return;
+  var prev={},i;
+  for(i=0;i<plan.prev.length;i++)prev[plan.prev[i].n]=plan.prev[i];
+  var els=document.querySelectorAll('#view .donut.morph .dseg');
+  for(i=0;i<els.length;i++){
+   var el=els[i],n=el.getAttribute('data-g'),p=prev[n];
+   var toDash=el.getAttribute('stroke-dasharray')||'0 200',toOff=el.getAttribute('stroke-dashoffset')||'0',toStroke=el.getAttribute('stroke')||'';
+   var from=p?{strokeDasharray:p.dash,strokeDashoffset:p.off,stroke:p.c}:{strokeDasharray:'0 200',strokeDashoffset:toOff,stroke:toStroke};
+   var to={strokeDasharray:toDash,strokeDashoffset:toOff,stroke:toStroke};
+   try{
+    var an=el.animate([from,to],{duration:450,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    if(an){(function(anim){try{anim.onfinish=function(){try{anim.cancel()}catch(e){}}}catch(e){}})(an)}
+   }catch(e){}
+  }
+ }catch(e){}
 }
 
 /* ===== ДОНАТ: выбор и перетаскивание пальцем по кольцу ===== */
@@ -4531,12 +4574,10 @@ function rvMarks(){
   if(document.documentElement.classList.contains('noanim'))return;
   if(typeof moReduce==='function'&&moReduce())return;
   if(typeof M==='undefined'||!M.effects)return;
-  var dg=document.querySelectorAll('#view .donut:not(.noin) .dseg'),i;
-  for(i=0;i<dg.length;i++){try{dg[i].style.setProperty('--i',String(Math.min(i,9)))}catch(e){}}
   if(document.querySelector('#view .panel.quiet'))return;
   var hc=document.querySelectorAll('#view .heat i[data-d]');
   var from=Math.max(0,hc.length-8);
-  for(i=from;i<hc.length;i++){hc[i].classList.add('ha');try{hc[i].style.setProperty('--i',String(i-from))}catch(e){}}
+  for(var i=from;i<hc.length;i++){hc[i].classList.add('ha');try{hc[i].style.setProperty('--i',String(i-from))}catch(e){}}
  }catch(e){}
 }
 function chartAnim(changed){
@@ -4555,9 +4596,10 @@ function rvBars(root){
   var chs=root.parentNode.children,n=0,j;
   for(j=0;j<chs.length;j++){if(chs[j].classList&&chs[j].classList.contains(cls)){if(chs[j]===root){base=Math.min(n,9)*24;break}n++}}
  }
- var bars=root.querySelectorAll('.fi, .voltk i'),i;
+ var bars=cls==='balrow'?root.querySelectorAll('.barsplit'):root.querySelectorAll('.fi, .voltk i'),i;
  for(i=0;i<bars.length;i++){
   var el=bars[i];
+  if(cls!=='balrow'&&el.closest&&el.closest('.barsplit'))continue;
   if(el.__rvb||!el.animate)continue;
   el.__rvb=1;
   try{el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:480,delay:base+Math.min(i,9)*24,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}
@@ -4573,6 +4615,7 @@ function rvInit(){
  var els=document.querySelectorAll('#view .rv');
  if(!els.length)return;
  rvMarks();
+ try{dnMorphInit()}catch(e){}
  var hard=document.documentElement.classList.contains('noanim')||(typeof moReduce==='function'&&moReduce());
  var quiet=!!document.querySelector('#view .panel.quiet');
  var noIO=typeof IntersectionObserver==='undefined';
@@ -6055,6 +6098,7 @@ function moInd(){try{var bar=document.getElementById('tabbar');if(!bar)return;
  ind.setAttribute('data-k',act.getAttribute('data-t')||'');ind.setAttribute('data-x',String(x));
  if(!ind.classList.contains('ready'))wbRaf(function(){ind.classList.add('ready')});
 }catch(e){}}
+var CNT=new WeakMap();
 function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
  moInd();
  var v=document.getElementById('view');
@@ -6062,7 +6106,6 @@ function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
   var cards=v.querySelectorAll('.panel > .card, .panel > .chips, .panel > .dnav, .panel > .seg3');
   for(var c=0;c<cards.length&&c<6;c++){(function(el,i){if(el.animate){try{el.animate([{opacity:0,transform:'translateY('+M.rise+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:MD(M.enter),delay:i*MD(M.stagger),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}}})(cards[c],c)}
  }
- var CNT=new WeakMap();
  function cntParse(txt){var m=/^([+-]?)(\d+(?:[.,]\d+)?)([\s\S]*)$/.exec(txt);if(!m)return null;
   var okUnit=/^(?:\s*(?:т|кг|xp|подх\.?|трен\.?|нед\.?|мин|с|%))?(?:\s*\/\s*[+-]?\d+(?:[.,]\d+)?\s*xp)?(?:\s*·\s*максимум)?$/i.test(m[3]);
   if(!okUnit)return null;
@@ -6081,7 +6124,7 @@ function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
  var enter=MOT.enter||(U.tab==='stats'&&U._cntChanged);
  if(U._cntChanged)U._cntChanged=0;
  var nodes=document.querySelectorAll('#view [data-cnt], #view .kpi2c .v, #view .nums span, #view span.mono, #view b.mono');
- for(var ci=0;ci<nodes.length;ci++){var nd=nodes[ci];if(nd.children.length)continue;if(nd.hasAttribute&&nd.hasAttribute('data-pct'))continue;
+ for(var ci=0;ci<nodes.length;ci++){var nd=nodes[ci];if(nd.children.length)continue;if(nd.hasAttribute&&nd.hasAttribute('data-pct'))continue;if(nd.classList&&nd.classList.contains('wkv'))continue;
   var txt=String(nd.textContent||'').trim();if(!txt||!/\d/.test(txt))continue;
   if(/^\d{4}-\d{2}-\d{2}/.test(txt))continue;
   var nums=cntParse(txt);if(!nums||!nums.length)continue;
