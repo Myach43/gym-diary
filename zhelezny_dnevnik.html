@@ -699,7 +699,7 @@ html[data-ui=v9] .jr-det{display:flex;flex-wrap:wrap;align-items:center;gap:7px 
 html[data-ui=v9] .jr-det .jr-note{white-space:normal;width:100%;margin-top:2px}
 html[data-ui=v9] .hs-start{margin-bottom:13px}
 html[data-ui=v9] .hs-start .hs-main{width:100%;min-height:56px;font-size:16.5px;border-radius:16px;gap:9px}
-html[data-ui=v9] .hs-start .hs-row{display:flex;gap:10px;flex-wrap:wrap}
+html[data-ui=v9] .hs-start .hs-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 html[data-ui=v9] .hs-start .hs-row .btn{flex:1;min-width:128px;min-height:44px;font-size:12.5px;line-height:1.2;padding:8px 10px;white-space:normal}
 html[data-ui=v9] .hs-start .hs-row .btn.sec{border:1px solid var(--l2);background:var(--s2)}
 html[data-ui=v9] .hs-start .card .row .sp{min-width:0}
@@ -1123,28 +1123,51 @@ const ffull=k=>{const p=String(k).split('-');return p[2]+'.'+p[1]+'.'+p[0]};
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;if(Math.abs(m-n)>3)return 9;let p=rng(n+1);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 /* ==== FUZZY-ПОИСК (офлайн, без словарей) ==== */
 const FZ_LAY={q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ъ',a:'ф',s:'ы',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'э',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю'};
-function fzLayout(s){let o='';for(const ch of String(s==null?'':s).toLowerCase())o+=(FZ_LAY[ch]!=null?FZ_LAY[ch]:ch);return o}
-function fzKey(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+const FZ_MLAY=new Map(),FZ_MKEY=new Map(),FZ_MDL=new Map(),FZ_MSKL=new Map(),FZ_MSTM=new Map(),FZ_MTOK=new Map(),FZ_MEQ=new Map();
+const FZ_LIM=3000;
+function fzLayout(s){const k=String(s==null?'':s);let v=FZ_MLAY.get(k);if(v!==undefined)return v;
+ let o='';for(const ch of k.toLowerCase())o+=(FZ_LAY[ch]!=null?FZ_LAY[ch]:ch);
+ if(FZ_MLAY.size>=FZ_LIM)FZ_MLAY.clear();FZ_MLAY.set(k,o);return o}
+function fzKey(s){const k=String(s==null?'':s);let v=FZ_MKEY.get(k);if(v!==undefined)return v;
+ v=k.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').replace(/\s+/g,' ').trim();
+ if(FZ_MKEY.size>=FZ_LIM)FZ_MKEY.clear();FZ_MKEY.set(k,v);return v}
 function fzDL(a,b,max){a=String(a==null?'':a);b=String(b==null?'':b);if(a===b)return 0;
- const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const lim=max==null?1e9:max;if(Math.abs(m-n)>lim)return lim+1;
- let prev2=null,prev=rng(n+1),cur=null,i,j;for(j=0;j<=n;j++)prev[j]=j;
- for(i=1;i<=m;i++){cur=[i];let mn=i;
-  for(j=1;j<=n;j++){
-   let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
-   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,prev2[j-2]+1);
-   cur[j]=v;if(v<mn)mn=v;}
-  if(mn>lim)return lim+1;
-  prev2=prev;prev=cur;}
- return prev[n]}
-function fzSkel(s){return fzKey(s).replace(/[^a-zа-я]/g,'').replace(/[аеёиоуыэюяaeiouy]/g,'')}
+ const mk=a+'\u0001'+b+'\u0001'+(max==null?'n':max);let mv=FZ_MDL.get(mk);if(mv!==undefined)return mv;
+ const m=a.length,n=b.length;let res;
+ if(!m)res=n;else if(!n)res=m;else{
+  const lim=max==null?1e9:max;
+  if(Math.abs(m-n)>lim)res=lim+1;else{
+   let prev2=null,prev=rng(n+1),cur=null,i,j;res=-1;for(j=0;j<=n;j++)prev[j]=j;
+   for(i=1;i<=m;i++){cur=[i];let mn=i;
+    for(j=1;j<=n;j++){
+     let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+     if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,prev2[j-2]+1);
+     cur[j]=v;if(v<mn)mn=v;}
+    if(mn>lim){res=lim+1;break}
+    prev2=prev;prev=cur;}
+   if(res<0)res=prev[n];}}
+ if(FZ_MDL.size>=FZ_LIM)FZ_MDL.clear();FZ_MDL.set(mk,res);return res}
+function fzSkel(s){const k=String(s==null?'':s);let v=FZ_MSKL.get(k);if(v!==undefined)return v;
+ v=fzKey(s).replace(/[^a-zа-я]/g,'').replace(/[аеёиоуыэюяaeiouy]/g,'');
+ if(FZ_MSKL.size>=FZ_LIM)FZ_MSKL.clear();FZ_MSKL.set(k,v);return v}
 const FZ_STOP={со:1,с:1,на:1,'в':1,во:1,под:1,из:1,для:1,и:1,к:1,от:1,до:1,по:1,за:1,у:1,о:1,об:1,при:1,над:1,без:1};
 const FZ_END=['ями','ами','ов','ев','ий','ый','ой','ая','яя','ое','ее','ые','ие','а','я','о','е','ы','и','у','ю','ь','й'];
-function fzStem(t){let x=t,p,k,cut;for(p=0;p<3;p++){cut=false;for(k=0;k<FZ_END.length;k++){const e=FZ_END[k];if(x.length-e.length>=3&&x.slice(-e.length)===e){x=x.slice(0,-e.length);cut=true;break}}if(!cut)break}return x}
-function fzTokens(s){return fzKey(s).split(' ').filter(t=>t&&!FZ_STOP[t]).map(fzStem).filter(Boolean)}
-function fzEqTok(a,b){if(!a||!b)return false;if(a===b)return true;
- if(a.length>=4&&b.length>=4&&(a.indexOf(b)===0||b.indexOf(a)===0))return true;
- if(a.length>=4&&b.length>=4&&fzDL(a,b,1)<=1)return true;return false}
-function fzScoreOne(q,fk){
+function fzStem(t){const k=String(t);let v=FZ_MSTM.get(k);if(v!==undefined)return v;
+ let x=t,p,j,cut;for(p=0;p<3;p++){cut=false;for(j=0;j<FZ_END.length;j++){const e=FZ_END[j];if(x.length-e.length>=3&&x.slice(-e.length)===e){x=x.slice(0,-e.length);cut=true;break}}if(!cut)break}
+ if(FZ_MSTM.size>=FZ_LIM)FZ_MSTM.clear();FZ_MSTM.set(k,x);return x}
+function fzTokens(s){const k=String(s==null?'':s);let v=FZ_MTOK.get(k);if(v!==undefined)return v;
+ v=fzKey(s).split(' ').filter(t=>t&&!FZ_STOP[t]).map(fzStem).filter(Boolean);
+ if(FZ_MTOK.size>=FZ_LIM)FZ_MTOK.clear();FZ_MTOK.set(k,v);return v}
+function fzEqTok(a,b){if(!a||!b)return false;const mk=a+'\u0001'+b;let v=FZ_MEQ.get(mk);if(v!==undefined)return v;
+ if(a===b)v=true;else if(a.length>=4&&b.length>=4&&(a.indexOf(b)===0||b.indexOf(a)===0))v=true;
+ else if(a.length>=4&&b.length>=4&&fzDL(a,b,1)<=1)v=true;else v=false;
+ if(FZ_MEQ.size>=FZ_LIM)FZ_MEQ.clear();FZ_MEQ.set(mk,v);return v}
+const FZ_MSO=new Map();
+function fzScoreOne(q,fk){if(!q||!fk)return 0;
+ const mk=q+'\u0001'+fk;let mv=FZ_MSO.get(mk);if(mv!==undefined)return mv;
+ mv=fzScoreOne0(q,fk);
+ if(FZ_MSO.size>=6000)FZ_MSO.clear();FZ_MSO.set(mk,mv);return mv}
+function fzScoreOne0(q,fk){
  if(!q||!fk)return 0;
  if(q===fk)return 1;
  if(fk.indexOf(q)===0)return 0.92+0.06*(q.length/fk.length);
@@ -1178,12 +1201,13 @@ function fzScoreOne(q,fk){
   if(Math.abs(qc.length-fc.length)<=lim&&L>=3&&fzDL(qc,fc,lim)<=lim)return 0.63+0.05*(qc.length/Math.max(qc.length,fc.length));
  }
  return 0}
-function fzScore(query,fields){
- const raw=String(query==null?'':query);const qs=[],k0=fzKey(raw);if(k0)qs.push(k0);const k1=fzKey(fzLayout(raw));if(k1&&k1!==k0)qs.push(k1);
- if(!qs.length)return 0;
+function fzQ(raw){const qs=[],k0=fzKey(raw);if(k0)qs.push(k0);const k1=fzKey(fzLayout(raw));if(k1&&k1!==k0)qs.push(k1);return qs}
+function fzScoreQs(qs,fields){
+ if(!qs||!qs.length)return 0;
  const arr=Array.isArray(fields)?fields:[fields];let best=0,i,j,s,fk;
  for(i=0;i<arr.length;i++){fk=fzKey(arr[i]);if(!fk)continue;for(j=0;j<qs.length;j++){s=fzScoreOne(qs[j],fk);if(s>best)best=s}}
  return best}
+function fzScore(query,fields){return fzScoreQs(fzQ(String(query==null?'':query)),fields)}
 function fzFind(query,list,fieldsFn){
  const out=[],a=list||[];let i;
  for(i=0;i<a.length;i++){const it=a[i],f=typeof fieldsFn==='function'?fieldsFn(it):it,s=fzScore(query,f);if(s>0)out.push({it,s,i});}
@@ -1856,30 +1880,46 @@ async function wipeDo(){
 
 /* ---- ПОДСКАЗКИ ---- */
 const acw=(c,p,id)=>'<div class="acw"><input id="'+(id||'ac-'+c)+'" data-ac="'+c+'" placeholder="'+esc(p)+'" autocomplete="off"><div class="ac" id="ab-'+c+'" hidden></div></div>';
-function acRender(c){const inp=$('[data-ac="'+c+'"]'),box=$('#ab-'+c);if(!inp||!box)return;
- const raw=String(inp.value||'');if(!raw.trim()){box.hidden=true;return}
- const mine=S.lib||[],cand=[];
- mine.forEach(e=>{cand.push({e:e,src:'mine',g:e.g||'Без группы'})});
+const acHC=new Map(),acNC=new Map();let acBaseC=null,acSigC='';
+function acBaseGet(){const mine=S.lib||[],sig=mine.length+'|'+mine.map(e=>e.n).join('\u0001');if(acBaseC&&acSigC===sig)return acBaseC;
+ const cand=[];mine.forEach(e=>{cand.push({e:e,src:'mine',g:e.g||'Без группы'})});
  PB.forEach(e=>{if(mine.some(x=>fzSame(x.n,e.n)))return;cand.push({e:e,src:'pb',g:e.g||'Без группы'})});
+ acBaseC=cand;acSigC=sig;acHC.clear();acNC.clear();return acBaseC}
+function acShow(box,hk,h){let e=acNC.get(hk);
+ if(!e||e.h!==h){const holder=document.createElement('div');holder.innerHTML=h;e={h:h,holder:holder,nodes:Array.from(holder.childNodes)};acNC.set(hk,e);if(acNC.size>=120){const ok0=acNC.keys().next().value;acNC.delete(ok0)}}
+ if(box._acEnt&&box._acEnt!==e){const pe=box._acEnt;for(let i=0;i<pe.nodes.length;i++)pe.holder.appendChild(pe.nodes[i])}
+ if(box._acEnt!==e){for(let i=0;i<e.nodes.length;i++)box.appendChild(e.nodes[i])}
+ box._acEnt=e}
+function acRender(c){const inp=$('[data-ac="'+c+'"]'),box=$('#ab-'+c);if(!inp||!box)return;
+ const raw=String(inp.value||'');if(!raw.trim()){box.hidden=true;box._acH='';return}
+ const cand=acBaseGet(),sig=acSigC,rawTrim=raw.trim();
+ const qk=fzKey(raw),qt=fzTokens(raw),qs=fzQ(raw);
  const bySrc=(a,b)=>a.src===b.src?0:(a.src==='mine'?-1:1);
  const pick=z=>'<button data-act="pick" data-c="'+c+'" data-n="'+esc(z.e.n)+'">'+esc(z.e.n)+'<span class="tiny">'+(z.e.rest?z.e.rest+'с':(z.src==='pb'?'база':''))+'</span></button>';
- const dirHit=(q,nm)=>{const qk=fzKey(q),nk=fzKey(nm);if(!qk||!nk)return false;if(nk.indexOf(qk)>=0)return true;const qt=fzTokens(q),nt=fzTokens(nm);if(!qt.length||!nt.length)return false;for(const a of qt){let h=false;for(const b of nt)if(fzEqTok(a,b)){h=true;break}if(!h)return false}return true};
- const gHit=raw.trim().length>=2?GO.find(g=>fzScore(raw,[g])>=0.72):'';
- const sG=[],s1=[],s3=[];
- cand.forEach(z=>{
-  if(gHit&&z.g===gHit){sG.push(z);return}
-  if(dirHit(raw,z.e.n)||dirHit(raw,z.e.en||'')){z._sn=fzScore(raw,[z.e.n,z.e.en||'']);s1.push(z);return}
-  z._so=fzScore(raw,[z.e.n,z.e.en||'',z.e.g,z.e.t,z.e.s]);if(z._so>0)s3.push(z);
- });
- sG.sort((a,b)=>bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
- s1.sort((a,b)=>(b._sn-a._sn)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
- s3.sort((a,b)=>(b._so-a._so)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
- let h='';
- if(gHit){h+='<div class="g"><span class="gd" style="background:'+gcol(gHit)+'"></span>'+esc(gHit)+'</div>';for(const z of sG)h+=pick(z)}
- if(s1.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>По названию</div>';for(const z of s1)h+=pick(z)}
- if(s3.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>Ещё совпадения</div>';for(const z of s3)h+=pick(z)}
- if(!sG.length&&!s1.length&&!s3.length)h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(inp.value.trim())+'">'+'<i class="icw ic-16">'+I('plus')+'</i>'+'Создать «'+esc(inp.value.trim())+'»</button>';
- box.innerHTML=h;box.hidden=false}
+ const dirHit=(qk,qt,nm)=>{const nk=fzKey(nm);if(!qk||!nk)return false;if(nk.indexOf(qk)>=0)return true;const nt=fzTokens(nm);if(!qt.length||!nt.length)return false;for(const a of qt){let h=false;for(const b of nt)if(fzEqTok(a,b)){h=true;break}if(!h)return false}return true};
+ const gHit=rawTrim.length>=2?GO.find(g=>fzScoreQs(qs,[g])>=0.72):'';
+ const hk=c+'\u0001'+raw;let h=acHC.get(hk);
+ if(h===undefined){
+  const sG=[],s1=[],s3=[];
+  cand.forEach(z=>{
+   if(gHit&&z.g===gHit){sG.push(z);return}
+   if(dirHit(qk,qt,z.e.n)||dirHit(qk,qt,z.e.en||'')){z._sn=fzScoreQs(qs,[z.e.n,z.e.en||'']);s1.push(z);return}
+   z._so=fzScoreQs(qs,[z.e.n,z.e.en||'',z.e.g,z.e.t,z.e.s]);if(z._so>0)s3.push(z);
+  });
+  sG.sort((a,b)=>bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+  s1.sort((a,b)=>(b._sn-a._sn)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+  s3.sort((a,b)=>(b._so-a._so)||bySrc(a,b)||a.e.n.localeCompare(b.e.n,'ru'));
+  h='';
+  if(gHit){h+='<div class="g"><span class="gd" style="background:'+gcol(gHit)+'"></span>'+esc(gHit)+'</div>';for(const z of sG)h+=pick(z)}
+  if(s1.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>По названию</div>';for(const z of s1)h+=pick(z)}
+  if(s3.length){h+='<div class="g"><span class="gd" style="background:var(--t3)"></span>Ещё совпадения</div>';for(const z of s3)h+=pick(z)}
+  if(!sG.length&&!s1.length&&!s3.length)h+='<button class="cr" data-act="new" data-c="'+c+'" data-n="'+esc(rawTrim)+'">'+'<i class="icw ic-16">'+I('plus')+'</i>'+'Создать «'+esc(rawTrim)+'»</button>';
+  if(acHC.size>=120){const ok0=acHC.keys().next().value;acHC.delete(ok0)}
+  acHC.set(hk,h);
+ }
+ if(box._acH===h&&box._acSig===sig&&!box.hidden)return;
+ acShow(box,hk,h);
+ box._acH=h;box._acSig=sig;box.hidden=false}
 const acHide=()=>$$('.ac').forEach(b=>b.hidden=true);
 
 /* ---- XP / УРОВНИ ---- */
