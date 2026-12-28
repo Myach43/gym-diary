@@ -613,11 +613,7 @@ html:not(.noanim) .rv.go .donut .dseg{animation:dnDraw 1s cubic-bezier(.65,0,.35
 html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha{animation:hpIn .22s var(--e) backwards;animation-delay:calc(var(--i,0)*24ms)}
 html:not(.noanim) .spark polyline{stroke-dasharray:1 2;animation:spDraw .9s cubic-bezier(.65,0,.35,1) both}
 html:not(.noanim) .panel.quiet .chartbox{animation:cbIn .18s var(--e) backwards}
-html:not(.noanim) .panel.quiet .chart .ln{animation-duration:.2s}
-html:not(.noanim) .panel.quiet .chart .dot{animation-delay:0s}
-html:not(.noanim) .panel.quiet .chart .ar{animation-delay:0s;animation-duration:.15s}
-html:not(.noanim) .panel.quiet .chart .lv{animation-delay:0s}
-html:not(.noanim) .panel.quiet .rv.go .donut .dseg,html:not(.noanim) .panel.quiet .rv.go .heat i.ha,html:not(.noanim) .panel.quiet .heat.rv.go i.ha{animation:none}
+html:not(.noanim) .panel.quiet .rv.go .heat i.ha,html:not(.noanim) .panel.quiet .heat.rv.go i.ha{animation:none}
 html:not(.noanim) .rv.go .chartbox.noin .ln,html:not(.noanim) .chartbox.rv.go.noin .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 html:not(.noanim) .rv.go .chartbox.noin .ar,html:not(.noanim) .rv.go .chartbox.noin .dot,html:not(.noanim) .rv.go .chartbox.noin .lv,html:not(.noanim) .chartbox.rv.go.noin .ar,html:not(.noanim) .chartbox.rv.go.noin .dot,html:not(.noanim) .chartbox.rv.go.noin .lv,html:not(.noanim) .donut.rv.go.noin .dseg,html:not(.noanim) .rv.go .donut.noin .dseg{animation:none}
 html:not(.noanim) .panel.quiet .chartbox.noin{animation:none}
@@ -2439,7 +2435,7 @@ const TABS=[['home','Тренировка','home'],['stats','Прогресс','
 const R={home:rHome,diary:rDiary,stats:rStats,trainer:rTrainer,prof:rProf,lib:rLib,set:rSet};
 const TABP={diary:'home',lib:'prof',set:'prof'};function tabPar(t){return TABP[t]||t}
 let _rendGen=0;
-function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#view');U.anch=null;v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
+function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#view');U.anch=null;U._rq=!!keep;v.innerHTML='<div class="panel'+(keep?' quiet':'')+'">'+R[U.tab]()+'</div>';
  $$('#view .panel>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,10)));
  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===tabPar(U.tab)));
  scrollTo(0,y);
@@ -2452,6 +2448,7 @@ function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#vi
  if(U.tab==='stats'&&_aCh)U._cntChanged=1;
  try{chartAnim(_aCh&&U.tab==='stats')}catch(e){}
  try{rvInit()}catch(e){}
+ try{pctInit()}catch(e){}
  try{jrAfterRender()}catch(e){}
  try{jrNowWatch(U.tab==='trainer'&&!U.cv&&U.jrUI&&U.jrUI.view==='day')}catch(e){}
  try{wipeSrvKick()}catch(e){}
@@ -4193,7 +4190,7 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  const sel=U.dnSel||null,selP=sel?dp.find(p=>p.n===sel):null;
  if(dtot>0){
   h+='<div class="dnw"><div class="dnwrap rv">'+donutSvg(dp,dtot,92,sel)+'<div class="dnc"><b>'+(selP?selP.v:dtot)+'</b><span>'+(selP?esc(selP.n):'подх.')+'</span></div></div><div class="dnl'+(sel?' has-sel':'')+'">';
-  h+=dp.slice(0,6).map(p=>'<button type="button" class="dnr'+(sel===p.n?' on':'')+'" data-act="dnsel" data-g="'+esc(p.n)+'"><i style="background:'+p.c+'"></i><span class="sp">'+esc(p.n)+'</span><b class="mono">'+Math.round(p.v/dtot*100)+'%</b></button>').join('');
+  h+=dp.slice(0,6).map(p=>{const pc=Math.round(p.v/dtot*100);return '<button type="button" class="dnr'+(sel===p.n?' on':'')+'" data-act="dnsel" data-g="'+esc(p.n)+'"><i style="background:'+p.c+'"></i><span class="sp">'+esc(p.n)+'</span><b class="mono" data-pct="'+pc+'">'+pc+'%</b></button>'}).join('');
   h+='</div></div>';
  }
  for(const g of all){const n=gsL[g]||0,co=gcol(g==='Без группы'?'':g);
@@ -4290,7 +4287,7 @@ function donutSvg(parts,total,sz,sel){
   segs+='<circle class="dseg'+st+'" data-act="dnsel" data-g="'+esc(p.n)+'" data-i="'+i+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="11" stroke-dasharray="'+L.toFixed(2)+' 200" pathLength="100" transform="rotate('+rot.toFixed(1)+' '+cx+' '+cy+')"/>';
   acc+=frac}
  var dsig='';try{dsig=JSON.stringify([total,parts])}catch(e){}
- U._dsig=U._dsig||{};var dsame=(U._dsig.d===dsig&&dsig!=='');U._dsig.d=dsig;
+ U._dsig=U._dsig||{};var dsame=!!(U._rq&&U._dsig.d===dsig&&dsig!=='');U._dsig.d=dsig;
  return '<svg class="donut'+(dsame?' noin':'')+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="Распределение подходов по группам мышц">'+segs+'</svg>';
 }
 
@@ -4396,7 +4393,7 @@ function chartWrap(id,svg,pts){
   U.curPts=U.curPts||{};U.curPts[id]=pts;
   var sig='';try{sig=JSON.stringify(pts)}catch(e){}
   U._csig=U._csig||{};
-  var same=(sig!==''&&U._csig[id]===sig);U._csig[id]=sig;
+  var same=!!(U._rq&&sig!==''&&U._csig[id]===sig);U._csig[id]=sig;
   return '<div class="chartbox rv'+(same?' noin':'')+'" data-cb="'+id+'">'+svg+
     '<div class="cvl" style="display:none"></div>'+
     '<div class="ctip" style="display:none"></div></div>';
@@ -4534,9 +4531,9 @@ function rvMarks(){
   if(document.documentElement.classList.contains('noanim'))return;
   if(typeof moReduce==='function'&&moReduce())return;
   if(typeof M==='undefined'||!M.effects)return;
-  if(document.querySelector('#view .panel.quiet'))return;
   var dg=document.querySelectorAll('#view .donut:not(.noin) .dseg'),i;
   for(i=0;i<dg.length;i++){try{dg[i].style.setProperty('--i',String(Math.min(i,9)))}catch(e){}}
+  if(document.querySelector('#view .panel.quiet'))return;
   var hc=document.querySelectorAll('#view .heat i[data-d]');
   var from=Math.max(0,hc.length-8);
   for(i=from;i<hc.length;i++){hc[i].classList.add('ha');try{hc[i].style.setProperty('--i',String(i-from))}catch(e){}}
@@ -4609,6 +4606,44 @@ function rvInit(){
   if(vis)rvPlay(el);
   else RV_OBS.observe(el);
  }
+}
+/* ===== ПЛАВНЫЕ ПРОЦЕНТЫ ЛЕГЕНДЫ МЫШЦ ===== */
+var PCT_ANIM=[];
+function pctCancel(){
+ var a=PCT_ANIM,i;PCT_ANIM=[];
+ for(i=0;i<a.length;i++){var h=a[i];
+  try{if(h.raf){if(typeof cancelAnimationFrame==='function')cancelAnimationFrame(h.id)}else{clearTimeout(h.id)}}catch(e){}}
+}
+function pctInit(){
+ try{
+  pctCancel();
+  var P=U._pctCur=U._pctCur||{};
+  var els=document.querySelectorAll('#view .dnr b[data-pct]'),i;
+  if(!els.length)return;
+  var hard=document.documentElement.classList.contains('noanim')||(typeof moReduce==='function'&&moReduce());
+  var raf=typeof requestAnimationFrame==='function';
+  for(i=0;i<els.length;i++){
+   (function(el){
+    var host=el.closest?el.closest('.dnr'):null;
+    var g=host?host.getAttribute('data-g'):'';
+    if(!g)g='__g'+i;
+    var to=+el.getAttribute('data-pct');if(!isFinite(to))to=0;
+    var from=P[g];
+    if(hard||from==null||Math.round(from)===to){P[g]=to;el.textContent=to+'%';return}
+    el.textContent=Math.round(from)+'%';
+    var t0=Date.now(),dur=650,h={raf:raf,id:0};PCT_ANIM.push(h);
+    var step=function(){
+     var p=(Date.now()-t0)/dur;
+     if(p>=1){P[g]=to;el.textContent=to+'%';return}
+     if(p<0)p=0;
+     var e=1-Math.pow(1-p,3),v=from+(to-from)*e;
+     P[g]=v;el.textContent=Math.round(v)+'%';
+     h.id=raf?requestAnimationFrame(step):setTimeout(step,16);
+    };
+    step();
+   })(els[i]);
+  }
+ }catch(e){}
 }
 function rangeChips(kind){
   var cur=(U.ranges&&U.ranges[kind])||'30d',h='<div class="seg rseg">',i;
@@ -6046,7 +6081,7 @@ function moAfter(){try{if(MOT.busy)return;MOT.busy=true;
  var enter=MOT.enter||(U.tab==='stats'&&U._cntChanged);
  if(U._cntChanged)U._cntChanged=0;
  var nodes=document.querySelectorAll('#view [data-cnt], #view .kpi2c .v, #view .nums span, #view span.mono, #view b.mono');
- for(var ci=0;ci<nodes.length;ci++){var nd=nodes[ci];if(nd.children.length)continue;
+ for(var ci=0;ci<nodes.length;ci++){var nd=nodes[ci];if(nd.children.length)continue;if(nd.hasAttribute&&nd.hasAttribute('data-pct'))continue;
   var txt=String(nd.textContent||'').trim();if(!txt||!/\d/.test(txt))continue;
   if(/^\d{4}-\d{2}-\d{2}/.test(txt))continue;
   var nums=cntParse(txt);if(!nums||!nums.length)continue;
