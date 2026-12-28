@@ -658,8 +658,9 @@ html[data-ui=v9] .chip.mini{min-height:36px}
 html[data-ui=v9] .q::after,html[data-ui=v9] .chip.mini::after{content:"";position:absolute;inset:-3px}
 html[data-ui=v9] :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 html[data-ui=v9] .li>div:first-child{flex:1;min-width:0}
-html[data-ui=v9] .li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html[data-ui=v9] .ex .nm{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+html[data-ui=v9] .li .nm,html[data-ui=v9] .ex .nm{min-width:0;overflow:hidden}
+html[data-ui=v9] .li .nm{text-overflow:ellipsis;white-space:nowrap}
+html[data-ui=v9] .ex .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 html[data-ui=v9] .eh .sp{flex:1 1 auto;min-width:0}
 html[data-ui=v9] .li .tg{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
 html[data-ui=v9] .ex .mt{flex-wrap:wrap}
@@ -782,7 +783,8 @@ html[data-ui=v9] .jrcol{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 html[data-ui=v9] .jsv{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--s2);padding:0}
 html[data-ui=v9] .jsv.on{box-shadow:0 0 0 2px var(--su),0 0 0 4px var(--ac)}
 html[data-ui=v9] .jrf-vis{color:var(--t3);margin:-2px 2px 8px}
-html[data-ui=v9] .jrf-foot{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--su);border-top:1px solid var(--ln)}
+html[data-ui=v9] .sheet.jrsheet{padding-bottom:0}
+html[data-ui=v9] .jrf-foot{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;margin:4px -16px 0;padding:10px 16px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--su);border-top:1px solid var(--ln)}
 html[data-ui=v9] .jrf-foot .btn{flex:1}
 html[data-ui=v9] .jrpick{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:300px;overflow-y:auto}
 html[data-ui=v9] .jrp-opt{display:flex;flex-direction:column;align-items:flex-start;min-height:48px;text-align:left;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;color:var(--tx)}
@@ -3011,18 +3013,18 @@ function jrPreview(f){
 
 function jrSig(f){if(!f)return '';var r=f.rep||{};return JSON.stringify([f.date,f.time,f.dur,f.client,f.service,f.color,f.note,r.kind||'once',r.every||1,r.weekdays||[],r.until||''])}
 function jrDraft(){try{var a=document.getElementById('jr-srv'),b=document.getElementById('jr-note'),f=U.jrf;if(!f)return;if(a)f.service=String(a.value||'').trim().slice(0,80);if(b)f.note=String(b.value||'').trim().slice(0,200)}catch(e){}}
-function jrFormRender(){try{jrDraft();sheet(jrFormHtml())}catch(e){}}
+function jrFormRender(){try{jrDraft();sheet(jrFormHtml(),'jrsheet')}catch(e){}}
 function jrNewSheet(date,time,clientId){
  var cid='self';if(clientId!=null&&String(clientId)!=='')cid=String(clientId)==='none'?'none':String(clientId);
  U.jrf={id:null,date:jrIsDate(date)?date:today(),time:time?String(time):jrDefTime(),dur:60,client:cid,service:'',color:'',note:'',rep:{kind:'once',every:1,weekdays:[],until:''},skip:0,seriesFrom:'',busy:0,err:''};
- sheet(jrFormHtml());
+ sheet(jrFormHtml(),'jrsheet');
  U.jrf.snap=jrSig(U.jrf);
 }
 function jrDefTime(){var n=new Date();var m=Math.round((n.getHours()*60+n.getMinutes())/30)*30;if(m>=1440)m=1380;return jrHm(m)}
 function jrEditSheet(id,mode,w,fromDate){
  var src=w||jrFind(id);if(!src)return;var me=jrMe();
  U.jrf={id:src.id,date:src.date||today(),time:src.time?String(src.time):'',dur:jrDur(src),client:src.client_id==null?'none':(me&&me.id!=null&&String(src.client_id)===String(me.id)?'self':String(src.client_id)),service:src.service?String(src.service):'',color:src.color?String(src.color):'',note:src.note!=null?String(src.note):'',rep:{kind:'once',every:1,weekdays:[],until:''},skip:0,seriesId:(src.series_id!=null?String(src.series_id):''),rawSeriesId:(src.series_id!=null?src.series_id:null),moveChoice:'',seriesFrom:mode==='follow'?(fromDate||src.date):'',busy:0,err:''};
- sheet(jrFormHtml());
+ sheet(jrFormHtml(),'jrsheet');
  U.jrf.snap=jrSig(U.jrf);
 }
 function jrFormHtml(){
@@ -3270,7 +3272,7 @@ function jrRepUntilInput(v){try{if(U.jrf&&U.jrf.rep&&jrIsDate(v)){U.jrf.rep.unti
 
 function jrSkipBtn(f){return ''}
 function jrFormErr(msg){
- var f=U.jrf;if(!f)return;f.err=msg||'';f.busy=0;jrDraft();try{sheet(jrFormHtml())}catch(e){}
+ var f=U.jrf;if(!f)return;f.err=msg||'';f.busy=0;jrDraft();try{sheet(jrFormHtml(),'jrsheet')}catch(e){}
  try{var el=document.getElementById('jr-err');if(el&&msg){el.style.display='block';el.textContent=msg}}catch(e){}
 }
 function jrSoftReload(){
@@ -3363,7 +3365,7 @@ function jrSaveSubmit(){
   var conf=jrConflicts(f,ds);
   if(conf.length){jrFormErr('Занято: '+conf.length+' '+pl(conf.length,'дата','даты','дат')+' ('+conf.slice(0,5).map(function(d){return trDay(d).slice(0,5)}).join(', ')+(conf.length>5?' …':'')+'). Измените время или дату, либо создайте запись без повтора.');return}
  }
- f.busy=1;f.err='';try{sheet(jrFormHtml())}catch(e){}
+ f.busy=1;f.err='';try{sheet(jrFormHtml(),'jrsheet')}catch(e){}
  var done=function(msg){f.busy=0;closeSheet();try{vib('ok')}catch(e){}toast('ok','check',msg,2000);jrSoftReload()};
  var fail=function(e){jrFormErr((e&&e.message)?String(e.message):'Не удалось сохранить запись')};
  if(rule&&!edit){
