@@ -903,14 +903,13 @@ body.tmopen{overflow:hidden}
 #tm .tmset{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:0 0 6px;gap:12px}
 .tmwheels{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;margin:0}
 .tmwheels::before{content:'';position:absolute;left:0;right:0;top:calc(50% - 17px);height:34px;border-radius:17px;background:var(--su)}
-.tmwheel{position:relative;width:104px;height:200px;font-size:26px;font-variant-numeric:tabular-nums;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;z-index:1}
+.tmwheel{position:relative;width:104px;height:200px;font-size:21px;font-variant-numeric:tabular-nums;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;z-index:1}
 .tmwheel:active{cursor:grabbing}
 .tmdrum{position:absolute;inset:0;perspective:300px;perspective-origin:50% 50%;color:color-mix(in srgb,var(--tx) 40%,transparent);-webkit-mask:linear-gradient(#0000,#000,#0000);mask:linear-gradient(#0000,#000,#0000)}
-.tmdrum b{position:absolute;left:0;right:0;top:calc(50% - 16px);height:32px;line-height:32px;text-align:center;font-weight:600;color:inherit;font-family:var(--fb);font-variant-numeric:tabular-nums;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(-84px) rotateX(var(--turn)) translateZ(84px);will-change:transform}
+.tmdrum b{position:absolute;left:0;right:0;top:calc(50% - 16px);height:32px;line-height:32px;text-align:center;font-weight:400;color:inherit;font-family:var(--fb);font-variant-numeric:tabular-nums;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(-84px) rotateX(var(--turn)) translateZ(84px);will-change:transform}
 .tmwin{position:absolute;left:0;right:0;top:calc(50% - 17px);height:34px;overflow:hidden;background:var(--su);z-index:2;pointer-events:none}
-.tmwin .tmdrum{inset:-83px 0;-webkit-mask:none;mask:none;color:var(--tx)}
-.tmwin .tmdrum b{font-weight:800;font-size:29px}
-.tmsep{font-family:var(--fb);font-weight:800;font-size:44px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums;z-index:3;transform:translateY(-2px)}
+.tmwin .tmdrum{inset:-83px 0;-webkit-mask:none;mask:none;color:var(--tx);scale:1.12}
+.tmsep{font-family:var(--fb);font-weight:500;font-size:38px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums;z-index:3;transform:translateY(-2px)}
 #tm .tmgo.big{width:94px;height:94px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:var(--ai);transition:transform .18s var(--sp),opacity .2s}
 #tm .tmgo.big:active{transform:scale(.93)}
 #tm .tmgo.big.tmoff{opacity:.35}
@@ -5602,7 +5601,7 @@ avrst:()=>{U.av={skin:0,hc:0,form:0};avSave();closeSheet();avSheet()}
 
 /* ===== ТАЙМЕР ОТДЫХА ===== */
 let T={end:0,tot:0,n:'',iv:null,ended:0,left:0,paused:0};
-var TM={open:0,mode:'set',m:0,s:0,sel:0,h:[],snd:1,built:0,lastVib:0,lastSnd:0,doneTot:0,closing:0,closeAnim:null,closeT:0,morphFrom:null,inAnims:[],wheels:null,raf:0,sw:null,sd:0,swAnims:[],swT:0,swGen:0};
+var TM={open:0,mode:'set',m:0,s:0,sel:0,h:[],snd:1,built:0,lastVib:0,lastSnd:0,doneTot:0,closing:0,closeAnim:null,closeT:0,morphFrom:null,inAnims:[],wheels:null,raf:0,sw:null,sd:0,swAnims:[],swT:0,swGen:0,swBlock:0,swBlockT:0};
 var tmLPTime=0,tmLPTimer=null,tmLPEl=null,tmLPY=0,tmFrameLast=0,TM_ROW=32,TM_ROLL=.3,TM_SLOW=.12,TM_SEEN=11,TM_ANG=22;
 function tmReduced(){try{return moReduce()||document.documentElement.classList.contains('noanim')}catch(e){return false}}
 function tmLoad(){
@@ -5668,7 +5667,7 @@ function tmGoIcon(){if(T.end&&!T.ended&&!T.paused)return tmPauseIc();return I('p
 function tmCardHtml(){var off=!(T.end||+TM.sel||+TM.h[0]||+S.cfg.rest);
  return '<div class="card tmc"><h3>'+I('timer')+'Таймер<span class="sp"></span>'+(T.end?'<button class="ib tmx" data-act="tmstop" title="Закрыть таймер">'+I('x')+'</button>':'')+
  '<button class="tmgo'+(off?' tmoff':'')+'" data-act="tmgo" title="'+(T.end&&!T.ended&&!T.paused?'Пауза':(T.end?'Продолжить':'Старт'))+'">'+tmGoIcon()+'</button></h3>'+
- '<button class="tmt" data-act="tmopen"><b class="mono" data-tmt>'+tmCardTime()+'</b><span data-tmst>'+esc(tmCardLabel())+'</span></button>'+
+ '<button class="tmt" data-act="tmopen"><b data-tmt>'+tmCardTime()+'</b><span data-tmst>'+esc(tmCardLabel())+'</span></button>'+
  '<div class="tmpg" data-sig="'+esc(tmPresetsSig())+'">'+tmPresetsHtml()+'</div></div>'}
 function tmCardPaint(){var c=$('#tmc');if(!c)return;
  var tb=c.querySelector('[data-tmt]');if(tb)tb.textContent=tmCardTime();
@@ -5691,7 +5690,7 @@ function tmPaint(){
    if(b.className!==cls)b.className=cls;
    document.body.classList.add('ton');
    if(!b.querySelector('.tmcap')){
-    b.innerHTML='<button class="tmcap" data-act="tmopen"><span class="tmring">'+ring(Math.round(p*100),38,c)+'</span><span class="tmct"><b class="tt mono">'+(T.ended?'0:00':fmtTm(Math.ceil(left/1000)))+'</b><i class="tl">'+(T.ended?'Готово':(T.paused?'Пауза':esc(T.n||'Таймер')))+'</i></span><span class="tmcx" data-act="tmstop" title="Закрыть таймер">'+I('x')+'</span></button>';
+    b.innerHTML='<button class="tmcap" data-act="tmopen"><span class="tmring">'+ring(Math.round(p*100),38,c)+'</span><span class="tmct"><b class="tt">'+(T.ended?'0:00':fmtTm(Math.ceil(left/1000)))+'</b><i class="tl">'+(T.ended?'Готово':(T.paused?'Пауза':esc(T.n||'Таймер')))+'</i></span><span class="tmcx" data-act="tmstop" title="Закрыть таймер">'+I('x')+'</span></button>';
    }
    var r=b.querySelector('.tmring');if(r)r.innerHTML=ring(Math.round(p*100),38,c);
    var tt=b.querySelector('.tt');if(tt)tt.textContent=T.ended?'0:00':fmtTm(Math.ceil(left/1000));
@@ -5710,11 +5709,11 @@ function tmMenuHtml(){
  var body='';
  if(TM.mode==='run'&&T.end){
   var p=T.tot?cl(tmLeft()/(T.tot*1000),0,1):0;
-  body='<div class="tmrun"><div class="tmrc">'+ring(Math.round(p*100),284,cv('--ac'))+'<div class="tmrt"><b class="mono" data-tmtime>'+fmtTm(Math.ceil(tmLeft()/1000))+'</b><span class="tmrsub">Всего '+fmtDur(T.tot)+'</span></div></div>'+
+  body='<div class="tmrun"><div class="tmrc">'+ring(Math.round(p*100),284,cv('--ac'))+'<div class="tmrt"><b data-tmtime>'+fmtTm(Math.ceil(tmLeft()/1000))+'</b><span class="tmrsub">Всего '+fmtDur(T.tot)+'</span></div></div>'+
    (T.n?'<div class="tmrn">'+esc(T.n)+'</div>':'')+
    '<div class="tmbtns"><button class="tmbtn" data-act="tmm">−1 мин</button><button class="tmbtn tmgo" data-act="tmgo" title="Пауза">'+tmGoIcon()+'</button><button class="tmbtn" data-act="tmp">+1 мин</button><button class="tmbtn" data-act="tmstop" title="Стоп">'+I('x')+'</button></div></div>';
  }else if(TM.mode==='done'){
-  body='<div class="tmdone"><div class="tmrc" style="width:200px;height:200px">'+ring(100,200,cv('--ok'))+'<div class="tmrt"><b class="mono">0:00</b><span class="tmrsub">Готово</span></div></div>'+(T.n?'<div class="tmrn">'+esc(T.n)+'</div>':'')+'<button class="tmagain" data-act="tmagain">Ещё раз</button></div>';
+  body='<div class="tmdone"><div class="tmrc" style="width:200px;height:200px">'+ring(100,200,cv('--ok'))+'<div class="tmrt"><b>0:00</b><span class="tmrsub">Готово</span></div></div>'+(T.n?'<div class="tmrn">'+esc(T.n)+'</div>':'')+'<button class="tmagain" data-act="tmagain">Ещё раз</button></div>';
  }else{
   var sec=TM.m*60+TM.s;
   body='<div class="tmset"><div class="tmwheels"><div class="tmwheel" data-w="m" role="spinbutton" aria-label="Минуты"><div class="tmdrum"></div><div class="tmwin"><div class="tmdrum"></div></div></div><div class="tmsep">:</div><div class="tmwheel" data-w="s" role="spinbutton" aria-label="Секунды"><div class="tmdrum"></div><div class="tmwin"><div class="tmdrum"></div></div></div></div>'+
@@ -6038,7 +6037,8 @@ function tmSwipeDown(e){
  if(e.button)return;
  var t=e.target;if(!t||!t.closest)return;
  if(!t.closest('#tm'))return;
- if(t.closest('button,[data-act],.tmwheel,.tmbtn,.tmagain,.tmgo,.tmp,.tmcx'))return;
+ if(t.closest('.tmwheel'))return;
+ TM.swBlock=0;if(TM.swBlockT){clearTimeout(TM.swBlockT);TM.swBlockT=0}
  var now=wbNow(),y=(typeof e.clientY==='number'&&e.clientY>=0)?e.clientY:0;
  TM.sw={id:e.pointerId,x0:(typeof e.clientX==='number')?e.clientX:0,y0:y,t0:now,y:y,t:now,lastY:y,active:false,target:null,p:0,scr:root.querySelector('.tmscr'),samples:[[now,y]]};
 }
@@ -6049,8 +6049,10 @@ function tmSwipeMove(e){
  if(!s.active){
   var dx=x-s.x0,dy=y-s.y0;
   if(Math.abs(dx)>Math.abs(dy)||dy<-8){TM.sw=null;return}
-  if(dy>5&&dy>Math.abs(dx)){
+  if(dy>8&&dy>Math.abs(dx)){
    s.active=true;TM.sd=1;
+   TM.swBlock=1;if(TM.swBlockT)clearTimeout(TM.swBlockT);TM.swBlockT=setTimeout(function(){TM.swBlock=0;TM.swBlockT=0},700);
+   tmLPEnd();
    var root=$('#tm');if(root)root.classList.add('swiping');
    if(!s.scr&&root)s.scr=root.querySelector('.tmscr');
    tmPaint();
@@ -6080,13 +6082,13 @@ function tmSwipeUp(e){
  arr.push([now,y]);
  var v=0;
  if(arr.length>1){var a0=arr[0],a1=arr[arr.length-1],dt=a1[0]-a0[0];if(dt>0)v=(a1[1]-a0[1])/dt;else v=(a1[1]>a0[1])?10:0}
- var close=dy>=80||(v>=.55&&dy>=20)||s.p>=.5;
+ var close=dy>=80||(v>=.5&&dy>=20)||s.p>=.5;
  if(close)tmSwipeClose(s);else tmSwipeBack(s);
 }
 function tmSwipeCancel(e){
  var s=TM.sw;if(!s)return;
  if(s.id!=null&&e.pointerId!=null&&e.pointerId!==s.id)return;
- TM.sw=null;
+ TM.sw=null;TM.swBlock=0;if(TM.swBlockT){clearTimeout(TM.swBlockT);TM.swBlockT=0}
  if(!s.active)return;
  try{if(s.scr&&s.scr.releasePointerCapture&&e.pointerId!=null)s.scr.releasePointerCapture(e.pointerId)}catch(err){}
  tmSwipeBack(s);
@@ -6166,6 +6168,7 @@ document.addEventListener('pointerdown',tmSwipeDown);
 document.addEventListener('pointermove',tmSwipeMove);
 document.addEventListener('pointerup',tmSwipeUp);
 document.addEventListener('pointercancel',tmSwipeCancel);
+document.addEventListener('click',function(e){if(TM.swBlock){TM.swBlock=0;if(TM.swBlockT){clearTimeout(TM.swBlockT);TM.swBlockT=0}if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();}},true);
 document.addEventListener('pointerdown',tmLPStart);
 document.addEventListener('pointermove',tmLPMove);
 document.addEventListener('pointerup',tmLPEnd);
