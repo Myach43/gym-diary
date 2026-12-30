@@ -1005,9 +1005,88 @@ html:not(.noanim) .mshead .ic{transition:transform .2s var(--e)}
 .mchev{color:var(--t3);flex:none;font-size:15px;line-height:1}
 html:not(.noanim) .measrow{transition:transform .15s var(--sp)}
 html:not(.noanim) .measrow:active{transform:scale(.985)}
+/* Звук-главная: WebGL-фон, CSS-фолбэк и плеер-карусель */
+#bgfx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s var(--e);background:#07090f}
+#bgfx.on{opacity:1}
+#bgfx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+#bgfx canvas.on{opacity:1}
+#bgfx .bgf{position:absolute;inset:-14%;opacity:0;transition:opacity .65s var(--e);will-change:opacity;background-size:cover}
+#bgfx .bgf.on{opacity:1}
+#bgfx .bgshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,14,0) 0%,rgba(6,8,14,.04) 34%,rgba(6,8,14,.48) 72%,rgba(6,8,14,.72) 100%);pointer-events:none}
+html:not(.noanim) #bgfx.on .bgf{animation:bgDrift 26s ease-in-out infinite alternate}
+@keyframes bgDrift{0%{transform:translate3d(-2%,-1%,0) scale(1.04)}100%{transform:translate3d(2%,2%,0) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#bgfx .bgf{animation:none;transition:none}}
+body.fx-home #head,html[data-ui=v9] body.fx-home #head{background:rgba(8,10,16,.76);border-bottom-color:rgba(255,255,255,.07);color:#fff}
+html[data-ui=v9] body.fx-home #app{background:transparent}
+body.fx-home #app{background:transparent}
+body.fx-home #head .logo,body.fx-home #head .logo em,body.fx-home #head .logo .ic,html[data-ui=v9] body.fx-home #head .logo em{color:#fff}
+body.fx-home #head .ib,html[data-ui=v9] body.fx-home #head .ib{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)}
+body.fx-home #head .pill,html[data-ui=v9] body.fx-home #head .pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+.zv-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#fff}
+.zv-top .big{color:#fff;font-size:26px;line-height:1.12}
+.zv-top .flame{color:#ffe7c2;flex:none}
+.zv-un{font-size:13px;color:rgba(255,255,255,.82);margin-top:3px}
+html[data-ui=v9] .zv-top .c-t2{color:rgba(255,255,255,.82)}
+.zv-hero{position:relative;margin-bottom:14px}
+html[data-ui=v9] .card.zv-hero{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 14px;border-radius:0}
+.zv-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:8px calc(50% - 122px) 14px;scrollbar-width:none;touch-action:pan-x pan-y}
+.zv-car::-webkit-scrollbar{display:none}
+.zvt{flex:0 0 244px;width:244px;height:196px;border-radius:28px;scroll-snap-align:center;position:relative;overflow:hidden;text-align:left;padding:16px;color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(0,0,0,.28);transform:scale(.88);opacity:.58;transition:transform .32s var(--e),opacity .32s var(--e);background-size:140% 140%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font-family:var(--fb);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zvt.on{transform:scale(1);opacity:1}
+.zvt:active{transform:scale(.95)}
+.zvt.go{animation:zvGo .42s var(--e)}
+@keyframes zvGo{0%{transform:scale(1)}45%{transform:scale(1.035);filter:brightness(1.15)}100%{transform:scale(1)}}
+.zvt::before{content:'';position:absolute;width:180px;height:180px;right:-38px;top:-52px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34),rgba(255,255,255,0) 70%);pointer-events:none}
+.zvt>*{position:relative;z-index:1}
+.zvt-0{background-image:linear-gradient(145deg,#1b3bff 0%,#3f1cff 48%,#17c8ff 100%)}
+.zvt-1{background-image:linear-gradient(145deg,#ff4e1f 0%,#ff235f 50%,#ffae1f 100%)}
+.zvt-2{background-image:linear-gradient(145deg,#0c9f63 0%,#5bc236 52%,#0cc7a8 100%)}
+.zvt-3{background-image:linear-gradient(145deg,#5b32ff 0%,#b23dff 48%,#ff4d9d 100%)}
+.zvt-4{background-image:linear-gradient(145deg,#007fbd 0%,#2b55ff 50%,#1ec8b8 100%)}
+.zvi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);box-shadow:0 0 34px rgba(255,255,255,.22)}
+.zvi .ic{width:22px;height:22px}
+.zvt-n{display:block;font-family:var(--fd);font-weight:900;font-size:18px;line-height:1.2;color:#fff}
+.zvt-s{display:block;font-size:12px;color:rgba(255,255,255,.82);margin-top:3px;line-height:1.25}
+.zvt-go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px}
+.zvt-go .ic{width:13px;height:13px}
+.zv-pv{background:rgba(10,12,22,.38);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:12px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.zv-p{display:none}
+.zv-p.on{display:block}
+.zv-seg{display:flex;flex-wrap:nowrap;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.09);margin-bottom:4px}
+.zv-seg button{flex:1 1 0;border:0;border-radius:9px;padding:8px 4px;background:transparent;color:rgba(255,255,255,.78);font-family:var(--fb);font-size:12px;font-weight:700;min-height:38px;white-space:nowrap}
+.zv-seg button.on{background:rgba(255,255,255,.23);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.zv-row{display:flex;align-items:stretch;gap:8px;margin-top:8px}
+.zv-pb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:10px 12px;color:#fff;font-family:var(--fb);transition:transform .18s var(--e),background-color .2s}
+.zv-pb:active{transform:scale(.985);background:rgba(255,255,255,.13)}
+.zvt-tx{flex:1;min-width:0}
+.zvn{display:block;font-weight:800;font-size:13.5px;line-height:1.25;color:#fff}
+.zvs{display:block;font-size:12px;color:rgba(255,255,255,.8);margin-top:2px;line-height:1.3}
+.zvm{display:block;font-size:11.5px;color:rgba(255,255,255,.64);margin-top:3px;line-height:1.3}
+.zv-play{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.zv-play .ic{width:14px;height:14px}
+.zv-inf{flex:0 0 42px;width:42px;min-height:42px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.9);display:grid;place-items:center;padding:0}
+.zv-inf .ic{width:18px;height:18px}
+.zv-badge{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 7px;vertical-align:middle}
+.zv-np{padding:8px 2px 4px;font-size:13.5px;color:rgba(255,255,255,.86)}
+.zv-own .btn{margin-top:10px}
+body.fx-home .zv-quick{display:flex;gap:8px;margin:10px 0 0}
+body.fx-home .zv-quick .btn{flex:1 1 0;justify-content:center;min-width:0;padding:8px 8px}
+body.fx-home .zv-quick .btn.ghost,html[data-ui=v9] body.fx-home .zv-quick .btn.ghost{background:rgba(10,12,22,.34);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+.zv-act,html[data-ui=v9] .card.zv-act{background:rgba(10,12,22,.4);border:1px solid rgba(255,255,255,.16);color:#fff;margin-bottom:10px}
+.zv-act b,.zv-act .fin,.zv-act .pc{color:#fff}
+.zv-act .sub{color:rgba(255,255,255,.8)}
+.zv-rest{position:relative;background:var(--bg);margin:0 -13px -170px;padding:16px 13px 186px;border-radius:26px 26px 0 0}
+.zvxt{padding:10px 12px 2px}
+.zvxt b{display:block;font-size:14px;color:var(--tx);margin-bottom:4px}
+.zvxt span{display:block;font-size:12.5px;line-height:1.45;color:var(--t2)}
+.zvxb{margin-top:10px}
+.ex.zvx.done{border-color:rgba(76,195,138,.55)}
+.zv-ib{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:var(--t2)}
+.zv-ih{font-weight:800;color:var(--tx);font-size:13.5px;margin:12px 0 4px}
 </style>
 <body>
 <div id="boot"><div class="bl"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>ЖЕЛЕЗНЫЙ <em class="c-ac it-n">ДНЕВНИК</em></div><div class="bar"><i></i></div><div class="bs" id="bs">Читаю облако Telegram…</div></div>
+<div id="bgfx" aria-hidden="true"><canvas id="bgc"></canvas><div id="bgfa" class="bgf"></div><div id="bgfb" class="bgf"></div><div class="bgshade"></div></div>
 <div id="app"><header id="head"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><span class="logotx">ЖЕЛЕЗНЫЙ <em><span class="logow2">ДНЕВНИК</span></em></span></div><div class="sp"></div><button class="pill" data-act="cloud"><span class="dot" id="cd"></span><span id="ct" class="pilltx">облако</span></button><button class="ib" data-act="cycle"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header><main id="view"></main></div>
 <div id="tbar"></div><div id="tm"></div><nav id="tabbar"></nav><div id="sr"></div><div id="tr"></div><div id="cf"></div>
 <script>
@@ -2471,7 +2550,8 @@ function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#vi
  try{jrAfterRender()}catch(e){}
  try{jrNowWatch(U.tab==='trainer'&&!U.cv&&U.jrUI&&U.jrUI.view==='day')}catch(e){}
  try{wipeSrvKick()}catch(e){}
- try{avKick()}catch(e){}}
+ try{avKick()}catch(e){}
+ try{bgKick()}catch(e){}try{zvAfterRender()}catch(e){}}
 function hasActiveWorkout(){const t=today();return !!(S.days[t]&&S.days[t].length&&!S.fin[t])}
 function tab(t){if(t==='home'&&U.fromDiary&&hasActiveWorkout())t='diary';if(t===U.tab)return;try{wipeSrvKick()}catch(e){}vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
  setTimeout(()=>{U.tab=t;if(t==='diary')U.fromDiary=1;else if(!hasActiveWorkout())U.fromDiary=0;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
@@ -3843,24 +3923,22 @@ function trReload(){
   toast('err','warn',(e&&e.message)?String(e.message):'Нет связи с сервером');
  });
 }
-function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S.days[t]&&S.days[t].length&&!S.fin[t];
- let h='<div class="row" style="margin-bottom:13px"><div>'+'<div class="big">Сегодня, '+pd(t).getDate()+' '+MO[pd(t).getMonth()]+'</div>'+(getName()?'<div class="fs-13 c-t2">'+esc(getName())+'</div>':'')+'</div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
+function rHome(){const t=today(),w=S.wb[t],st=streak(),act=S.days[t]&&S.days[t].length&&!S.fin[t];
+ let zi=+U.zvtile||0;if(zi<0||zi>=ZV_TILES.length)zi=0;
+ let h='<div class="zv-top"><div><div class="big">Сегодня, '+pd(t).getDate()+' '+MO[pd(t).getMonth()]+'</div>'+(getName()?'<div class="zv-un">'+esc(getName())+'</div>':'')+'</div><div class="sp"></div><div class="flame">'+I('flame')+st+' нед.</div></div>';
  if(!CS)h+='<div class="banner">'+I('warn')+'<span class="sp">'+(oldTG?'Telegram старше 6.9 — облако недоступно. Обнови Telegram; пока данные на телефоне.':'Облако доступно только внутри Telegram. Пока данные на телефоне.')+'</span></div>';
  else if(safe)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отдало данные. Показана копия с телефона, запись приостановлена для защиты.</span><button class="btn sec sm" data-act="reread">Повторить</button></div>';
  else if(errs)h+='<div class="banner">'+I('warn')+'<span class="sp">Облако не отвечает ('+esc(eh(lastE))+'). Копия на телефоне есть, повторяю сам.</span><button class="btn sec sm" data-act="retry">Повторить</button></div>';
  avSync();
- h+='<div class="hs-start">';
+ h+='<div class="zv-hero card" id="zvhero">';
  if(act){const tot=S.days[t].length,dn=S.days[t].filter(e=>e.s.length).length;
-  h+='<div class="card glow"><div class="row"><div class="ring">'+ring(tot?Math.round(dn/tot*100):0,52,cv('--ac'))+'<div class="pc">'+dn+'/'+tot+'</div></div><div class="sp"><b>Тренировка идёт</b><div class="sub">'+dn+' из '+tot+', '+ton(tonn(t))+'</div></div><button class="btn" data-act="go" aria-label="Продолжить тренировку">'+I('play')+'Продолжить</button></div></div>'}
- else if(S.fin[t]){h+='<div class="card"><div class="row"><span class="fin">'+'<i class="icw ic-14">'+I('check')+'</i>'+'Сегодня завершена</span><div class="sp"></div><button class="btn sec sm" data-act="go" aria-label="Открыть завершённую тренировку">Открыть</button></div></div>'}
- else{
-  h+='<button class="btn wide hs-main" data-act="empty" aria-label="Начать пустую тренировку">'+I('plus')+'Начать тренировку</button>';
-  h+='<div class="hs-row">';
-  h+=S.prog.length?'<button class="btn sec" data-act="next" aria-label="Начать день программы">'+I('play')+'День программы</button>':'<button class="btn sec" data-act="pnew" aria-label="Собрать программу">'+I('cal')+'Собрать программу</button>';
-  h+='<button class="btn sec" data-act="repeat" aria-label="Повторить прошлую тренировку">'+I('undo')+'Повторить прошлую</button>';
-  h+='</div>';
- }
- h+='</div>';
+  h+='<div class="card zv-act"><div class="row"><div class="ring">'+ring(tot?Math.round(dn/tot*100):0,52,cv('--ac'))+'<div class="pc">'+dn+'/'+tot+'</div></div><div class="sp"><b>Тренировка идёт</b><div class="sub">'+dn+' из '+tot+', '+ton(tonn(t))+'</div></div><button class="btn" data-act="go" aria-label="Продолжить тренировку">'+I('play')+'Продолжить</button></div></div>'}
+ else if(S.fin[t]){h+='<div class="card zv-act"><div class="row"><span class="fin"><i class="icw ic-14">'+I('check')+'</i>Сегодня завершена</span><div class="sp"></div><button class="btn sec sm" data-act="go" aria-label="Открыть завершённую тренировку">Открыть</button></div></div>'}
+ h+='<div class="zv-car" id="zvcar">';
+ for(let i=0;i<ZV_TILES.length;i++){const tl=ZV_TILES[i];h+='<button type="button" class="zvt zvt-'+i+(i===zi?' on':'')+'" data-act="zvgo" data-cat="'+tl.id+'" aria-label="Начать: '+esc(tl.name)+'"><span class="zvi">'+I(tl.ic)+'</span><span class="zvt-tx"><span class="zvt-n">'+esc(tl.name)+'</span><span class="zvt-s">'+esc(tl.sub)+'</span></span><span class="zvt-go">'+I('play')+'<span>Начать</span></span></button>'}
+ h+='</div><div class="zv-pv" id="zvpv">'+zvPreviewHtml()+'</div>';
+ h+='<div class="zv-quick"><button type="button" class="btn ghost sm" data-act="empty">'+I('plus')+'Пустая тренировка</button><button type="button" class="btn ghost sm" data-act="repeat">'+I('undo')+'Повторить прошлую</button></div></div>';
+ h+='<div class="zv-rest">';
  const wo=!!U.we,c=U.wd||w||{},brief=wbBrief(wo?c:w);
  h+='<div class="card wbc'+(wo?' open':'')+'"><button type="button" class="wbhead" data-act="wfold" aria-expanded="'+(wo?'true':'false')+'">'+I('heart')+'<span>Как ты сегодня?</span><span class="wbs">'+(w&&!wo?'записано: ':'')+esc(brief)+'</span><span class="wba">'+I('chev')+'</span></button><div class="wbb">';
  h+=scR('sl','Сон','мало → отдохнул',c.sl)+scR('en','Энергия','пусто → полон',c.en)+scR('st','Самочувствие','плохо → отлично',c.st);
@@ -3877,6 +3955,7 @@ function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S
  h+='<div class="card"><h3>'+I('flame')+'Активность<span class="sp"></span><span class="tiny">'+mcount()+' трен. за месяц</span></h3>'+heat(15)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+st+' нед.</b> подряд. Нажми на день</div></div>';
  const bw=S.bw[t],ks=Object.keys(S.bw).sort();
  h+='<div class="card"><h3>'+I('scale')+'Вес тела</h3><div class="row"><input id="bq" class="mono" inputmode="decimal" style="flex:1" placeholder="'+(bw?kg(bw):'например 57,5')+'" value="'+(bw?kg(bw):'')+'"><span class="sub">кг</span><button class="btn sec sm" data-act="bq">Записать</button></div>'+(ks.length?'<div class="tiny" style="margin-top:7px">Последний: '+kg(S.bw[ks[ks.length-1]])+' кг, '+fd(ks[ks.length-1])+'</div>':'')+'</div>';
+ h+='</div>';
  return h}
 
 function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
@@ -3896,6 +3975,14 @@ function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
  h+='<div id="tmc">'+tmCardHtml()+'</div><div class="card"><h3>'+I('flame')+'Календарь<span class="tiny" style="margin-left:8px;font-weight:600">26 недель</span></h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b>, за месяц: '+mcount()+' трен.</div></div>';
  return h}
 function exCard(e,i,d,lab,bs){const L=lib(e.n)||{g:'',t:'',s:''},p=prev(e.n,d),b=bs[norm(e.n)],rec=b&&b.d===d,sel=U.sss.includes(i);
+var zx=zvEx(e.n);
+ if(zx){
+  var zd=!!(e.s&&e.s.length),zh='<div class="ex zvx'+(zd?' done':'')+'" id="ex-'+i+'">';
+  zh+='<div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'':'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>')+'<div class="sp"><div class="nm">'+esc(e.n)+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">'+esc(L.t)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
+  zh+='<div class="zvxt"><b>'+esc(zx.target)+'</b><span>'+esc(zx.hint)+'</span></div>';
+  zh+='<button type="button" class="btn wide zvxb'+(zd?' sec':'')+'" data-act="sptoggle" data-i="'+i+'">'+I('check')+(zd?'Выполнено · снять отметку':'Отметить выполнено')+'</button></div>';
+  return zh;
+ }
  let h='<div class="ex '+(sel?'sel':'')+'" id="ex-'+i+'" data-flip="'+esc(e.n)+'"><div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'<button class="ck '+(sel?'dn':'')+'" data-act="sssel" data-i="'+i+'" style="width:34px;height:34px">'+I('check')+'</button>':'')+(!U.ssm&&!e.ss?'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>':'')+'<div class="sp"><div class="nm">'+esc(e.n)+' '+(rec?'<span class="pr">'+sk('🏆','trophy')+' рекорд</span>':'')+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">'+sk('🎯','target')+' '+esc(L.t)+'</span>':'')+(L.s?'<span class="tiny">+ '+esc(L.s)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
  if(p){var rmh='';if(p.ex.rpe!=null){var rmk={4:['ok','Легко'],2:['info','Средне'],1:['warn','Тяжело'],0:['bad','! Отказ']}[p.ex.rpe];if(rmk)rmh=' <span class="rmk rmk-'+rmk[0]+'">'+rmk[1]+'</span>'}h+='<div class="hint">прошлый раз ('+fd(p.d)+'): <span class="mono">'+esc(p.ex.s.map(x=>kg(x[0])+'×'+x[1]).join(', '))+'</span>'+rmh+'</div>';}
  e.s.forEach((s,j)=>{h+=row(i,j,s,true)});
@@ -5059,6 +5146,271 @@ function anatInit(tVal,sVal,grp){
   U.anat={view:'f',manual:0,more:0,grp:canonGrp(grp||''),t:anatParse(tVal),s:anatParse(sVal)};
 }
 function goto(t){if(U.tab===t)rr();else tab(t)}
+
+/* ===== ЗВУК-ГЛАВНАЯ: каталог ===== */
+const ZV_TILES=[
+ {id:'str',name:'Силовая',sub:'3 уровня · зал и штанга',ic:'db'},
+ {id:'card',name:'Кардио и бег',sub:'План и калории',ic:'flame'},
+ {id:'home',name:'Дом',sub:'Без инвентаря',ic:'home'},
+ {id:'strc',name:'Растяжка',sub:'Мобильность и восстановление',ic:'heart'},
+ {id:'own',name:'Своя программа',sub:'Твои дни и упражнения',ic:'edit'}
+];
+/* Палитры: [базовый, второй, третий, светлый акцент] — порядок совпадает с ZV_TILES */
+const ZV_PAL=[
+ ['#1b3bff','#3f1cff','#17c8ff','#a6ecff'],
+ ['#ff4e1f','#ff235f','#ffae1f','#ffe0a8'],
+ ['#0c9f63','#5bc236','#0cc7a8','#c8f7a6'],
+ ['#5b32ff','#b23dff','#ff4d9d','#ffc2e2'],
+ ['#007fbd','#2b55ff','#1ec8b8','#a9f4ee']
+];
+const ZV_LVLS=['Новичок','Средний','Продвинутый'];
+const ZV_PROGS=[
+ {id:'gzclp',cat:'str',lvl:0,name:'GZCLP',sub:'Лифт за лифтом',author:'Cody LeFever (GZCL)',daysN:3,time:'50–70 мин',schedule:'3 раза в неделю',
+  why:'Полнотелые тренировки: каждое базовое движение дважды в неделю, простая авторегуляция и встроенный сброс веса при провале.',
+  progress:'T1: пока в 5×3+ набирается 15+ повторов, добавляй 2,5 кг на верх и 5 кг на низ. Не вышло — переходи на 6×2+, затем на 10×1+. Провал — минус 10% и снова 5×3+. T2: 3×10 → 3×8 → 3×6, при провале минус 10%. T3: расти повторы 3×15 → 3×20+, потом вес.',
+  deload:'Встроенные сбросы на 10% при провале; плановая разгрузка каждые 8–12 недель: минус 30–40% объёма на неделю.',
+  limits:'Нужны штанга, стойка и скамья. Мало изоляции — это программа на силу, а не на эстетику.',
+  days:[
+   {name:'GZCLP · День A',ex:[['Приседания со штангой','T1 · 5×3+'],['Жим штанги лёжа','T2 · 3×10'],['Тяга верхнего блока','T3 · 3×15+']]},
+   {name:'GZCLP · День B',ex:[['Жим штанги лёжа','T1 · 5×3+'],['Становая тяга','T2 · 3×10'],['Тяга штанги в наклоне','T3 · 3×15+']]},
+   {name:'GZCLP · День C',ex:[['Становая тяга','T1 · 5×3+'],['Жим штанги стоя','T2 · 3×10'],['Махи гантелей в стороны','T3 · 3×15+']]}
+  ]},
+ {id:'sbs-lp',cat:'str',lvl:0,name:'SBS: линейная прогрессия',sub:'Авторегуляция по RIR',author:'Greg Nuckols · Stronger By Science',daysN:3,time:'60–75 мин',schedule:'3 раза в неделю',
+  why:'Опирается на авторегуляцию: вес меняется по результату последнего подхода, а не слепо на +2,5 кг. Три базовых движения в каждой тренировке.',
+  progress:'По последнему подходу «+»: +1 повтор сверх цели → +1% веса; +2 → +3%; +3 и больше → +5%. Недобор 1 повтора → −2%; 2 и больше → −5%.',
+  deload:'Вес снижается сам при провалах; плановая лёгкая неделя с минус 30–40% объёма после 2–3 недель невыполнения плана.',
+  limits:'Нужен расчёт e1RM (можно по последнему подходу «+») и дисциплина в последнем подходе. С нуля без техники — сначала постановка техники.',
+  days:[
+   {name:'SBS LP · День 1 · Приседания',ex:[['Приседания со штангой','главное · 2×3 + 1×3+ @ RIR 0'],['Жим штанги лёжа','объём · 2×8 + 1×8+'],['Становая тяга','объём · 2×8 + 1×8+'],['Тяга штанги в наклоне','2–3×10–15 @ RIR 2']]},
+   {name:'SBS LP · День 2 · Жим лёжа',ex:[['Жим штанги лёжа','главное · 2×3 + 1×3+ @ RIR 0'],['Приседания со штангой','объём · 2×8 + 1×8+'],['Становая тяга','объём · 2×8 + 1×8+'],['Жим гантелей лёжа','2–3×10–15 @ RIR 2']]},
+   {name:'SBS LP · День 3 · Становая',ex:[['Становая тяга','главное · 2×3 + 1×3+ @ RIR 0'],['Приседания со штангой','объём · 2×8 + 1×8+'],['Жим штанги лёжа','объём · 2×8 + 1×8+'],['Подтягивания','2–3×10–15 @ RIR 2']]}
+  ]},
+ {id:'bridge',cat:'str',lvl:1,name:'The Bridge',sub:'Переход на RPE',author:'Barbell Medicine',daysN:4,time:'60–90 мин',schedule:'3 силовых + 1 GPP · 8 недель',
+  why:'RPE-авторегуляция, паузы и темп для техники, волновая нагрузка и встроенная кардиотренировка. Создана для перехода с линейной прогрессии на RPE.',
+  progress:'Двойная прогрессия по RPE: все подходы на верхней границе RPE 8 → +2,5–5 кг; иначе тот же вес и добираем повторы/подходы. К концу блока RPE 8–9.',
+  deload:'8-я неделя — встроенный делоад: минус 30–40% объёма, RPE 6–7.',
+  limits:'Нужно научиться оценивать RPE (1–2 недели), штанга/стойка/скамья. Не для абсолютного новичка — лучше после 3–6 месяцев линейной прогрессии.',
+  days:[
+   {name:'The Bridge · День 1',ex:[['Приседания со штангой','3×5 @ RPE 6–8'],['Жим штанги лёжа узким хватом','3×4 @ RPE 6–8'],['Тяга с плинтов','3×7 @ RPE 6–8']]},
+   {name:'The Bridge · День 2',ex:[['Приседания с паузой','3×4 @ RPE 6–8'],['Жим штанги стоя','3×5 @ RPE 6–8'],['Тяга штанги в наклоне','4×8 @ RPE 6–8']]},
+   {name:'The Bridge · День 3 · GPP',ex:[['Кардио 25 минут','25 мин спокойно'],['Скручивания на полу','3×8–12']]},
+   {name:'The Bridge · День 4',ex:[['Становая тяга','3×5 @ RPE 6–8'],['Жим штанги лёжа с паузой','3×5 @ RPE 6–8'],['Приседания в темпе 3-1-3','3×8 @ RPE 6–8']]}
+  ]},
+ {id:'rippler',cat:'str',lvl:1,name:'The Rippler',sub:'Волны GZCL',author:'Cody LeFever (GZCL)',daysN:4,time:'60–80 мин',schedule:'4 раза в неделю · 12 недель',
+  why:'Волновая периодизация «два вверх — один вниз»: каждая третья неделя разгружает, T2 и T3 растут по двойной прогрессии.',
+  progress:'T1 от 2ПМ: две недели +5%, третья −2,5%; 3×5 → 4×3+ → 3×4 и дальше волнами. T2: 6 → 5 → 4 повтора. T3: 2–3×10+, вес раз в 3 недели по сумме повторов.',
+  deload:'11-я неделя разгружает T2/T3, 12-я — тест 1ПМ; отдельный делоад не нужен.',
+  limits:'Нужны известные 2ПМ/5ПМ и полный зал. Силовой уклон, 4 дня в неделю; при проблемах с плечами заменять жимы.',
+  days:[
+   {name:'The Rippler · Верх 1',ex:[['Жим штанги лёжа','T1 · волна 3×5 / 4×3+ / 3×4'],['Жим штанги на наклонной скамье','T2 · 6 → 5 → 4 повтора'],['Жим гантелей сидя','T3 · 2–3×10+'],['Махи гантелей в стороны','T3 · 2–3×10+']]},
+   {name:'The Rippler · Низ 1',ex:[['Приседания со штангой','T1 · волна 3×5 / 4×3+ / 3×4'],['Румынская тяга','T2 · 6 → 5 → 4 повтора'],['Подтягивания','T3 · 2–3×10+'],['Подъём штанги на бицепс','T3 · 2–3×10+']]},
+   {name:'The Rippler · Верх 2',ex:[['Жим штанги стоя','T1 · волна 3×5 / 4×3+ / 3×4'],['Жим узким хватом','T2 · 6 → 5 → 4 повтора'],['Жим штанги на наклонной скамье','T3 · 2–3×10+'],['Пуловер в верхнем блоке','T3 · 2–3×10+']]},
+   {name:'The Rippler · Низ 2',ex:[['Становая тяга','T1 · волна 3×5 / 4×3+ / 3×4'],['Фронтальный присед','T2 · 6 → 5 → 4 повтора'],['Тяга штанги в наклоне','T3 · 2–3×10+'],['Разводка на заднюю дельту','T3 · 2–3×10+']]}
+  ]},
+ {id:'w531',cat:'str',lvl:2,name:'5/3/1',sub:'Периодизация Вендлера',author:'Jim Wendler',daysN:4,time:'45–70 мин',schedule:'4 раза в неделю · цикл 4 недели',
+  why:'Месячная периодизация от тренировочного максимума, чёткая дозировка объёма и интенсивности, встроенный делоад каждую 4-ю неделю.',
+  progress:'TM = 85–90% от реального 1ПМ (лучше занизить). После каждого 4-недельного цикла: +2,5 кг на верх и +5 кг на низ к TM. После двух неудачных циклов — сброс TM на 10%.',
+  deload:'Каждая 4-я неделя — делоад: 40–50%×5. Последний подход «+» не всегда тащи до отказа.',
+  limits:'Прогресс медленный — не для новичков. Нужен точный 1ПМ или консервативный TM; подсобка требует понимания.',
+  days:[
+   {name:'5/3/1 · Жим стоя',ex:[['Жим штанги стоя','5/3/1: 65%×5, 75%×5, 85%×5+'],['Тяга штанги в наклоне','5×10 @ 50–60% или 5×5'],['Подъём штанги на бицепс','3×10–12'],['Планка классическая','3×45–60 с']]},
+   {name:'5/3/1 · Становая',ex:[['Становая тяга','5/3/1: 65%×5, 75%×5, 85%×5+'],['Подтягивания','3×8–12'],['Тяга гантели в наклоне','3×10 на руку'],['Скручивания на полу','3×12–15']]},
+   {name:'5/3/1 · Жим лёжа',ex:[['Жим штанги лёжа','5/3/1: 65%×5, 75%×5, 85%×5+'],['Жим гантелей лёжа','5×10 @ 50–60%'],['Разгибание рук с канатом в блоке','3×12–15'],['Тяга к лицу в блоке','3×12–15']]},
+   {name:'5/3/1 · Приседания',ex:[['Приседания со штангой','5/3/1: 65%×5, 75%×5, 85%×5+'],['Румынская тяга','3×10'],['Сгибания ног лёжа','3×10–12'],['Планка классическая','3×45–60 с']]}
+  ]},
+ {id:'sbs-strength',cat:'str',lvl:2,name:'SBS Strength Program',sub:'Блочная периодизация',author:'Greg Nuckols · Stronger By Science',daysN:4,time:'60–90 мин',schedule:'4 раза в неделю · 21 неделя',
+  why:'Три блока по 7 недель: объём растёт от MEV к MAV, интенсивность повышается, целевой RIR идёт от 2–3 к 1. Нагрузка адаптируется под восстановление.',
+  progress:'Внутри блока число подходов растёт, целевой RIR от 2–3 к 1; последний подход — AMRAP до целевого RIR, по нему пересчитывается e1RM. Новый блок: выше процент от 1ПМ, меньше повторов.',
+  deload:'Лёгкая неделя в конце блока (7-я) или при падении результатов и плохом самочувствии.',
+  limits:'Нужна калибровка RIR и дисциплина. Высокий объём — при недосыпе или строгом дефиците калорий снижай объём.',
+  days:[
+   {name:'SBS Strength · Присед',ex:[['Приседания со штангой','4–6×4–6 @ RIR 2→1'],['Жим гантелей лёжа','3–4×8–10'],['Тяга штанги в наклоне','3–4×8–10'],['Планка классическая','3×45–60 с']]},
+   {name:'SBS Strength · Жим',ex:[['Жим штанги лёжа','4–6×4–6 @ RIR 2→1'],['Жим штанги стоя','3–4×6–8'],['Подтягивания','3–4×8–10'],['Разгибание рук с канатом в блоке','3×12–15']]},
+   {name:'SBS Strength · Тяга',ex:[['Становая тяга','3–5×3–5 @ RIR 2→1'],['Румынская тяга','3–4×8–10'],['Тяга верхнего блока','3–4×8–10'],['Скручивания на полу','3×12–15']]},
+   {name:'SBS Strength · Верх',ex:[['Жим штанги стоя','4–6×6–8 @ RIR 2→1'],['Жим гантелей сидя','3–4×8–10'],['Подъём штанги на бицепс','3×10–12'],['Разводка на заднюю дельту','3×12–15']]}
+  ]}
+];
+const ZV_TMPL=[
+ {id:'walk',cat:'card',name:'Быстрая ходьба',meta:'30–45 мин · ~160–210 ккал',when:'4–6 раз в неделю · восстановление и база',
+  plan:'5 мин легко разогреться → 25–35 мин в темпе 5,5–6 км/ч: говорить можешь, но дышится чуть тяжелее обычного → 5 мин спокойно. Ориентир калорий — для 70 кг.',
+  ex:['Быстрая ходьба']},
+ {id:'easy',cat:'card',name:'Лёгкий бег или велотренажёр',meta:'25–30 мин · ~250–305 ккал',when:'2–3 раза в неделю · не накануне тяжёлого дня ног',
+  plan:'5 мин ходьба → 20–25 мин лёгкий бег 7,5–8,5 км/ч в разговорном темпе (или 30 мин велотренажёра) → 5 мин шаг. Ориентир калорий — для 70 кг.',
+  ex:['Лёгкий бег или велотренажёр']},
+ {id:'intervals',cat:'card',name:'Интервалы',meta:'25–30 мин · ~250–320 ккал',when:'1–2 раза в неделю · не подряд и не перед тяжёлым залом ног',
+  plan:'Разминка 5–8 мин → 6×(1 мин быстро RPE 8 + 2 мин легко) или новичкам 8×(30 с быстро + 90 с легко) → заминка 5 мин. Ориентир калорий — для 70 кг.',
+  ex:['Интервалы']},
+ {id:'home_full',cat:'home',name:'Полное тело дома',meta:'25–30 мин · ~150–220 ккал · 3 круга',when:'3 раза в неделю',
+  plan:'3–4 круга: упражнения подряд, отдых 45–60 с между ними и 90 с между кругами. Прогрессия двойная: 8 → 15 повторов, потом темп 3–1–3, одна нога или пауза в планке.',
+  ex:['Приседания с весом тела','Отжимания от пола','Выпады на месте','Ягодичный мост','Планка классическая','Супермен']},
+ {id:'home_quick',cat:'home',name:'Короткий круг',meta:'15–20 мин · ~100–150 ккал · 2–3 круга',when:'2–3 раза в неделю',
+  plan:'2–3 круга в режиме 40 с работа / 20 с отдых. В первую неделю — 2 круга и не до отказа. Для роста потом добавляй третий круг или темп.',
+  ex:['Приседания с весом тела','Отжимания от пола','Выпады на месте','Планка классическая','Ягодичный мост','Скалолаз']},
+ {id:'stretch_gen',cat:'strc',name:'Общая растяжка',meta:'10–12 мин · ~40–50 ккал',when:'3–7 раз в неделю · после тренировки или вечером',
+  plan:'Каждое движение 2×20–30 с, без боли и пружинок — только до лёгкого натяжения. Дыши ровно, не задерживай дыхание.',
+  ex:['Квадрицепс стоя','Задняя поверхность бедра','Икры у стены','Сгибатели бедра','Ягодицы (колено к груди)','Грудь у стены','Широчайшие','Шея']},
+ {id:'mobility_back',cat:'strc',name:'Мобильность спины и таза',meta:'12–15 мин · ~50–60 ккал',when:'2–4 раза в неделю',
+  plan:'Плавно, без резких пружинящих движений. Каждое движение в комфортной амплитуде, дыхание спокойное. При острой боли или травме — только с врачом.',
+  ex:['Кошка — корова','Поза ребёнка','90/90','Раскрытие груди у дверного проёма','Наклон вперёд сидя','Ласточка и плечи','Поза голубя','Спокойное дыхание']}
+];
+/* Простые упражнения (кардио/дом/растяжка): одна кнопка «Отметить выполнено» */
+const ZV_EX={
+ 'Быстрая ходьба':{g:'Кардио',t:'Выносливость',s:'Сердце и лёгкие',target:'30–45 мин · ~160–210 ккал',hint:'5 мин легко разогреться → 25–35 мин в темпе 5,5–6 км/ч → 5 мин спокойно. Ориентир калорий — для 70 кг. 4–6 раз в неделю.'},
+ 'Лёгкий бег или велотренажёр':{g:'Кардио',t:'Выносливость',s:'Сердце и лёгкие',target:'25–30 мин · ~250–305 ккал',hint:'5 мин ходьба → 20–25 мин бег 7,5–8,5 км/ч в разговорном темпе или 30 мин велотренажёра → 5 мин шаг. Ориентир калорий — для 70 кг.'},
+ 'Интервалы':{g:'Кардио',t:'Выносливость',s:'Сердце и лёгкие',target:'25–30 мин · ~250–320 ккал',hint:'Разминка 5–8 мин → 6×(1 мин быстро RPE 8 + 2 мин легко) или новичкам 8×(30 с быстро + 90 с легко) → заминка 5 мин. Ориентир калорий — для 70 кг.'},
+ 'Кардио 25 минут':{g:'Кардио',t:'Выносливость',s:'Сердце и лёгкие',target:'25 мин · ~200 ккал',hint:'Велотренажёр, гребля или быстрая ходьба в спокойном темпе. Ориентир калорий — для 70 кг.'},
+ 'Приседания с весом тела':{g:'Ноги',t:'Квадрицепсы и ягодицы',s:'',target:'3×12–20',hint:'Стопы на ширине плеч, колени идут в сторону носков. Садись до параллели или ниже, насколько удобно.'},
+ 'Отжимания от пола':{g:'Грудь',t:'Грудные, трицепсы, плечи',s:'',target:'3×8–15',hint:'Если тяжело — с колен или руками на возвышении. Корпус одной линией, локти под 45°.'},
+ 'Выпады на месте':{g:'Ноги',t:'Квадрицепсы и ягодицы',s:'',target:'3×10–12 на ногу',hint:'Опускай заднее колено к полу, переднее не уводи далеко за носок. Держи равновесие.'},
+ 'Ягодичный мост':{g:'Ноги',t:'Ягодицы и задняя поверхность бедра',s:'',target:'3×12–15',hint:'Стопы на ширине таза, на выдохе поднимай таз и сжимай ягодицы, вверху не прогибай поясницу.'},
+ 'Планка классическая':{g:'Пресс',t:'Кор',s:'',target:'3×30–60 с',hint:'Локти под плечами, таз не проваливается и не задирается. Дыши ровно.'},
+ 'Супермен':{g:'Спина',t:'Разгибатели спины и ягодицы',s:'',target:'3×10–12',hint:'Ляг на живот, поднимай руки и ноги невысоко и плавно, без рывка. Смотри в пол.'},
+ 'Скалолаз':{g:'Пресс',t:'Кор и плечи',s:'',target:'30–40 с',hint:'Из планки поочерёдно подтягивай колени к груди в среднем темпе, таз держи ровно.'},
+ 'Скручивания на полу':{g:'Пресс',t:'Прямая мышца живота',s:'',target:'3×8–15',hint:'Ляг на спину, колени согнуты, скругляй корпус и тяни рёбра к тазу. Без рывка руками за голову.'},
+ 'Квадрицепс стоя':{g:'Растяжка',t:'Квадрицепсы',s:'',target:'2×20–30 с на ногу',hint:'Стоя у стены, тяни пятку к ягодице, колени рядом, таз чуть вперёд.'},
+ 'Задняя поверхность бедра':{g:'Растяжка',t:'Бицепс бедра',s:'',target:'2×20–30 с на ногу',hint:'Сядь или встань, вытяни ногу и наклонись к носку от таза, спину держи прямой.'},
+ 'Икры у стены':{g:'Растяжка',t:'Икроножные',s:'',target:'2×20–30 с на ногу',hint:'Упрись носком в стену, пятка на полу. Поднимай пятку, потом плавно опускай.'},
+ 'Сгибатели бедра':{g:'Растяжка',t:'Сгибатели бедра',s:'',target:'2×20–30 с на ногу',hint:'Выпад на одно колено, таз подкрути, тяни заднее бедро вперёд.'},
+ 'Ягодицы (колено к груди)':{g:'Растяжка',t:'Ягодицы',s:'',target:'2×20–30 с на ногу',hint:'Лёжа на спине, подтяни колено руками к груди, поясница прижата к полу.'},
+ 'Грудь у стены':{g:'Растяжка',t:'Грудные',s:'',target:'2×20–30 с',hint:'Предплечье на стене или в дверном проёме, шагни вперёд, раскрывая грудную клетку.'},
+ 'Широчайшие':{g:'Растяжка',t:'Широчайшие',s:'',target:'2×20–30 с на сторону',hint:'Сидя или стоя, тянись рукой вверх и в сторону, слегка наклоняясь.'},
+ 'Шея':{g:'Растяжка',t:'Мышцы шеи',s:'',target:'2×15–20 с на сторону',hint:'Мягко наклоняй голову к плечу, противоположное плечо опускай. Без давления руками.'},
+ 'Кошка — корова':{g:'Растяжка',t:'Позвоночник',s:'',target:'8–10 повторов',hint:'На четвереньках плавно округляй и прогибай спину в такт дыханию.'},
+ 'Поза ребёнка':{g:'Растяжка',t:'Спина и поясница',s:'',target:'45–60 с',hint:'Сядь на пятки, вытяни руки вперёд, лбом на пол, дыши спокойно.'},
+ '90/90':{g:'Растяжка',t:'Тазобедренные суставы',s:'',target:'8–10 на каждую сторону',hint:'Сидя, меняй положение ног и переходи с одной стороны на другую без помощи рук, если удобно.'},
+ 'Раскрытие груди у дверного проёма':{g:'Растяжка',t:'Грудные и плечи',s:'',target:'2×30 с',hint:'Положи предплечья на косяк, шагни вперёд, плечи опущены.'},
+ 'Наклон вперёд сидя':{g:'Растяжка',t:'Задняя поверхность бедра',s:'',target:'45–60 с',hint:'Сиди с прямыми ногами, тянись к носкам от таза, колени не блокируй.'},
+ 'Ласточка и плечи':{g:'Растяжка',t:'Спина и плечи',s:'',target:'8–10 повторов',hint:'Ляг на живот, руки вперёд, поднимай грудь и руки, затем разводи их в стороны.'},
+ 'Поза голубя':{g:'Растяжка',t:'Ягодицы и таз',s:'',target:'2×30 с на сторону',hint:'Из выпада опусти таз, голень передней ноги развёрнута. Если колено неудобно — подложи полотенце.'},
+ 'Спокойное дыхание':{g:'Растяжка',t:'Диафрагма',s:'',target:'5 циклов',hint:'Вдох на 4 счёта, выдох на 6 счётов. Сиди или лежи удобно.'}
+};
+/* Метаданные для библиотеки силовых упражнений (если упражнения ещё нет в S.lib) */
+const ZV_LIBNEW=[
+ {n:'Становая тяга',g:'Спина',t:'Разгибатели спины и ягодицы',s:'Задняя поверхность бедра'},
+ {n:'Приседания со штангой',g:'Ноги',t:'Квадрицепсы и ягодицы',s:'Кор'},
+ {n:'Жим штанги лёжа',g:'Грудь',t:'Грудные',s:'Трицепсы'},
+ {n:'Жим штанги стоя',g:'Плечи',t:'Дельты',s:'Трицепсы'},
+ {n:'Тяга верхнего блока',g:'Спина',t:'Широчайшие',s:'Бицепс'},
+ {n:'Тяга штанги в наклоне',g:'Спина',t:'Широчайшие',s:'Задняя дельта'},
+ {n:'Махи гантелей в стороны',g:'Плечи',t:'Средняя дельта',s:''},
+ {n:'Жим штанги на наклонной скамье',g:'Грудь',t:'Верх груди',s:'Передняя дельта'},
+ {n:'Румынская тяга',g:'Ноги',t:'Бицепс бедра',s:'Ягодицы'},
+ {n:'Подтягивания',g:'Спина',t:'Широчайшие',s:'Бицепс'},
+ {n:'Подъём штанги на бицепс',g:'Руки',t:'Бицепс',s:''},
+ {n:'Жим узким хватом',g:'Руки',t:'Трицепс',s:'Грудь'},
+ {n:'Жим гантелей сидя',g:'Плечи',t:'Дельты',s:''},
+ {n:'Пуловер в верхнем блоке',g:'Спина',t:'Широчайшие',s:'Грудные'},
+ {n:'Фронтальный присед',g:'Ноги',t:'Квадрицепсы',s:'Кор'},
+ {n:'Разводка на заднюю дельту',g:'Плечи',t:'Задняя дельта',s:''},
+ {n:'Тяга с плинтов',g:'Спина',t:'Разгибатели спины',s:'Ягодицы'},
+ {n:'Приседания с паузой',g:'Ноги',t:'Квадрицепсы',s:'Ягодицы'},
+ {n:'Жим штанги лёжа с паузой',g:'Грудь',t:'Грудные',s:'Трицепсы'},
+ {n:'Приседания в темпе 3-1-3',g:'Ноги',t:'Квадрицепсы',s:''},
+ {n:'Жим штанги лёжа узким хватом',g:'Грудь',t:'Грудные',s:'Трицепсы'},
+ {n:'Жим гантелей лёжа',g:'Грудь',t:'Грудные',s:'Трицепсы'},
+ {n:'Тяга гантели в наклоне',g:'Спина',t:'Широчайшие',s:'Бицепс'},
+ {n:'Сгибания ног лёжа',g:'Ноги',t:'Бицепс бедра',s:''},
+ {n:'Выпады с гантелями',g:'Ноги',t:'Квадрицепсы и ягодицы',s:''},
+ {n:'Разгибание рук с канатом в блоке',g:'Руки',t:'Трицепс',s:''},
+ {n:'Тяга к лицу в блоке',g:'Плечи',t:'Задняя дельта',s:'Трапеция'}
+];
+var _ZVEXM=null;
+function zvEx(n){if(!_ZVEXM){_ZVEXM={};for(var k in ZV_EX)_ZVEXM[norm(k)]=ZV_EX[k]}return _ZVEXM[norm(n)]||null}
+function zvMeta(n){var x=zvEx(n);if(x)return {n:n,g:x.g||'',t:x.t||'',s:x.s||''};for(var i=0;i<ZV_LIBNEW.length;i++)if(norm(ZV_LIBNEW[i].n)===norm(n))return ZV_LIBNEW[i];return {n:n,g:'',t:'',s:''}}
+function zvEnsureLib(n){var e=lib(n);if(e)return e;var m=zvMeta(n);S.lib.push({n:m.n||n,g:m.g||'',t:m.t||'',s:m.s||'',rest:0});return lib(n)}
+function zvFindProg(id){for(var i=0;i<ZV_PROGS.length;i++)if(ZV_PROGS[i].id===id)return ZV_PROGS[i];return null}
+function zvFindTmpl(id){for(var i=0;i<ZV_TMPL.length;i++)if(ZV_TMPL[i].id===id)return ZV_TMPL[i];return null}
+function zvAddEx(list){var t=today();if(!S.days[t])S.days[t]=[];var cur=S.days[t],add=0;for(var i=0;i<list.length;i++){var n=typeof list[i]==='string'?list[i]:list[i][0];zvEnsureLib(n);if(!cur.some(function(e){return norm(e.n)===norm(n)})){cur.push({n:lib(n).n,s:[]});add++}}delete S.fin[t];return add}
+function zvStartProg(id,dayIdx){
+ var p=zvFindProg(id);if(!p)return;var t=today();
+ var active=S.prog.length===p.days.length&&S.prog.length&&S.prog[0].name===p.days[0].name;
+ var di=dayIdx!=null?dayIdx:(active?(S.cfg.nx||0)%p.days.length:0);
+ var oldProg=S.prog.map(function(x){return {name:x.name,ex:x.ex.slice()}}),oldNx=S.cfg.nx,prev=!active&&S.prog.length;
+ S.prog=p.days.map(function(d){return {name:d.name,ex:d.ex.map(function(x){return x[0]})}});
+ zvAddEx(p.days[di].ex);S.cfg.nx=(di+1)%S.prog.length;plan();U.date=t;U.auto=1;goto('diary');vib('ok');
+ if(prev)toast('ok','play','«'+p.name+'» · '+p.days[di].name+' начат',5200,function(){S.prog=oldProg;S.cfg.nx=oldNx;plan();rr()});
+ else toast('ok','play','«'+p.name+'» · '+p.days[di].name+' начат');
+}
+function zvStartTmpl(id){var p=zvFindTmpl(id);if(!p)return;var t=today();var add=zvAddEx(p.ex);plan();U.date=t;U.auto=1;goto('diary');vib('ok');toast('ok','play','«'+p.name+'» начат'+(add?'':' · уже в тренировке'))}
+function zvStartDay(i){var p=S.prog[i];if(!p)return;var t=today();zvAddEx(p.ex);S.cfg.nx=(i+1)%S.prog.length;plan();U.date=t;U.auto=1;goto('diary');vib('ok');toast('ok','play','День «'+p.name+'» начат')}
+function zvLaunch(cat,fn){
+ var reduce=false;try{reduce=document.documentElement.classList.contains('noanim')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||(S.cfg&&S.cfg.anim===0)}catch(e){}
+ if(!reduce){try{var tl=document.querySelector('#zvcar .zvt.on');if(tl){tl.classList.add('go')}}catch(e){}setTimeout(fn,150)}
+ else fn();
+}
+
+
+/* Звук-главная: превью, шторка описания и карусель */
+function zvPanelsSync(i){
+ i=+i||0;if(i<0||i>=ZV_TILES.length)i=0;var k,tiles=document.querySelectorAll('#zvcar .zvt'),ps=document.querySelectorAll('#zvpv .zv-p');
+ for(k=0;k<tiles.length;k++)tiles[k].classList.toggle('on',k===i);
+ for(k=0;k<ps.length;k++)ps[k].classList.toggle('on',ps[k].dataset.cat===ZV_TILES[i].id);
+}
+function zvProgRow(p){
+ return '<div class="zv-row"><button type="button" class="zv-pb" data-act="zvstart" data-id="'+esc(p.id)+'"><span class="zvt-tx"><span class="zvn">'+esc(p.name)+'</span><span class="zvs">'+esc(p.sub)+'</span><span class="zvm">'+p.daysN+' дн/нед · '+esc(p.time)+'</span></span><span class="zv-play">'+I('play')+'</span></button><button type="button" class="zv-inf" data-act="zvinfo" data-id="'+esc(p.id)+'" aria-label="'+esc('Подробнее: '+p.name)+'">'+I('info')+'</button></div>';
+}
+function zvTmplRow(p){
+ return '<div class="zv-row"><button type="button" class="zv-pb" data-act="zvstart" data-id="'+esc(p.id)+'"><span class="zvt-tx"><span class="zvn">'+esc(p.name)+'</span><span class="zvs">'+esc(p.meta)+'</span><span class="zvm">'+esc(p.when)+'</span></span><span class="zv-play">'+I('play')+'</span></button><button type="button" class="zv-inf" data-act="zvinfo" data-id="'+esc(p.id)+'" aria-label="'+esc('Подробнее: '+p.name)+'">'+I('info')+'</button></div>';
+}
+function zvPreviewHtml(){
+ var cur=+U.zvtile||0;if(cur<0||cur>=ZV_TILES.length)cur=0;var h='',i,j;
+ for(i=0;i<ZV_TILES.length;i++){
+  var cat=ZV_TILES[i].id,body='';
+  if(cat==='str'){
+   var lv=+U.zvlvl||0;if(lv<0||lv>2)lv=0;
+   var list=[];for(j=0;j<ZV_PROGS.length;j++)if(ZV_PROGS[j].lvl===lv)list.push(ZV_PROGS[j]);
+   if(!list.length)list=ZV_PROGS.slice();
+   body+='<div class="zv-seg" role="group" aria-label="Уровень программы">'+ZV_LVLS.map(function(n,v){return '<button type="button" class="'+(v===lv?'on':'')+'" data-act="zvlvl" data-v="'+v+'">'+esc(n)+'</button>'}).join('')+'</div>';
+   body+=list.map(zvProgRow).join('');
+  }else if(cat==='own'){
+   if(S.prog.length){var nx=(S.cfg.nx||0)%S.prog.length;for(j=0;j<S.prog.length;j++){var d=S.prog[j];
+    body+='<div class="zv-row"><button type="button" class="zv-pb" data-act="zvday" data-i="'+j+'"><span class="zvt-tx"><span class="zvn">'+esc(d.name)+(j===nx?'<span class="zv-badge">следующий</span>':'')+'</span><span class="zvs">'+d.ex.length+' '+pl(d.ex.length,'упражнение','упражнения','упражнений')+'</span></span><span class="zv-play">'+I('play')+'</span></button></div>'}}
+   else body+='<div class="zv-np">Программы пока нет — собери свои дни или начни готовую с другой плашки.</div><div class="zv-own"><button type="button" class="btn wide" data-act="pnew">'+I('plus')+'Собрать программу</button></div>';
+  }else{
+   var tl=ZV_TMPL.filter(function(x){return x.cat===cat});
+   body+=tl.map(zvTmplRow).join('');
+  }
+  h+='<div class="zv-p'+(i===cur?' on':'')+'" data-cat="'+cat+'">'+body+'</div>';
+ }
+ return h;
+}
+function zvInfoSec(t,b){return '<div class="zv-ih">'+esc(t)+'</div><div class="desc">'+esc(b)+'</div>'}
+function zvInfoSheet(id){
+ var p=zvFindProg(id),h='';
+ if(p){
+  h+='<h2>'+I('db')+esc(p.name)+'</h2><div class="desc"><b>'+esc(p.sub)+'</b> · '+esc(p.author)+'<br>'+esc(ZV_LVLS[p.lvl]||'')+' · '+p.daysN+' дн/нед · '+esc(p.time)+' · '+esc(p.schedule)+'</div>';
+  h+=zvInfoSec('Зачем эта программа',p.why)+zvInfoSec('Прогрессия',p.progress)+zvInfoSec('Разгрузка',p.deload)+zvInfoSec('Ограничения',p.limits);
+  h+='<div class="zv-ih">Дни и упражнения</div>';
+  for(var i=0;i<p.days.length;i++){var d=p.days[i];h+='<div style="margin-bottom:9px"><div class="fs-13 w700">'+esc(d.name)+'</div>';for(var j=0;j<d.ex.length;j++)h+='<div class="zv-ib">'+esc(d.ex[j][0])+' — '+esc(d.ex[j][1])+'</div>';h+='</div>'}
+ }else{
+  var t=zvFindTmpl(id);if(!t)return;
+  h+='<h2>'+I('flame')+esc(t.name)+'</h2><div class="desc"><b>'+esc(t.meta)+'</b><br>'+esc(t.when)+'</div>';
+  h+=zvInfoSec('План тренировки',t.plan)+'<div class="zv-ih">Упражнения и движения</div>';
+  for(var k=0;k<t.ex.length;k++)h+='<div class="zv-ib">'+esc(t.ex[k])+'</div>';
+ }
+ h+='<div class="acts"><button type="button" class="btn sec" data-act="close">Закрыть</button><button type="button" class="btn" data-act="zvstart" data-id="'+esc(id)+'">'+I('play')+'Начать</button></div>';
+ sheet(h);
+}
+function zvAfterRender(){
+ var car=document.getElementById('zvcar');if(!car||U.tab!=='home')return;
+ var idx=+U.zvtile||0;if(idx<0||idx>=ZV_TILES.length)idx=0;U.zvtile=idx;
+ zvPanelsSync(idx);
+ var center=function(){var ts=car.querySelectorAll('.zvt'),t=ts[U.zvtile];if(t&&car.clientWidth>0){var sl=t.offsetLeft-(car.clientWidth-t.offsetWidth)/2;if(Math.abs(car.scrollLeft-sl)>1)car.scrollLeft=sl}};
+ if(!car.__zvBound){
+  car.__zvBound=1;
+  car.addEventListener('scroll',function(){
+   if(car.__zvT)return;
+   car.__zvT=setTimeout(function(){
+    car.__zvT=0;if(document.getElementById('zvcar')!==car||U.tab!=='home'||car.clientWidth<=0)return;
+    var ts=car.querySelectorAll('.zvt'),mid=car.scrollLeft+car.clientWidth/2,best=0,bd=Infinity;
+    for(var k=0;k<ts.length;k++){var dd=Math.abs(ts[k].offsetLeft+ts[k].offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}}
+    if(best!==U.zvtile){U.zvtile=best;try{bgPalette(best,false)}catch(e){}try{vib('sel')}catch(e){}}
+    zvPanelsSync(best);
+   },50);
+  },{passive:true});
+ }
+ center();
+}
 function commitSet(i,j){const d=U.date,x=(S.days[d]||[])[i];if(!x)return false;
  const wI=$('#w-'+i+'-'+j),rI=$('#r-'+i+'-'+j);if(!wI||!rI)return false;
  if(wI.value.trim()===''||rI.value.trim()==='')return false;
@@ -5254,6 +5606,16 @@ function exportProgress(){const P=computeXP();
 
 const A={
 tab:e=>{if(e&&e.dataset&&e.dataset.home)U.fromDiary=0;tab(e.dataset.t)},cycle:cycle,close:el=>closeSheet(el&&el.dataset&&el.dataset.soft?1:0),
+sptoggle:e=>{var d=U.date,x=S.days[d]&&S.days[d][+e.dataset.i];if(!x)return;if(x.s&&x.s.length)x.s=[];else x.s=[[0,1]];plan();vib(x.s.length?'ok':'sel');rr()},
+zvlvl:e=>{U.zvlvl=Math.max(0,Math.min(2,+e.dataset.v||0));vib('sel');rr()},
+zvgo:e=>{var cat=e.dataset.cat||'',idx=0;for(var i=0;i<ZV_TILES.length;i++)if(ZV_TILES[i].id===cat)idx=i;U.zvtile=idx;try{zvPanelsSync(idx)}catch(x){}try{bgPalette(idx,false)}catch(x){}vib('sel');
+ if(cat==='str'){var lv=U.zvlvl||0,p=null;for(var j=0;j<ZV_PROGS.length;j++)if(ZV_PROGS[j].lvl===lv){p=ZV_PROGS[j];break}if(!p)p=ZV_PROGS[0];zvLaunch(cat,function(){zvStartProg(p.id)})}
+ else if(cat==='own'){if(!S.prog.length){try{A.pnew()}catch(x){}toast('ok','edit','Собери свою программу');return}zvLaunch(cat,function(){zvStartDay((S.cfg.nx||0)%S.prog.length)})}
+ else{var tp=null;for(var k=0;k<ZV_TMPL.length;k++)if(ZV_TMPL[k].cat===cat){tp=ZV_TMPL[k];break}if(tp)zvLaunch(cat,function(){zvStartTmpl(tp.id)})}
+},
+zvstart:e=>{var id=e.dataset.id;closeSheet(0);zvLaunch('',function(){var p=zvFindProg(id);if(p)zvStartProg(id,e.dataset.day!=null?+e.dataset.day:undefined);else zvStartTmpl(id)})},
+zvday:e=>{var i=+e.dataset.i;zvLaunch('',function(){zvStartDay(i)})},
+zvinfo:e=>zvInfoSheet(e.dataset.id),
 'tr-refresh':()=>{var t=trState();t.st='idle';t.err=null;render()},
 'tr-invite':el=>trInvite(el),
 'tr-link':el=>trLink(el),
@@ -6388,6 +6750,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target;if(!t||!t.closest||t.closest('button'))return;const el=t.closest('.so[role="switch"]');if(!el)return;e.preventDefault();el.click()});
 let lastVis=0;
 document.addEventListener('visibilitychange',()=>{
+ try{bgKick()}catch(e){}
  if(document.hidden){flush();return}
  try{chatInboxKick()}catch(e){}
  if(!CS)return;
@@ -6601,7 +6964,7 @@ async function bootCore(){
  setInterval(function(){if(!document.hidden){try{chatInboxKick()}catch(e){}}},20000);
  setInterval(()=>{if(dirty&&CS&&!safe&&!busy){clearTimeout(sT);save()}},20000)}
 async function boot(){
- try{await bootCore()}
+ try{await bootCore();try{bgKick()}catch(e){}}
  catch(e){
   const em=String((e&&e.message)||e||'неизвестно');
   try{safe=true;lastE=em}catch(x){}
@@ -6864,6 +7227,137 @@ var TBD=(function(){
  document.addEventListener('pointercancel',up);
  return {};
 })();
+/* Звук-главная: WebGL-фон с CSS-фолбэком */
+var BG={init:false,ok:false,gl:null,cv:null,prog:null,buf:null,loc:-1,u:null,raf:0,last:0,time:0,cur:null,tgt:null,palIdx:-1,cssIdx:-1,cssSlot:-1,rt:0,rsBound:0,mqBound:0};
+function bgHex(h){h=String(h||'#000000').replace('#','');if(h.length===3)h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);var n=parseInt(h,16);if(!isFinite(n))n=0;return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]}
+function bgRgba(h,a){var c=bgHex(h);return 'rgba('+Math.round(c[0]*255)+','+Math.round(c[1]*255)+','+Math.round(c[2]*255)+','+a+')'}
+function bgCssGrad(p){return 'radial-gradient(62% 52% at 24% 18%,'+bgRgba(p[3],0.62)+',transparent 72%),radial-gradient(58% 56% at 80% 26%,'+bgRgba(p[2],0.8)+',transparent 72%),radial-gradient(85% 72% at 50% 88%,'+bgRgba(p[0],0.95)+',transparent 80%),linear-gradient(160deg,'+p[1]+','+p[0]+')'}
+function bgCssPal(i,immediate){
+ var layers=[document.getElementById('bgfa'),document.getElementById('bgfb')];if(!layers[0]||!layers[1])return;
+ if(BG.cssIdx===i&&BG.cssSlot>=0&&layers[BG.cssSlot].classList.contains('on'))return;
+ var nextSlot=(BG.cssIdx>=0&&BG.cssSlot>=0)?(BG.cssSlot?0:1):0,prevSlot=BG.cssSlot,nextEl=layers[nextSlot],prevEl=prevSlot>=0?layers[prevSlot]:null;
+ nextEl.style.background=bgCssGrad(ZV_PAL[i]);
+ if(immediate||!prevEl){nextEl.style.transition='none';if(prevEl)prevEl.style.transition='none';nextEl.classList.add('on');if(prevEl)prevEl.classList.remove('on');nextEl.offsetWidth;nextEl.style.transition='';if(prevEl)prevEl.style.transition=''}
+ else{nextEl.classList.add('on');prevEl.classList.remove('on')}
+ BG.cssSlot=nextSlot;BG.cssIdx=i;
+}
+function bgReduce(){try{if(document.documentElement.classList.contains('noanim'))return true;if(typeof moReduce==='function'&&moReduce())return true}catch(e){}try{if(S.cfg&&S.cfg.anim===0)return true}catch(e){}return false}
+function bgStop(){if(BG.raf){try{cancelAnimationFrame(BG.raf)}catch(e){}BG.raf=0}BG.last=0}
+function bgShouldRun(){var box=document.getElementById('bgfx');return !!(BG.ok&&BG.cv&&box&&U.tab==='home'&&!document.hidden&&!bgReduce()&&box.classList.contains('on'))}
+function bgResize(){
+ if(!BG.cv||!BG.gl)return false;
+ var w=window.innerWidth||0,h=window.innerHeight||0;if(w<=0||h<=0)return false;
+ var dpr=Math.min(window.devicePixelRatio||1,1.25),px=w*h*dpr*dpr;
+ if(px>1300000)dpr*=Math.sqrt(1300000/px);
+ var cw=Math.max(1,Math.round(w*dpr)),ch=Math.max(1,Math.round(h*dpr));
+ if(BG.cv.width!==cw||BG.cv.height!==ch){BG.cv.width=cw;BG.cv.height=ch}
+ BG.gl.viewport(0,0,cw,ch);return true;
+}
+function bgDraw(dt){
+ if(!BG.ok||!BG.gl||!BG.tgt)return false;
+ dt=dt||0;var k=dt>0?1-Math.exp(-dt*2.8):1,c,i;
+ for(c=0;c<4;c++)for(i=0;i<3;i++)BG.cur[c][i]+=(BG.tgt[c][i]-BG.cur[c][i])*k;
+ try{
+  var gl=BG.gl,w=BG.cv.width||0,h=BG.cv.height||0;
+  if(!w||!h){if(!bgResize())return false;w=BG.cv.width;h=BG.cv.height}
+  gl.viewport(0,0,w,h);gl.useProgram(BG.prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,BG.buf);gl.enableVertexAttribArray(BG.loc);gl.vertexAttribPointer(BG.loc,2,gl.FLOAT,false,0,0);
+  gl.uniform2f(BG.u.res,w,h);gl.uniform1f(BG.u.time,BG.time);
+  gl.uniform3f(BG.u.c0,BG.cur[0][0],BG.cur[0][1],BG.cur[0][2]);
+  gl.uniform3f(BG.u.c1,BG.cur[1][0],BG.cur[1][1],BG.cur[1][2]);
+  gl.uniform3f(BG.u.c2,BG.cur[2][0],BG.cur[2][1],BG.cur[2][2]);
+  gl.uniform3f(BG.u.c3,BG.cur[3][0],BG.cur[3][1],BG.cur[3][2]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!BG.cv.classList.contains('on'))BG.cv.classList.add('on');
+  return true;
+ }catch(e){BG.ok=false;try{BG.cv.classList.remove('on')}catch(x){}bgStop();return false}
+}
+function bgFrame(ts){
+ BG.raf=0;if(!bgShouldRun()){BG.last=0;return}
+ var dt=BG.last?Math.min(0.05,Math.max(0,(ts-BG.last)/1000)):0.016;BG.last=ts;BG.time+=dt;
+ if(!bgDraw(dt))return;
+ BG.raf=requestAnimationFrame(bgFrame);
+}
+function bgStart(){if(!bgShouldRun()||BG.raf)return;BG.last=0;BG.raf=requestAnimationFrame(bgFrame)}
+function bgPalette(i,reset){
+ i=+i||0;if(!ZV_PAL[i])i=0;
+ BG.palIdx=i;var tgt=ZV_PAL[i].map(bgHex);BG.tgt=tgt;if(!BG.cur)BG.cur=tgt.map(function(c){return c.slice()});
+ bgCssPal(i,!!reset);
+ if(BG.ok&&(reset||bgReduce())){BG.cur=tgt.map(function(c){return c.slice()});if(bgResize())bgDraw(0)}
+}
+function bgShader(gl,type,src){
+ try{var sh=gl.createShader(type);if(!sh)return null;gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null}return sh}catch(e){return null}
+}
+function bgInit(){
+ if(BG.init)return BG.ok;BG.init=true;BG.ok=false;
+ var box=document.getElementById('bgfx'),cv=document.getElementById('bgc');if(!box||!cv)return false;
+ if(typeof window==='undefined'||!window.WebGLRenderingContext)return false;
+ var opts={alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'},gl=null;
+ try{gl=cv.getContext('webgl',opts)||cv.getContext('experimental-webgl',opts)}catch(e){return false}
+ if(!gl)return false;
+ var vs=bgShader(gl,gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}');
+ var fsSrc=[
+  'precision mediump float;',
+  'uniform vec2 uRes;uniform float uTime;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;',
+  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);float a=hash(i);float b=hash(i+vec2(1.0,0.0));float c=hash(i+vec2(0.0,1.0));float d=hash(i+vec2(1.0,1.0));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}',
+  'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.02+vec2(3.1,1.7);a*=0.5;}return v;}',
+  'void main(){',
+  'vec2 uv=gl_FragCoord.xy/uRes;vec2 p=uv*vec2(uRes.x/max(uRes.y,1.0),1.0);float t=uTime*0.05;',
+  'vec2 q=vec2(fbm(p*1.3+vec2(t,-t*0.6)),fbm(p*1.3+vec2(4.7,t*0.8)));',
+  'vec2 w=p*1.5+q*1.2+vec2(-t*0.35,t*0.25);',
+  'float n1=fbm(w);float n2=fbm(w*1.4-vec2(q.y,n1)*1.2+t*0.3);',
+  'float fold=smoothstep(0.28,0.8,n1*0.62+n2*0.46);',
+  'vec3 col=mix(uC0,uC1,smoothstep(0.18,0.82,n2));',
+  'col=mix(col,uC2,fold*0.86);',
+  'float glow=exp(-pow(length((uv-vec2(0.5,0.76))*vec2(1.15,1.5)),2.0)*5.0);',
+  'col+=uC3*glow*0.42;',
+  'float rib=1.0-smoothstep(0.0,0.026,abs(n2-0.54));col+=uC3*rib*0.14;',
+  'float vig=1.0-smoothstep(0.3,1.05,length((uv-vec2(0.5,0.56))*vec2(0.92,1.12)));',
+  'col*=mix(0.62,1.05,vig);',
+  'col=mix(uC0*0.24,col,smoothstep(0.0,0.42,uv.y));',
+  'gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}'
+ ].join('\n');
+ var fs=bgShader(gl,gl.FRAGMENT_SHADER,fsSrc),pr=null,buf=null;
+ if(vs&&fs){try{pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){try{gl.deleteProgram(pr)}catch(e){}pr=null}}catch(e){pr=null}}
+ try{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs)}catch(e){}
+ if(!pr)return false;
+ try{buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)}catch(e){try{gl.deleteProgram(pr)}catch(x){}return false}
+ BG.gl=gl;BG.cv=cv;BG.prog=pr;BG.buf=buf;
+ try{BG.loc=gl.getAttribLocation(pr,'p')}catch(e){BG.loc=-1}
+ if(BG.loc<0){BG.ok=false;return false}
+ BG.u={res:gl.getUniformLocation(pr,'uRes'),time:gl.getUniformLocation(pr,'uTime'),c0:gl.getUniformLocation(pr,'uC0'),c1:gl.getUniformLocation(pr,'uC1'),c2:gl.getUniformLocation(pr,'uC2'),c3:gl.getUniformLocation(pr,'uC3')};
+ BG.ok=true;BG.init=true;
+ if(!cv.__zvGlEv){
+  cv.__zvGlEv=1;
+  cv.addEventListener('webglcontextlost',function(e){if(e&&e.preventDefault)e.preventDefault();BG.ok=false;bgStop();try{cv.classList.remove('on')}catch(x){}});
+  cv.addEventListener('webglcontextrestored',function(){BG.init=false;BG.ok=false;try{bgKick()}catch(x){}});
+ }
+ if(!BG.rsBound){
+  BG.rsBound=1;
+  window.addEventListener('resize',function(){clearTimeout(BG.rt);BG.rt=setTimeout(function(){if(U.tab!=='home'||!BG.ok)return;if(bgResize())bgDraw(0);bgKick()},100)});
+ }
+ if(!BG.mqBound){
+  BG.mqBound=1;
+  try{var mq=window.matchMedia('(prefers-reduced-motion: reduce)');if(mq&&mq.addEventListener)mq.addEventListener('change',function(){bgKick()})}catch(e){}
+ }
+ bgResize();
+ return true;
+}
+function bgKick(){
+ var home=false;try{home=U.tab==='home'}catch(e){}
+ try{document.body.classList.toggle('fx-home',home)}catch(e){}
+ var box=document.getElementById('bgfx');if(!box){bgStop();return}
+ if(!home){box.classList.remove('on');bgStop();return}
+ box.classList.add('on');
+ bgInit();
+ bgPalette(U.zvtile||0,false);
+ if(BG.ok){
+  if(bgReduce()){bgStop();if(bgResize())bgDraw(0)}
+  else bgStart();
+ }else if(BG.cv){try{BG.cv.classList.remove('on')}catch(e){}}
+}
+
 boot();
 </script>
 </body>
