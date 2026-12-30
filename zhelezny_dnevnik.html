@@ -7,9 +7,9 @@
 <title>Железный дневник</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--chest:#ff4d4f;--back:#3f8cff;--legs:#ffc53d;--sh:#3ddc84;--arms:#ff5cb8;--abs:#22d3ee;--none:#8b93a3;--ok:#3ddc84;--warn:#ffc53d;--bad:#ff4d4f;--info:#3f8cff;--gold:#e3b458;--r:18px;--rs:12px;--tab:62px;--fd:'Unbounded',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;--e:cubic-bezier(.22,.9,.26,1);--sp:cubic-bezier(.34,1.56,.44,1)}
+:root{--chest:#ff4d4f;--back:#3f8cff;--legs:#ffc53d;--sh:#3ddc84;--arms:#ff5cb8;--abs:#22d3ee;--none:#8b93a3;--ok:#3ddc84;--warn:#ffc53d;--bad:#ff4d4f;--info:#3f8cff;--gold:#e3b458;--r:18px;--rs:12px;--tab:62px;--fd:'Unbounded',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;--fm:'Manrope',system-ui,sans-serif;--e:cubic-bezier(.22,.9,.26,1);--sp:cubic-bezier(.34,1.56,.44,1)}
 html[data-th=gr]{color-scheme:dark;--bg:#0a0c10;--bg2:#0e1117;--su:#141821;--s2:#1a2029;--ln:#242c38;--l2:#313b4a;--tx:#eef2f7;--t2:#9aa5b5;--t3:#606c7e;--ac:#c9f24b;--a2:#ff6b5e;--ai:#10140a;--gl:rgba(201,242,75,.16);--sc:rgba(4,6,10,.74);--m1:#1c2a12;--m2:#101a2c}
 html[data-th=midnight]{color-scheme:dark;--bg:#0b0f16;--bg2:#0f141d;--su:#141a24;--s2:#1b222e;--ln:#232b38;--l2:#2e3745;--tx:#FBF9E4;--t2:#b6bdc9;--t3:#87909d;--ac:#5B88B2;--a2:#7fa6c9;--ai:#0B1220;--gl:rgba(91,136,178,.18);--sc:rgba(0,0,0,.74);--m1:#122C4F;--m2:#0e2038}
 html[data-th=ne]{color-scheme:dark;--bg:#06070c;--bg2:#0a0c14;--su:#10131f;--s2:#161a2b;--ln:#232a44;--l2:#333c66;--tx:#eaf6ff;--t2:#8fa3c8;--t3:#5c6c95;--ac:#22d3ee;--a2:#e879f9;--ai:#03151a;--gl:rgba(34,211,238,.2);--sc:rgba(3,4,10,.8);--m1:#0b2436;--m2:#2a0f38}
@@ -947,6 +947,11 @@ html.noanim #tbar .tmcap,html.noanim #tmc .tmgo,html.noanim #tmc .tmt,html.noani
 html:not(.noanim) .rpeo{transition:background .18s var(--e),border-color .18s var(--e),color .18s var(--e),transform .14s var(--sp)}
 html:not(.noanim) .rpeo:active{transform:scale(.96)}
 .rpeo.on{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+.rmk{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.45;vertical-align:middle;border:1px solid transparent}
+.rmk-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent);border-color:color-mix(in srgb,var(--ok) 42%,transparent)}
+.rmk-info{color:var(--info);background:color-mix(in srgb,var(--info) 13%,transparent);border-color:color-mix(in srgb,var(--info) 42%,transparent)}
+.rmk-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent);border-color:color-mix(in srgb,var(--warn) 42%,transparent)}
+.rmk-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent);border-color:color-mix(in srgb,var(--bad) 42%,transparent)}
 html .sheet.msheet{min-height:74dvh;max-height:92dvh}
 .mslist{border:1px solid var(--ln);border-radius:14px;background:var(--bg2);overflow:hidden}
 .msrow{border-top:1px solid var(--ln)}
@@ -1427,7 +1432,7 @@ function chunkify(s){const out=[];let c='',b=0;for(const ch of s){const p=ch.cod
 
 /* ---- СОСТОЯНИЕ ---- */
 let S=blank();S.cfg={th:'midnight',tb:[30,60,90,120,180,300,420],rest:90,at:1,anim:1,vib:1,ret:'never',nx:0,i:'#ff0000',a:'#00ffff',sp:'m',ls:'g',lf:'',lfeq:'',lflvl:0,nm:''};
-let U={tab:'home',date:today(),auto:1,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null},trSeenInv:'',trStartCode:''};
+let U={tab:'home',date:today(),auto:1,fromDiary:0,ssm:false,sss:[],lo:{},lq:'',sx:null,cs:'off',last:0,legacy:0,wd:null,we:false,pe:false,anch:null,tr:{st:'idle',me:null,data:null,err:null},trSeenInv:'',trStartCode:''};
 let sT=null,busy=false,queue=false,dirty=false,lastJ='',errs=0,lastE='',safe=false,rT=null,dT=null,autoT=0,lastMetaTs=0,pend=null,verNew=0,mirT=null,mirLast=0,wbT=null,wbLast=0,lqT=null,dragT=null,wiping=false,wipeBusy=false;
 const lib=n=>{const q=norm(n);return S.lib.find(e=>norm(e.n)===q)};
 const groups=()=>[...new Set(S.lib.map(e=>e.g).filter(Boolean))].sort((a,b)=>{const x=GO.indexOf(a),y=GO.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'ru')});
@@ -1463,7 +1468,7 @@ function normalize(){const map={d:'gr',n:'ne',m:'pp'};S.cfg.th=map[S.cfg.th]||S.
  if(!Array.isArray(S.cfg.tb)||!S.cfg.tb.length)S.cfg.tb=[30,60,90,120,180,300,420];
  S.cfg.tb=[...new Set(S.cfg.tb.map(Number).filter(x=>x>=5&&x<=3600))].sort((a,b)=>a-b);
  S.cfg.rest=+S.cfg.rest||90;S.cfg.ret=S.cfg.ret==null?'never':S.cfg.ret;S.cfg.sp=S.cfg.sp||'m';S.cfg.ls=S.cfg.ls||'g';S.cfg.lf=S.cfg.lf||'';S.cfg.nm=S.cfg.nm||'';S.cfg.lfeq=S.cfg.lfeq||'';S.cfg.lflvl=+S.cfg.lflvl||0;S.cfg.sex=(S.cfg.sex==='m'||S.cfg.sex==='f')?S.cfg.sex:'';
- for(const k of['at','anim','vib'])S.cfg[k]=S.cfg[k]===0?0:1;delete S.cfg._lk;
+ for(const k of['at','anim','vib'])S.cfg[k]=(S.cfg[k]===0||S.cfg[k]==='0')?0:1;delete S.cfg._lk;
  if(!S.ms||typeof S.ms!=='object'||Array.isArray(S.ms))S.ms={};
  for(const d in S.ms){const o=S.ms[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!o||typeof o!=='object'){delete S.ms[d];continue}
   const n={};for(const k in o){const v=+o[k];if(MS_PLACES.some(p=>p[0]===k)&&isFinite(v)&&v>=10&&v<=300)n[k]=Math.round(v*10)/10}
@@ -2467,8 +2472,9 @@ function render(keep){const y=keep?scrollY:0,_rg=++_rendGen,anch=U.anch,v=$('#vi
  try{jrNowWatch(U.tab==='trainer'&&!U.cv&&U.jrUI&&U.jrUI.view==='day')}catch(e){}
  try{wipeSrvKick()}catch(e){}
  try{avKick()}catch(e){}}
-function tab(t){if(t===U.tab)return;try{wipeSrvKick()}catch(e){}vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
- setTimeout(()=>{U.tab=t;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
+function hasActiveWorkout(){const t=today();return !!(S.days[t]&&S.days[t].length&&!S.fin[t])}
+function tab(t){if(t==='home'&&U.fromDiary&&hasActiveWorkout())t='diary';if(t===U.tab)return;try{wipeSrvKick()}catch(e){}vib('sel');const p=$('#view .panel');if(p)p.classList.add('leave');
+ setTimeout(()=>{U.tab=t;if(t==='diary')U.fromDiary=1;else if(!hasActiveWorkout())U.fromDiary=0;U.ssm=false;U.sss=[];render()},S.cfg.anim?120:0)}
 const rr=()=>render(true);
 function ring(p,sz,c){const r=(sz-8)/2,l=2*Math.PI*r;
  return'<svg width="'+sz+'" height="'+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="var(--l2)" stroke-width="5" fill="none"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="'+c+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="'+l+'" stroke-dashoffset="'+l*(1-p/100)+'" style="transition:stroke-dashoffset .6s var(--e)"/></svg>'}
@@ -3874,7 +3880,7 @@ function rHome(){const t=today(),w=S.wb[t],st=streak(),nx=S.prog[S.cfg.nx],act=S
  return h}
 
 function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
- let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="home" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">Тренировка</div><div class="sp"></div></div>'+'<div class="dnav"><button class="ib" data-act="prevd">'+I('left')+'</button><div class="dt">'+(d===today()?'Сегодня':ff(d))+'<small>'+(d===today()?ff(d):d)+'</small></div><button class="ib" data-act="nextd" '+(d>=today()?'disabled style="opacity:.3"':'')+'>'+I('chev')+'</button><button class="ib" data-act="td">'+I('cal')+'</button></div>';
+ let h='<div class="tr-top"><button class="ib" data-act="tab" data-t="home" data-home="1" title="Назад" aria-label="Назад">'+I('left')+'</button><div class="tr-title">Тренировка</div><div class="sp"></div></div>'+'<div class="dnav"><button class="ib" data-act="prevd">'+I('left')+'</button><div class="dt">'+(d===today()?'Сегодня':ff(d))+'<small>'+(d===today()?ff(d):d)+'</small></div><button class="ib" data-act="nextd" '+(d>=today()?'disabled style="opacity:.3"':'')+'>'+I('chev')+'</button><button class="ib" data-act="td">'+I('cal')+'</button></div>';
  if(fin)h+='<div class="row" style="margin-bottom:9px"><span class="fin">'+'<i class="icw ic-14">'+I('check')+'</i>'+'Тренировка завершена</span><div class="sp"></div><button class="btn ghost sm" data-act="reopen">Открыть снова</button></div>';
  h+='<div class="mk '+(mk&&mk.i?'st':'')+'">'+I(mk&&mk.i?'star':'note')+'<div class="sp">'+(mk&&mk.t?esc(mk.t):'<span class="tiny">Заметка к этому дню…</span>')+'</div><button class="ib" data-act="mk">'+I('edit')+'</button></div>';
  if(U.ssm)h+='<div class="card glow pad-1113"><div class="row">'+'<i class="icw ic-ac">'+I('link')+'</i>'+'<b class="fs-13">Выбери упражнения</b><div class="sp"></div><button class="btn sec sm" data-act="ssmake" '+(U.sss.length<2?'disabled':'')+'>Объединить ('+U.sss.length+')</button><button class="ib" data-act="ssx">'+I('x')+'</button></div></div>';
@@ -3886,12 +3892,12 @@ function rDiary(){const d=U.date,ex=S.days[d]||[],mk=S.mk[d],fin=S.fin[d];
     for(let k=i;k<j;k++)h+=exCard(ex[k],k,d,'A'+(k-i+1),bs);h+='</div>';i=j}
    else{h+=exCard(ex[i],i,d,null,bs);i++}}
   h+='<div class="card pad-1113"><div class="row"><div class="sub"><b class="mono">'+ex.length+'</b> упр., <b class="mono">'+nsets(d)+'</b> подх., <b class="mono">'+ton(tonn(d))+'</b></div><div class="sp"></div>'+(!fin?'<button class="btn sm" data-act="fin">'+'<i class="icw ic-15">'+I('check')+'</i>'+'Завершить</button>':'')+'</div></div>'}
- h+='<div class="card" style="overflow:visible"><h3>'+I('plus')+'Добавить упражнение</h3>'+acw('day','Название или группа мышц, например «спина»…')+'<div class="row" style="margin-top:9px"><button class="btn ghost sm" data-act="ssm">'+'<i class="icw ic-14">'+I('link')+'</i>'+'Собрать суперсет</button><div class="sp"></div><span class="tiny">регистр и «е/ё» не важны</span></div></div>';
+ h+='<div class="card" style="overflow:visible"><h3>'+I('plus')+'Добавить упражнение</h3>'+acw('day','Название или группа мышц, например «спина»…')+'<div class="row" style="margin-top:9px"><button class="btn ghost sm wide" data-act="ssm">'+'<i class="icw ic-14">'+I('link')+'</i>'+'Собрать суперсет</button></div></div>';
  h+='<div id="tmc">'+tmCardHtml()+'</div><div class="card"><h3>'+I('flame')+'Календарь<span class="tiny" style="margin-left:8px;font-weight:600">26 недель</span></h3>'+heat(26)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b>, за месяц: '+mcount()+' трен.</div></div>';
  return h}
 function exCard(e,i,d,lab,bs){const L=lib(e.n)||{g:'',t:'',s:''},p=prev(e.n,d),b=bs[norm(e.n)],rec=b&&b.d===d,sel=U.sss.includes(i);
  let h='<div class="ex '+(sel?'sel':'')+'" id="ex-'+i+'" data-flip="'+esc(e.n)+'"><div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'<button class="ck '+(sel?'dn':'')+'" data-act="sssel" data-i="'+i+'" style="width:34px;height:34px">'+I('check')+'</button>':'')+(!U.ssm&&!e.ss?'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>':'')+'<div class="sp"><div class="nm">'+esc(e.n)+' '+(rec?'<span class="pr">'+sk('🏆','trophy')+' рекорд</span>':'')+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">'+sk('🎯','target')+' '+esc(L.t)+'</span>':'')+(L.s?'<span class="tiny">+ '+esc(L.s)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
- if(p)h+='<div class="hint">прошлый раз ('+fd(p.d)+'): <span class="mono">'+esc(p.ex.s.map(x=>kg(x[0])+'×'+x[1]).join(', '))+'</span></div>';
+ if(p){var rmh='';if(p.ex.rpe!=null){var rmk={4:['ok','Легко'],2:['info','Средне'],1:['warn','Тяжело'],0:['bad','! Отказ']}[p.ex.rpe];if(rmk)rmh=' <span class="rmk rmk-'+rmk[0]+'">'+rmk[1]+'</span>'}h+='<div class="hint">прошлый раз ('+fd(p.d)+'): <span class="mono">'+esc(p.ex.s.map(x=>kg(x[0])+'×'+x[1]).join(', '))+'</span>'+rmh+'</div>';}
  e.s.forEach((s,j)=>{h+=row(i,j,s,true)});
  h+=row(i,e.s.length,null,false,p,e);
  h+='<div class="ef"><button class="q" data-act="dw" data-i="'+i+'" data-v="-2.5">−2,5 кг</button><button class="q" data-act="dw" data-i="'+i+'" data-v="2.5">+2,5 кг</button><button class="q" data-act="dr" data-i="'+i+'" data-v="1">+1 повт</button><button class="q" data-act="dr" data-i="'+i+'" data-v="-1">−1 повт</button><div class="sp"></div><button class="q" data-act="addset" data-i="'+i+'">+ подход</button></div>';
@@ -5089,9 +5095,9 @@ function check(i,j){const d=U.date,x=S.days[d][i];if(!x)return;
  if(r<1){toast('warn','warn','Повторы должны быть хотя бы 1');rI.focus();return}
  const b=best(x.n);x.s[j]=[w,r];
  if(b.w>0&&w>b.w)record(x.n,w,r,d);else vib('light');
- let go=S.cfg.at;
+ let go=S.cfg.at===1;
  if(x.ss){const a=S.days[d],k=a.indexOf(x);let last=k;for(let n=k+1;n<a.length;n++)if(a[n].ss===x.ss)last=n;go=go&&k===last}
- if(go){const L=lib(x.n);timerStart((L&&L.rest)||S.cfg.rest,x.n)}
+ if(go){const L=lib(x.n);const rs=(L&&+L.rest>0)?+L.rest:(+S.cfg.rest||90);timerStart(rs,x.n)}
  plan();rr();
  const el=$('#sr-'+i+'-'+j);if(el)el.classList.add('fl','pp')}
 function record(n,w,r,d){S.rh.push({n,w,r,d});if(S.rh.length>RHC)S.rh=S.rh.slice(-RHC);
@@ -5247,7 +5253,7 @@ function exportProgress(){const P=computeXP();
  catch(e){sheet('<h2>Прогресс</h2><label>Скопируй вручную</label><textarea class="code" readonly>'+esc(j)+'</textarea><div class="acts"><button class="btn" data-act="close">Закрыть</button></div>')}}
 
 const A={
-tab:e=>tab(e.dataset.t),cycle:cycle,close:el=>closeSheet(el&&el.dataset&&el.dataset.soft?1:0),
+tab:e=>{if(e&&e.dataset&&e.dataset.home)U.fromDiary=0;tab(e.dataset.t)},cycle:cycle,close:el=>closeSheet(el&&el.dataset&&el.dataset.soft?1:0),
 'tr-refresh':()=>{var t=trState();t.st='idle';t.err=null;render()},
 'tr-invite':el=>trInvite(el),
 'tr-link':el=>trLink(el),
@@ -5412,7 +5418,7 @@ ssmake:()=>{if(U.sss.length<2)return;
 ssclr:e=>{for(const x of S.days[U.date])if(x.ss===e.dataset.g)delete x.ss;plan();rr();toast('ok','link','Суперсет разъединён')},
 fin:()=>{const d=U.date,rc=S.rh.filter(r=>r.d===d);
  sheet('<h2>'+I('cup')+'Завершить тренировку?</h2><div class="desc">'+ff(d)+'</div><div class="kpi2">'+kpiCell('упражнений',(S.days[d]||[]).length,'')+kpiCell('подходов',nsets(d),'')+kpiCell('тоннаж',ton(tonn(d)),'')+kpiCell('рекордов',rc.length+' '+sk('🏆','trophy'),'','c-gold')+'</div>'+(rc.length?'<div style="margin-top:9px">'+rc.map(r=>'<div class="lr">'+sk('🏆','trophy')+'<span class="sp">'+esc(r.n)+'</span><span class="mono">'+kg(r.w)+' кг</span></div>').join('')+'</div>':'')+(S.wb[d]?'':'<div class="wbn" style="margin-top:9px">'+I('heart')+'Состояние сегодня не записано — это можно сделать на вкладке «Тренировка».</div>')+'<div class="acts"><button class="btn sec" data-act="close">Ещё тренируюсь</button><button class="btn" data-act="finok">'+I('check')+'Завершить'+'</button></div>')},
-finok:()=>{S.fin[U.date]=1;closeSheet();plan();confetti();vib('ok');rr();toast('ok','cup','Тренировка завершена. Красавчик!')},
+finok:()=>{S.fin[U.date]=1;U.fromDiary=0;closeSheet();plan();confetti();vib('ok');rr();var sx=S.cfg.sex;toast('ok','cup',sx==='f'?'Тренировка завершена. Красавица!':sx==='m'?'Тренировка завершена. Красавчик!':'Тренировка завершена!')},
 reopen:()=>{delete S.fin[U.date];plan();rr()},
 pick:e=>pick(e.dataset.c,e.dataset.n),
 new:e=>{const n=String(e.dataset.n||'').trim();if(!n)return;const c=e.dataset.c,k0=fzKey(n);
@@ -5459,7 +5465,7 @@ bq:()=>{const v=num($('#bq').value);
 th:e=>{S.cfg.th=e.dataset.id;theme(true);vib('sel');rr()},
 tanim:()=>{S.cfg.anim=S.cfg.anim?0:1;theme(true);rr()},
 tvib:()=>{S.cfg.vib=S.cfg.vib?0:1;plan();rr();vib('ok')},
-tat:()=>{S.cfg.at=S.cfg.at?0:1;plan();rr()},
+tat:()=>{if(U._tatT)return;U._tatT=setTimeout(()=>{U._tatT=0},350);S.cfg.at=(S.cfg.at===1?0:1);plan();rr()},
 tatip:()=>toast('info','info','В суперсете таймер стартует после последнего упражнения'),
 voltip:()=>toast('info','info','Ориентир — 12–20 подходов на мышцу в неделю'),
 tbdel:e=>{if(S.cfg.tb.length<=1){toast('warn','warn','Оставь хотя бы одну кнопку');return}
@@ -5540,7 +5546,7 @@ mrest:()=>{const d=mirrorRead();
 tp:()=>timerPlus(15),ts:()=>timerStop(true),tset:e=>timerStartUser(+e.dataset.v,''),
 tmopen:()=>tmOpen(),tmclose:()=>tmClose(),
 tmgo:()=>{if(T.end){if(T.ended)return;if(T.paused)timerResume();else timerPause();return}
- var sec=(TM.open&&TM.mode==='set')?(TM.m*60+TM.s):(+TM.sel||+TM.h[0]||+S.cfg.rest||0);
+ var sec=(TM.open&&TM.mode==='set')?(TM.m*60+TM.s):(+TM.sel||+S.cfg.rest||+TM.h[0]||0);
  if(!sec){vib('warn');return}
  if(TM.open)TM.mode='run';
  timerStartUser(sec,'');},
@@ -5605,7 +5611,7 @@ avrst:()=>{U.av={skin:0,hc:0,form:0};avSave();closeSheet();avSheet()}
 
 /* ===== ТАЙМЕР ОТДЫХА ===== */
 let T={end:0,tot:0,n:'',iv:null,ended:0,left:0,paused:0};
-var TM={open:0,mode:'set',m:0,s:0,sel:0,h:[],snd:1,built:0,lastVib:0,lastSnd:0,doneTot:0,closing:0,closeAnim:null,closeT:0,morphFrom:null,inAnims:[],wheels:null,raf:0,sw:null,sd:0,swAnims:[],swT:0,swGen:0,swBlock:0,swBlockT:0};
+var TM={open:0,mode:'set',m:0,s:0,sel:0,h:[],snd:1,built:0,lastVib:0,lastSnd:0,doneTot:0,closing:0,morphing:0,closeAnim:null,closeT:0,morphFrom:null,inAnims:[],wheels:null,raf:0,sw:null,sd:0,swAnims:[],swT:0,swGen:0,swBlock:0,swBlockT:0};
 var tmLPTime=0,tmLPTimer=null,tmLPEl=null,tmLPY=0,tmFrameLast=0,TM_ROW=32,TM_ROLL=.3,TM_SLOW=.12,TM_SEEN=11,TM_ANG=22;
 function tmReduced(){try{return moReduce()||document.documentElement.classList.contains('noanim')}catch(e){return false}}
 function tmLoad(){
@@ -5663,7 +5669,7 @@ function timerRestore(){tmLoad();
  tmPaint();if(TM.open&&TM.built)tmPaintMenu()}
 
 function tmPauseIc(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>'}
-function tmCardTime(){if(T.ended)return '0:00';if(T.end)return fmtTm(Math.ceil(tmLeft()/1000));var s=+TM.sel||+TM.h[0]||+S.cfg.rest||0;return fmtTm(s)}
+function tmCardTime(){if(T.ended)return '0:00';if(T.end)return fmtTm(Math.ceil(tmLeft()/1000));var s=+TM.sel||+S.cfg.rest||+TM.h[0]||0;return fmtTm(s)}
 function tmCardLabel(){if(T.ended)return 'Готово';if(T.end){if(T.paused)return 'Пауза';return T.n||'Идёт'}return 'Нажми, чтобы выбрать время'}
 function tmPresetsSig(){return TM.h.join(',')+'|'+(TM.sel||0)}
 function tmPresetsHtml(){var h='';for(var i=0;i<6;i++){if(i<TM.h.length){var v=TM.h[i];h+='<button class="tmp'+(TM.sel===v?' on':'')+'" data-act="tmpick" data-v="'+v+'">'+fmtTm(v)+'</button>'}else h+='<span class="tmp tmpe"></span>'}return h}
@@ -5685,7 +5691,20 @@ function tmCardPaint(){var c=$('#tmc');if(!c)return;
  var pg=c.querySelector('.tmpg');
  if(pg&&pg.getAttribute('data-sig')!==tmPresetsSig()){pg.setAttribute('data-sig',tmPresetsSig());pg.innerHTML=tmPresetsHtml()}
 }
+function ringSet(root,p,sz,c){
+ if(!root)return;
+ var svg=(root.tagName&&String(root.tagName).toLowerCase()==='svg')?root:root.querySelector('svg');
+ if(!svg)return;
+ var cs=svg.querySelectorAll('circle');if(!cs||cs.length<2)return;
+ var r=(sz-8)/2,l=2*Math.PI*r,pp=Math.max(0,Math.min(100,+p||0));
+ cs[0].setAttribute('cx',String(sz/2));cs[0].setAttribute('cy',String(sz/2));cs[0].setAttribute('r',String(r));
+ cs[1].setAttribute('cx',String(sz/2));cs[1].setAttribute('cy',String(sz/2));cs[1].setAttribute('r',String(r));
+ cs[1].setAttribute('stroke',c);
+ cs[1].setAttribute('stroke-dasharray',String(l));
+ cs[1].setAttribute('stroke-dashoffset',String(l*(1-pp/100)));
+}
 function tmPaint(){
+ if(TM.closing)return;
  var b=$('#tbar');
  if(b){
   if(T.end&&(!TM.open||TM.sd)){
@@ -5696,7 +5715,7 @@ function tmPaint(){
    if(!b.querySelector('.tmcap')){
     b.innerHTML='<button class="tmcap" data-act="tmopen"><span class="tmring">'+ring(Math.round(p*100),38,c)+'</span><span class="tmct"><b class="tt">'+(T.ended?'0:00':fmtTm(Math.ceil(left/1000)))+'</b><i class="tl">'+(T.ended?'Готово':(T.paused?'Пауза':esc(T.n||'Таймер')))+'</i></span><span class="tmcx" data-act="tmstop" title="Закрыть таймер">'+I('x')+'</span></button>';
    }
-   var r=b.querySelector('.tmring');if(r)r.innerHTML=ring(Math.round(p*100),38,c);
+   var r=b.querySelector('.tmring');if(r)ringSet(r,Math.round(p*100),38,c);
    var tt=b.querySelector('.tt');if(tt)tt.textContent=T.ended?'0:00':fmtTm(Math.ceil(left/1000));
    var tl=b.querySelector('.tl');if(tl)tl.textContent=T.ended?'Готово':(T.paused?'Пауза':(T.n||'Таймер'));
   }else{
@@ -5736,13 +5755,13 @@ function tmPaintMenu(){var root=$('#tm');if(!root)return;
  root.classList.add('on');document.body.classList.add('tmopen');TM.built=1;
  if(TM.mode==='set'){tmWheelInit();tmUpdateSetGo()}else{TM.wheels=null}
  if(TM.morphFrom){var f=TM.morphFrom;TM.morphFrom=null;if(!was)tmMorphIn(root,f)}
-}function tmPaintMenuRun(){if(!TM.open||TM.mode!=='run'||!T.end)return;
+}function tmPaintMenuRun(){if(TM.morphing)return;if(!TM.open||TM.mode!=='run'||!T.end)return;
  var root=$('#tm');if(!root)return;
- var tEl=root.querySelector('[data-tmtime]');if(tEl)tEl.textContent=fmtTm(Math.ceil(tmLeft()/1000));
- var sub=root.querySelector('.tmrsub');if(sub)sub.textContent='Всего '+fmtDur(T.tot);
+ var tEl=root.querySelector('[data-tmtime]');if(tEl){var ts=fmtTm(Math.ceil(tmLeft()/1000));if(tEl.textContent!==ts)tEl.textContent=ts}
+ var sub=root.querySelector('.tmrsub');if(sub){var ss='Всего '+fmtDur(T.tot);if(sub.textContent!==ss)sub.textContent=ss}
  var rc=root.querySelector('.tmrc');
- if(rc){var svg=rc.querySelector('svg');var p=T.tot?cl(tmLeft()/(T.tot*1000),0,1):0;var html=ring(Math.round(p*100),284,cv('--ac'));if(svg){var tmp=document.createElement('div');tmp.innerHTML=html;if(tmp.firstChild)rc.replaceChild(tmp.firstChild,svg)}}
- var go=root.querySelector('.tmbtn.tmgo');if(go)go.innerHTML=T.paused?I('play'):tmPauseIc();
+ if(rc){var p=T.tot?cl(tmLeft()/(T.tot*1000),0,1):0;ringSet(rc,Math.round(p*100),284,cv('--ac'))}
+ var go=root.querySelector('.tmbtn.tmgo');if(go){var gs=T.paused?'p':'r';if(go.getAttribute('data-go')!==gs){go.setAttribute('data-go',gs);go.innerHTML=T.paused?I('play'):tmPauseIc()}}
 }
 function tmPageBg(){try{return getComputedStyle(document.body).backgroundColor||'rgb(0,0,0)'}catch(e){return 'rgb(0,0,0)'}}
 function tmPillRect(){
@@ -5812,8 +5831,9 @@ function tmMorphIn(root,from){
   try{var pa=c.el.animate([{opacity:0,transform:tmZoomCss(1,from,c.px,c.py)},{opacity:1,transform:'none'}],{duration:420,delay:60,easing:'cubic-bezier(.22,1,.26,1)',fill:'both'});if(pa)list.push(pa)}catch(e){}
  }
  if(!list.length)return;
+ TM.morphing=1;scr.style.willChange='clip-path';
  for(var j=0;j<list.length;j++)TM.inAnims.push(list[j]);
- var stop=function(){for(var k=0;k<list.length;k++){try{list[k].cancel()}catch(e){}}};
+ var stop=function(){TM.morphing=0;if(scr)scr.style.willChange='';for(var k=0;k<list.length;k++){try{list[k].cancel()}catch(e){}}};
  var last=list[list.length-1];
  try{if(last)last.onfinish=stop}catch(e){}
  setTimeout(stop,760);
@@ -5844,6 +5864,9 @@ function tmCleanClose(root){
  root=root||$('#tm');
  if(TM.closeT){clearTimeout(TM.closeT);TM.closeT=0}
  if(TM.closeAnim){try{TM.closeAnim.cancel()}catch(e){}TM.closeAnim=null}
+ TM.morphing=0;
+ var cscr=root?root.querySelector('.tmscr'):null;
+ if(cscr)cscr.style.willChange='';
  tmSwipeResetAll(root);
  tmWheelStop();
  TM.closing=0;TM.wheels=null;
@@ -5857,7 +5880,7 @@ function tmOpen(){var root=$('#tm');if(!root)return;
  var from=tmPillRect();
  TM.morphFrom=null;
  TM.open=1;TM.mode=T.end?(T.ended?'done':'run'):'set';
- if(TM.mode==='set'){var sec=+TM.sel||+TM.h[0]||+S.cfg.rest||0;tmSetTime(sec,0)}
+ if(TM.mode==='set'){var sec=+TM.sel||+S.cfg.rest||+TM.h[0]||0;tmSetTime(sec,0)}
  TM.morphFrom=from;
  tmPaintMenu();tmPaint();
 }
@@ -5867,7 +5890,7 @@ function tmClose(){var root=$('#tm');
  TM.open=0;TM.morphFrom=null;
  tmCancelIn();
  if(!root||!root.classList.contains('on')){tmCleanClose(root);return}
- tmPaint();tmCapSettle();
+ tmPaint();
  var scr=root.querySelector('.tmscr');
  if(!scr||typeof scr.animate!=='function'||tmReduced()){tmCleanClose(root);return}
  TM.closing=1;root.classList.add('closing');
@@ -6299,7 +6322,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='ci'){S.cfg.i=t.value;theme(true);return}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.classList&&t.classList.contains('anatsel')){if(!U.anat)anatInit('','');U.anat.grp=canonGrp(t.value)||t.value;U.anat.more=0;anatGrpRefresh();syncGroupChips();return}
- if(t.id==='rd'){S.cfg.rest=+t.value;plan(200);toast('ok','timer','Отдых по умолчанию: '+t.value+' с');return}
+ if(t.id==='rd'){S.cfg.rest=+t.value;TM.sel=0;tmSave();plan(200);toast('ok','timer','Отдых по умолчанию: '+fmtDur(+t.value));return}
  if(t.id==='lsort'){S.cfg.ls=t.value;plan(200);rr();return}
  if(t.id==='ret'){S.cfg.ret=t.value==='never'?'never':+t.value;const n=purge();plan(200);rr();
   toast('ok','heart',S.cfg.ret==='never'?'Заметки хранятся всегда':'Срок: '+RET.find(r=>String(r[0])===String(S.cfg.ret))[1]+(n?', '+n+' в архив':''));return}
@@ -6556,6 +6579,7 @@ async function bootCore(){
  if(!S.rh.length)rebuild();
  const pg=purge(true);
  if(src!=='cloud'||pg)dirty=true;
+ if(hasActiveWorkout()){U.date=today();U.tab='diary';U.fromDiary=1;}
  theme(false);render();timerRestore();cbBind();try{dnBind()}catch(e){}
  setTimeout(function(){try{trStartInvite()}catch(e){}},0);
  setTimeout(function(){try{chatInboxKick()}catch(e){}},0);
@@ -6590,6 +6614,7 @@ async function boot(){
    if(!Array.isArray(bb.rh))bb.rh=[];
    S={...S,...bb,cfg:{...S.cfg,...(bb.cfg||{})}};
    normalize();if(!S.rh.length)rebuild();
+   if(hasActiveWorkout()){U.date=today();U.tab='diary';U.fromDiary=1;}
    try{theme(false)}catch(x){}
    render();
    try{cbBind()}catch(x){}
