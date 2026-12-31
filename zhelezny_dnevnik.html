@@ -1023,14 +1023,14 @@ html:not(.noanim) .measrow:active{transform:scale(.985)}
 #bgfx .bgf .bb2 b{animation:bbS2 23s ease-in-out infinite alternate}
 #bgfx .bgf .bb3 b{animation:bbS3 19s ease-in-out infinite alternate}
 #bgfx .bgf .bb4 b{animation:bbS4 21s ease-in-out infinite alternate}
-@keyframes bbM1{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-24vw,16vh,0) rotate(48deg)}}
-@keyframes bbM2{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(20vw,-10vh,0) rotate(-36deg)}}
-@keyframes bbM3{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(22vw,-14vh,0) rotate(30deg)}}
-@keyframes bbM4{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-20vw,12vh,0) rotate(-44deg)}}
-@keyframes bbS1{0%{transform:translate3d(-8%,0,0) rotate(0deg) scale(1.02,.92)}100%{transform:translate3d(8%,6%,0) rotate(120deg) scale(.88,1.12)}}
-@keyframes bbS2{0%{transform:translate3d(6%,-4%,0) rotate(0deg) scale(.94,1.08)}100%{transform:translate3d(-8%,6%,0) rotate(-110deg) scale(1.1,.9)}}
-@keyframes bbS3{0%{transform:translate3d(-6%,4%,0) rotate(0deg) scale(1.06,.94)}100%{transform:translate3d(8%,-6%,0) rotate(100deg) scale(.92,1.1)}}
-@keyframes bbS4{0%{transform:translate3d(6%,6%,0) rotate(0deg) scale(.98,1.04)}100%{transform:translate3d(-8%,-8%,0) rotate(-130deg) scale(1.08,.92)}}
+@keyframes bbM1{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-20vw,14vh,0) rotate(40deg)}}
+@keyframes bbM2{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(18vw,-10vh,0) rotate(-30deg)}}
+@keyframes bbM3{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(20vw,-12vh,0) rotate(26deg)}}
+@keyframes bbM4{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-18vw,10vh,0) rotate(-34deg)}}
+@keyframes bbS1{0%{transform:translate3d(-6%,0,0) scale(1.02,.92)}100%{transform:translate3d(6%,4%,0) scale(.9,1.1)}}
+@keyframes bbS2{0%{transform:translate3d(5%,-3%,0) scale(.94,1.06)}100%{transform:translate3d(-6%,5%,0) scale(1.08,.92)}}
+@keyframes bbS3{0%{transform:translate3d(-5%,3%,0) scale(1.06,.94)}100%{transform:translate3d(6%,-5%,0) scale(.92,1.08)}}
+@keyframes bbS4{0%{transform:translate3d(5%,5%,0) scale(.98,1.04)}100%{transform:translate3d(-6%,-6%,0) scale(1.06,.94)}}
 html:not(.noanim) #bgfx.on .bgf.on i,html:not(.noanim) #bgfx.on .bgf.on i b{animation-play-state:running}
 html:not(.noanim) #bgfx.on .bgf.on i{will-change:transform}
 html:not(.noanim) #bgfx.on.gl .bgf i,html:not(.noanim) #bgfx.on.gl .bgf i b{animation-play-state:paused;will-change:auto}
@@ -1101,10 +1101,16 @@ body.fx-home .zv-quick .btn.ghost,html[data-ui=v9] body.fx-home .zv-quick .btn.g
 .zv-act b,.zv-act .fin,.zv-act .pc{color:#fff}
 .zv-act .sub{color:rgba(255,255,255,.8)}
 .zv-rest{position:relative;background:var(--bg);margin:0 -13px -170px;padding:16px 13px 186px;border-radius:26px 26px 0 0}
-.zvxt{padding:10px 12px 2px}
-.zvxt b{display:block;font-size:14px;color:var(--tx);margin-bottom:4px}
-.zvxt span{display:block;font-size:12.5px;line-height:1.45;color:var(--t2)}
-.zvxb{margin-top:10px}
+.ex.zvx{margin-bottom:7px}
+.ex.zvx .eh{padding:6px 8px 2px;gap:5px;align-items:center}
+.ex.zvx .eh .ib{width:36px;height:36px;border-radius:9px}
+.ex.zvx .eh .ib.gr{background:transparent;border-color:transparent;color:var(--t3)}
+.zvnh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.zvnh .nm{font-size:14.5px;line-height:1.25}
+.zvxt{padding:2px 12px 7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.zvxt b{display:inline;font-size:13px;line-height:1.35;color:var(--tx);margin-right:5px}
+.zvxt span{display:inline;font-size:12.5px;line-height:1.35;color:var(--t2)}
+.ex.zvx .zvxb{margin-top:0;min-height:36px;padding:6px 12px;font-size:13px;border-radius:10px}
 .ex.zvx.done{border-color:rgba(76,195,138,.55)}
 .zv-ib{display:block;font-size:13px;line-height:1.45;margin:4px 0;color:var(--t2)}
 .zv-ih{font-weight:800;color:var(--tx);font-size:13.5px;margin:12px 0 4px}
@@ -4037,7 +4043,7 @@ function exCard(e,i,d,lab,bs){const L=lib(e.n)||{g:'',t:'',s:''},p=prev(e.n,d),b
 var zx=zvEx(e.n);
  if(zx){
   var zd=!!(e.s&&e.s.length),zh='<div class="ex zvx'+(zd?' done':'')+'" id="ex-'+i+'">';
-  zh+='<div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'':'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>')+'<div class="sp"><div class="nm">'+esc(e.n)+'</div><div class="mt">'+gch(L.g)+(L.t?'<span class="tiny">'+esc(L.t)+'</span>':'')+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
+  zh+='<div class="eh">'+(lab?'<span class="sb">'+lab+'</span>':'')+(U.ssm?'':'<button class="ib gr" data-drag="'+i+'">'+I('grip')+'</button>')+'<div class="sp"><div class="zvnh"><div class="nm">'+esc(e.n)+'</div>'+gch(L.g)+'</div></div>'+(!U.ssm?'<button class="ib" data-act="exm" data-i="'+i+'">'+I('dots')+'</button>':'')+'</div>';
   zh+='<div class="zvxt"><b>'+esc(zx.target)+'</b><span>'+esc(zx.hint)+'</span></div>';
   zh+='<button type="button" class="btn wide zvxb'+(zd?' sec':'')+'" data-act="sptoggle" data-i="'+i+'">'+I('check')+(zd?'Выполнено · снять отметку':'Отметить выполнено')+'</button></div>';
   return zh;
@@ -7401,12 +7407,9 @@ function bgRgba(h,a){var c=bgHex(h);return 'rgba('+Math.round(c[0]*255)+','+Math
 function bgCssShade(h,f){var c=bgHex(h);var r=Math.max(0,Math.min(255,Math.round(c[0]*255*f))),g=Math.max(0,Math.min(255,Math.round(c[1]*255*f))),b=Math.max(0,Math.min(255,Math.round(c[2]*255*f)));return 'rgb('+r+','+g+','+b+')'}
 function bgCssApply(el,p){
  if(!el||!p)return;
- el.style.background='linear-gradient(168deg,'+p[1]+' 0%,'+p[0]+' 62%,'+bgCssShade(p[0],.6)+' 100%)';
- var k=el.children||[],b;
- if(k[0]){b=k[0].firstElementChild;if(b)b.style.background='radial-gradient(closest-side at 46% 42%,'+bgRgba(p[3],.95)+' 0%,'+bgRgba(p[3],.8)+' 34%,'+bgRgba(p[2],.8)+' 56%,'+bgRgba(p[2],.42)+' 74%,'+bgRgba(p[2],0)+' 94%)';k[0].style.opacity='.86'}
- if(k[1]){b=k[1].firstElementChild;if(b)b.style.background='radial-gradient(closest-side at 50% 46%,'+bgRgba(p[1],.9)+' 0%,'+bgRgba(p[1],.72)+' 46%,'+bgRgba(p[2],.5)+' 68%,'+bgRgba(p[2],0)+' 92%)';k[1].style.opacity='.62'}
- if(k[2]){b=k[2].firstElementChild;if(b)b.style.background='radial-gradient(closest-side at 48% 44%,'+bgCssShade(p[0],.9)+' 0%,'+bgCssShade(p[0],.75)+' 52%,'+bgCssShade(p[0],.5)+' 72%,'+bgRgba(p[0],0)+' 95%)';k[2].style.opacity='.92'}
- if(k[3]){b=k[3].firstElementChild;if(b)b.style.background='radial-gradient(closest-side at 44% 40%,'+bgRgba(p[3],.9)+' 0%,'+bgRgba(p[2],.72)+' 44%,'+bgRgba(p[1],.5)+' 68%,'+bgRgba(p[1],0)+' 92%)';k[3].style.opacity='.55'}
+ el.style.background='linear-gradient(170deg,'+p[1]+' 0%,'+p[0]+' 58%,'+bgCssShade(p[0],.65)+' 100%)';
+ var k=el.children||[],cols=[[p[3],.34],[p[2],.46],[p[2],.24],[p[3],.20]];
+ for(var j=0;j<4;j++){if(!k[j])continue;var b=k[j].firstElementChild;if(b)b.style.background=bgRgba(cols[j][0],cols[j][1]);k[j].style.opacity='1'}
 }
 function bgCssPal(i,immediate){
  var layers=[document.getElementById('bgfa'),document.getElementById('bgfb')];if(!layers[0]||!layers[1])return;
@@ -7509,20 +7512,14 @@ function bgInit(){
   ' vec2 uv=gl_FragCoord.xy/max(uRes,vec2(1.0));',
   ' float asp=uRes.x/max(uRes.y,1.0);',
   ' vec2 p=vec2(uv.x*asp,uv.y);',
-  ' float t=uTime*0.2;',
-  ' vec2 q=p+0.14*vec2(sin(p.y*1.9+t*0.6),cos(p.x*1.6-t*0.5))+0.06*vec2(sin(p.y*3.3-t*0.9),sin(p.x*2.7+t*0.8));',
-  ' vec3 col=mix(uC0,uC1,smoothstep(0.18,1.0,uv.y));',
-  ' col=mix(col,uC0*0.58,smoothstep(0.42,0.0,uv.y));',
-  ' vec2 c;vec2 d;float v;vec3 bc;',
-  ' c=vec2(asp*0.86+0.16*sin(t*0.42),0.94+0.12*cos(t*0.36));d=(q-c)*vec2(0.9,1.05);v=1.0/(1.0+dot(d,d)*2.2);',
-  ' bc=mix(uC2,uC3,smoothstep(0.42,0.95,v));col=mix(col,bc,smoothstep(0.10,0.7,v)*0.86);',
-  ' c=vec2(-0.12+0.14*sin(t*0.33+1.7),0.55+0.14*cos(t*0.4+0.4));d=(q-c)*vec2(0.82,1.0);v=1.0/(1.0+dot(d,d)*3.0);',
-  ' col=mix(col,uC1,smoothstep(0.08,0.62,v)*0.62);',
-  ' c=vec2(asp*0.44+0.16*sin(t*0.28+2.6),-0.12+0.14*cos(t*0.31+1.1));d=(q-c)*vec2(0.95,0.8);v=1.0/(1.0+dot(d,d)*2.6);',
-  ' bc=mix(uC0*0.55,uC0*0.92,smoothstep(0.2,0.8,v));col=mix(col,bc,smoothstep(0.08,0.66,v)*0.9);',
-  ' c=vec2(asp*0.98+0.1*sin(t*0.47+3.1),0.3+0.14*cos(t*0.39+2.0));d=(q-c)*vec2(0.86,1.0);v=1.0/(1.0+dot(d,d)*4.2);',
-  ' bc=mix(uC1,uC3,smoothstep(0.35,0.9,v));col=mix(col,bc,smoothstep(0.08,0.6,v)*0.58);',
-  ' col=mix(col,col*0.74,smoothstep(0.36,0.0,uv.y)*0.8);',
+  ' float t=uTime*0.12;',
+  ' vec3 col=mix(uC1,uC0,smoothstep(0.0,0.58,uv.y));',
+  ' col=mix(col,uC0*0.45,smoothstep(0.55,1.0,uv.y));',
+  ' float e; vec2 d;',
+  ' d=(p-vec2(0.55*asp+0.10*sin(t*0.7),0.86+0.08*cos(t*0.6)))/vec2(0.62,0.58); e=1.0-smoothstep(0.94,1.0,length(d)); col=mix(col,uC3,e*0.34);',
+  ' d=(p-vec2(-0.12+0.08*sin(t*0.55+1.2),0.62+0.08*cos(t*0.5+0.8)))/vec2(0.58,0.52); e=1.0-smoothstep(0.94,1.0,length(d)); col=mix(col,uC2,e*0.46);',
+  ' d=(p-vec2(0.62*asp+0.08*sin(t*0.45+2.1),0.36+0.08*cos(t*0.6+1.7)))/vec2(0.50,0.46); e=1.0-smoothstep(0.94,1.0,length(d)); col=mix(col,uC2,e*0.24);',
+  ' d=(p-vec2(0.86*asp+0.07*sin(t*0.6+3.0),0.88+0.07*cos(t*0.45+2.4)))/vec2(0.52,0.48); e=1.0-smoothstep(0.94,1.0,length(d)); col=mix(col,uC3,e*0.20);',
   ' gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
   '}'
  ].join('\n');
