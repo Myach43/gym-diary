@@ -606,10 +606,10 @@ html:not(.noanim) .rv:not(.go) .donut:not(.morph) .dnm{stroke-dashoffset:100}
 html:not(.noanim) .rv:not(.go) .heat i.ha,html:not(.noanim) .heat.rv:not(.go) i.ha{opacity:0}
 html:not(.noanim) .rv:not(.go) .br .fi,html:not(.noanim) .rv:not(.go) .wkr .wkfi,html:not(.noanim) .rv:not(.go) .voltk i{transform:scaleX(0)}
 html:not(.noanim) .rv:not(.go) .barsplit{transform:scaleX(0)}
-html:not(.noanim) .rv.go .chart .ln{stroke-dasharray:1 2;animation:lnDraw 1.1s cubic-bezier(.65,0,.35,1) both}
-html:not(.noanim) .rv.go .chart .ar{animation:arIn .4s var(--e) .8s backwards}
-html:not(.noanim) .rv.go .chart .dot{animation:dotPop .22s var(--e) backwards;animation-delay:var(--d,0ms)}
-html:not(.noanim) .rv.go .chart .lv{animation:arIn .3s var(--e) .95s backwards}
+html:not(.noanim) .rv.go .chart .ln{stroke-dasharray:1 2;animation:lnDraw .9s cubic-bezier(.65,0,.35,1) both}
+html:not(.noanim) .rv.go .chart .ar{animation:arIn .4s var(--e) .2s backwards}
+html:not(.noanim) .rv.go .chart .dot{animation:dotPop .2s var(--e) backwards;animation-delay:var(--d,0ms)}
+html:not(.noanim) .rv.go .chart .lv{animation:arIn .22s var(--e) .84s backwards}
 html:not(.noanim) .rv.go .donut:not(.morph) .dnm{animation:dnDraw 1s cubic-bezier(.65,0,.35,1) both}
 html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha{animation:hpIn .22s var(--e) backwards;animation-delay:calc(var(--i,0)*24ms)}
 html:not(.noanim) .spark polyline{stroke-dasharray:1 2;animation:spDraw .9s cubic-bezier(.65,0,.35,1) both}
@@ -619,6 +619,9 @@ html:not(.noanim) .panel.quiet .pr{animation:none}
 html:not(.noanim) .rv.go .chartbox.noin .ln,html:not(.noanim) .chartbox.rv.go.noin .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 html:not(.noanim) .rv.go .chartbox.noin .ar,html:not(.noanim) .rv.go .chartbox.noin .dot,html:not(.noanim) .rv.go .chartbox.noin .lv,html:not(.noanim) .chartbox.rv.go.noin .ar,html:not(.noanim) .chartbox.rv.go.noin .dot,html:not(.noanim) .chartbox.rv.go.noin .lv,html:not(.noanim) .rv.go .donut.noin .dnm{animation:none}
 html:not(.noanim) .panel.quiet .chartbox.noin{animation:none}
+html:not(.noanim) .rv.go .chartbox.morph .ln,html:not(.noanim) .chartbox.rv.go.morph .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+html:not(.noanim) .rv.go .chartbox.morph .ar,html:not(.noanim) .rv.go .chartbox.morph .dot,html:not(.noanim) .rv.go .chartbox.morph .lv,html:not(.noanim) .chartbox.rv.go.morph .ar,html:not(.noanim) .chartbox.rv.go.morph .dot,html:not(.noanim) .chartbox.rv.go.morph .lv{animation:none}
+html:not(.noanim) .panel.quiet .chartbox.morph{animation:none}
 @media(prefers-reduced-motion:reduce){html:not(.noanim) .rv.go .chart .ln,html:not(.noanim) .rv.go .chart .ar,html:not(.noanim) .rv.go .chart .dot,html:not(.noanim) .rv.go .chart .lv,html:not(.noanim) .rv.go .donut:not(.morph) .dnm,html:not(.noanim) .rv.go .heat i.ha,html:not(.noanim) .heat.rv.go i.ha,html:not(.noanim) .spark polyline,html:not(.noanim) .panel.quiet .chartbox{animation:none}}
 html[data-ui=v9] .avit,html[data-ui=v9] .avcrown{display:none}
 html[data-ui=v9] .avglow,html[data-ui=v9] .avhalo{display:none}
@@ -4438,17 +4441,18 @@ function rStats(){const c=cut(),ds=Object.keys(S.days).filter(d=>d>=c&&S.days[d]
  h+='<div class="card"><h3>'+I('flame')+'Календарь<span class="tiny" style="margin-left:8px;font-weight:600">26 недель</span></h3>'+heat(26,1)+'<div class="tiny" style="margin-top:6px">Серия: <b class="mono c-a2">'+streak()+' нед.</b>, за месяц: '+mcount()+' трен.</div></div>';
  return h}
 const cdt=x=>x.d!=null?x.d:x.x;
-/* Кривая линии в CSS: cubic-bezier(.65,0,.35,1), длительность 1.1s; здесь та же кривая для задержек точек */
+/* Кривая линии в CSS: cubic-bezier(.65,0,.35,1), длительность .9s; здесь та же кривая для задержек точек */
 function line(p,lab,col){const W=340,H=130,P=26,ys=p.map(x=>x.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mx===mn){mx+=1;mn=Math.max(0,mn-1)}
  const X=i=>p.length===1?W/2:P+i*(W-2*P)/(p.length-1),Y=v=>H-22-(v-mn)*(H-46)/((mx-mn)||1);
  const xy=p.map((x,i)=>[+X(i).toFixed(1),+Y(x.y).toFixed(1)]);
  const cl=[0];let tot=0;for(let i=1;i<xy.length;i++){tot+=Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]);cl.push(tot)}
- const LX1=.65,LY1=0,LX2=.35,LY2=1,LD=1100;
+ const LX1=.65,LY1=0,LX2=.35,LY2=1,LD=900;
  const dly=f=>{let lo=0,hi=1,u=f;for(let k=0;k<26;k++){u=(lo+hi)/2;const v=1-u,yv=3*v*v*u*LY1+3*v*u*u*LY2+u*u*u;if(yv<f)lo=u;else hi=u}const v=1-u;return Math.round(LD*(3*v*v*u*LX1+3*v*u*u*LX2+u*u*u))};
  let d='';xy.forEach((q,i)=>{d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)+' '});
  const a=d+'L'+X(p.length-1).toFixed(1)+' '+(H-22)+' L'+X(0).toFixed(1)+' '+(H-22)+' Z',id='g'+uid();let dots='';
  p.forEach((x,i)=>{const f=tot>0?Math.min(1,cl[i]/tot):0;dots+='<circle class="dot" data-i="'+i+'" style="--d'+':'+dly(f)+'ms" cx="'+X(i)+'" cy="'+Y(x.y)+'" r="'+(i===p.length-1?4:2.5)+'" fill="'+col+'"><title>'+fd(cdt(x))+': '+kg(x.y)+'</title></circle>'});
  const l=p[p.length-1];
+ U._lineGeom={n:p.length,xy:xy,base:H-22,lx:X(p.length-1),ly:Y(l.y)-8};
  return'<svg class="chart" viewBox="0 0 '+W+' '+H+'"><line x1="'+P+'" y1="'+Y(mx)+'" x2="'+(W-P)+'" y2="'+Y(mx)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="'+P+'" y1="'+Y(mn)+'" x2="'+(W-P)+'" y2="'+Y(mn)+'" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="2" y="'+(Y(mx)+3)+'">'+kg(mx)+'</text><text x="2" y="'+(Y(mn)+3)+'">'+kg(mn)+'</text><path class="ar" d="'+a+'" fill="'+col+'" fill-opacity=".14"/><path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+(p.length===1?'<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+fd(cdt(p[0]))+'</text>':'<text x="'+P+'" y="'+(H-6)+'">'+fd(cdt(p[0]))+'</text><text x="'+(W-P)+'" y="'+(H-6)+'" text-anchor="end">'+fd(cdt(l))+'</text>')+'<text class="lv" x="'+X(p.length-1)+'" y="'+(Y(l.y)-8)+'" text-anchor="end" fill="'+col+'" font-weight="700" font-size="10">'+kg(l.y)+'</text><text x="'+(W-2)+'" y="12" text-anchor="end">'+esc(lab)+'</text></svg>'}
 
 /* Кольцевая диаграмма распределения по группам мышц */
@@ -4603,12 +4607,81 @@ var MOL=['января','февраля','марта','апреля','мая','�
 function fdLong(d){var p=String(d).split('-');return (+p[2])+' '+MOL[(+p[1])-1];}
 function chartWrap(id,svg,pts){
   U.curPts=U.curPts||{};U.curPts[id]=pts;
+  var geom=U._lineGeom;U._lineGeom=null;
   var sig='';try{sig=JSON.stringify(pts)}catch(e){}
-  U._csig=U._csig||{};
-  var same=!!(U._rq&&sig!==''&&U._csig[id]===sig);U._csig[id]=sig;
-  return '<div class="chartbox rv'+(same?' noin':'')+'" data-cb="'+id+'">'+svg+
+  U._csig=U._csig||{};U._cp=U._cp||{};
+  var prev=U._cp[id];
+  var same=!!(U._rq&&sig!==''&&U._csig[id]===sig);
+  var hard=document.documentElement.classList.contains('noanim')||(typeof moReduce==='function'&&moReduce());
+  var morph=!!(U._rq&&!same&&sig!==''&&prev&&prev.sig!==sig&&!hard&&geom&&prev.geom&&prev.geom.xy&&prev.geom.xy.length);
+  U._csig[id]=sig;
+  if(geom)U._cp[id]={sig:sig,geom:geom};
+  if(morph){U._cMorph=U._cMorph||{};U._cMorph[id]={prev:prev.geom,now:geom}}
+  return '<div class="chartbox rv'+(morph?' morph':(same?' noin':''))+'" data-cb="'+id+'">'+svg+
     '<div class="cvl" style="display:none"></div>'+
     '<div class="ctip" style="display:none"></div></div>';
+}
+/* Плавный морф линии/заливки/точек между старыми и новыми данными (тихий рендер) */
+var CM_ANIM=[],CM_RAF=false;
+function chartMorphCancel(){
+ var a=CM_ANIM,i;CM_ANIM=[];
+ for(i=0;i<a.length;i++){try{if(CM_RAF&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(a[i].id);else clearTimeout(a[i].id)}catch(e){}}
+}
+function chartMorphInit(){
+ try{
+  chartMorphCancel();
+  var plan=U._cMorph;U._cMorph=null;
+  if(!plan)return;
+  var boxes=document.querySelectorAll('#view .chartbox.morph'),i;
+  if(!boxes.length)return;
+  CM_RAF=typeof requestAnimationFrame==='function';
+  var raf=CM_RAF;
+  var yAt=function(xy,x){
+   if(!xy||!xy.length)return 0;
+   if(xy.length===1)return xy[0][1];
+   if(x<=xy[0][0])return xy[0][1];
+   for(var k=1;k<xy.length;k++){
+    if(x<=xy[k][0]){var a=xy[k-1],b=xy[k],dx=b[0]-a[0];return dx>0?a[1]+(b[1]-a[1])*(x-a[0])/dx:b[1]}
+   }
+   return xy[xy.length-1][1];
+  };
+  for(i=0;i<boxes.length;i++){
+   (function(box){
+    var id=box.getAttribute('data-cb'),p=plan[id];
+    if(!p||!p.prev||!p.now||!p.now.xy||!p.now.xy.length)return;
+    var oldxy=p.prev.xy,now=p.now.xy,n=now.length;
+    var svg=box.querySelector('svg.chart');if(!svg)return;
+    var ln=svg.querySelector('.ln'),ar=svg.querySelector('.ar'),lv=svg.querySelector('.lv');
+    var dots=svg.querySelectorAll('.dot');
+    if(dots.length!==n)return;
+    var y0=[],y1=[],xs=[],k;
+    for(k=0;k<n;k++){xs.push(now[k][0]);y0.push(yAt(oldxy,now[k][0]));y1.push(now[k][1])}
+    var base=p.now.base,ox0=xs[0],ox1=xs[n-1];
+    var areaD=function(ys){var d='';for(var j=0;j<n;j++)d+=(j?'L':'M')+xs[j].toFixed(1)+' '+ys[j].toFixed(1)+' ';return d+'L'+ox1.toFixed(1)+' '+base+' L'+ox0.toFixed(1)+' '+base+' Z'};
+    var lineD=function(ys){var d='';for(var j=0;j<n;j++)d+=(j?'L':'M')+xs[j].toFixed(1)+' '+ys[j].toFixed(1)+' ';return d};
+    var ly0=p.prev.ly,ly1=p.now.ly,lx0=p.prev.lx,lx1=p.now.lx;
+    var dur=420,t0=Date.now(),h={id:0};
+    var apply=function(e){
+     var ys=[],j;
+     for(j=0;j<n;j++)ys.push(y0[j]+(y1[j]-y0[j])*e);
+     if(ln)ln.setAttribute('d',lineD(ys));
+     if(ar)ar.setAttribute('d',areaD(ys));
+     for(j=0;j<dots.length;j++){dots[j].setAttribute('cy',ys[j].toFixed(1))}
+     if(lv){lv.setAttribute('x',(lx0+(lx1-lx0)*e).toFixed(1));lv.setAttribute('y',(ly0+(ly1-ly0)*e).toFixed(1))}
+    };
+    apply(0);
+    if(!raf){apply(1);return}
+    var step=function(){
+     var pr=(Date.now()-t0)/dur;
+     if(pr>=1){apply(1);h.id=0;return}
+     if(pr<0)pr=0;
+     apply(1-Math.pow(1-pr,3));
+     h.id=requestAnimationFrame(step);
+    };
+    CM_ANIM.push(h);h.id=requestAnimationFrame(step);
+   })(boxes[i]);
+  }
+ }catch(e){}
 }
 function cbShow(box,cx){
   var id=box.getAttribute('data-cb'),pts=(U.curPts||{})[id];
@@ -4785,6 +4858,7 @@ function rvInit(){
  if(!els.length)return;
  rvMarks();
  try{dnMorphInit()}catch(e){}
+ try{chartMorphInit()}catch(e){}
  var hard=document.documentElement.classList.contains('noanim')||(typeof moReduce==='function'&&moReduce());
  var quiet=!!document.querySelector('#view .panel.quiet');
  var noIO=typeof IntersectionObserver==='undefined';
@@ -4792,7 +4866,7 @@ function rvInit(){
  if(hard||quiet||noIO){
   for(i=0;i<els.length;i++)els[i].classList.add('go');
   if(noIO&&!hard&&!quiet){
-   for(i=0;i<els.length;i++){el=els[i];if(!el.classList.contains('noin')&&!el.querySelector('.noin'))try{rvBars(el)}catch(e){}}
+   for(i=0;i<els.length;i++){el=els[i];if(!el.classList.contains('noin')&&!el.classList.contains('morph')&&!el.querySelector('.noin'))try{rvBars(el)}catch(e){}}
   }
   return;
  }
@@ -4812,7 +4886,7 @@ function rvInit(){
  var vh=window.innerHeight||0;
  for(i=0;i<els.length;i++){
   el=els[i];
-  if(el.classList.contains('noin')||el.querySelector('.noin')){el.classList.add('go');continue}
+  if(el.classList.contains('noin')||el.classList.contains('morph')||el.querySelector('.noin')){el.classList.add('go');continue}
   var vis=false;
   try{var r=el.getBoundingClientRect();vis=r.bottom>0&&r.top<vh*.9&&r.width>0&&r.height>0}catch(e){}
   if(vis)rvPlay(el);
